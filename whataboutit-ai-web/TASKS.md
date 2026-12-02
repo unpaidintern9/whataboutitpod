@@ -1,6 +1,6 @@
 # WhatAboutIt AI — master task ledger
 
-Status applies through Increment 12 (see increment-specific acceptance matrices for scoped results). Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md. PASS_DEMO is synthetic-only; local browser persistence is not private authenticated storage. PARTIAL tasks are not complete. Live API is deliberately deferred.
+Status applies through Increment 13 (see increment-specific acceptance matrices for scoped results). Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md. PASS_DEMO is synthetic-only; local browser persistence is not private authenticated storage. PARTIAL tasks are not complete. Live API is deliberately deferred.
 
 | ID | Task | Status | Acceptance / remaining evidence |
 |---|---|---|---|
@@ -21,10 +21,10 @@ Status applies through Increment 12 (see increment-specific acceptance matrices 
 | T15 | Video/audio contextual previews | PASS_DEMO | Contextual project-scoped browser WAV/WebM decoding and transcript-linked playback; local blob cleanup; remote artifacts deferred |
 | T16 | Mobile/desktop responsiveness and installation | PARTIAL | Desktop/mobile fixture, Escape and overflow; manifest and icons served; install/device validation pending |
 | T17 | Unified API adapter | PASS_DEMO | Typed asynchronous adapter used in UI; only synthetic capability |
-| T18 | Automated verification and evaluation | PARTIAL | 117 unit tests, real loopback storage HTTP tests and compiled browser fixtures; actual HTTP browser, full accessibility/security and skill evaluations pending |
+| T18 | Automated verification and evaluation | PARTIAL | 131 unit tests, real loopback storage HTTP tests and compiled browser fixtures; actual HTTP browser, full accessibility/security and skill evaluations pending |
 | T19 | Authentication and private persistence | PARTIAL | Synthetic localStorage UI; separate bearer-authenticated AES-GCM loopback storage API with CAS, expiry and deletion verified; production auth/UI connection and cross-device sync pending |
 | T20 | Backend API integration, job monitoring, artifacts | DEFERRED | User directed API later; no live calls or changes |
-| T21 | Git delivery | PASS | GitHub feature branch source snapshot committed and tree hash verified; main unchanged; see handoffs/increment07/GITHUB_RECEIPT.md |
+| T21 | Git delivery | PASS | GitHub feature branch source snapshot committed and tree hash verified; main unchanged; see handoffs/increment12/GITHUB_RECEIPT.md |
 | T22 | Security, packaging and handoff | PASS_DEMO | No credentials or real media; source-only feature branch authorized; verification archive |
 | T23 | RAG architecture and rules | PASS | Typed contracts, isolated engine modules and scoped rules |
 | T24 | Knowledge library | PASS_DEMO | Text/file import UI, source list, search and index removal; browser exercised text flow |
@@ -51,7 +51,7 @@ Increment 05 exact 20-objective acceptance matrix: `handoffs/increment05/HANDOFF
 
 Increment 06 exact 20-objective acceptance matrix: `handoffs/increment06/HANDOFF.md`.
 
-Increment 07 exact 20-objective acceptance matrix: `handoffs/increment07/HANDOFF.md`. 66 automated tests; simulated streaming and branch UI, memory relevance, bounded evidence, feedback patterns, deletion lineage, contract boundary checks and nested development RAG indexing. Production integration remains deferred; remote delivery verified; see handoffs/increment07/GITHUB_RECEIPT.md.
+Increment 07 exact 20-objective acceptance matrix: `handoffs/increment07/HANDOFF.md`. 66 automated tests; simulated streaming and branch UI, memory relevance, bounded evidence, feedback patterns, deletion lineage, contract boundary checks and nested development RAG indexing. Production integration remains deferred; remote delivery verified; see handoffs/increment12/GITHUB_RECEIPT.md.
 
 Increment 08 exact 20-objective acceptance matrix: `handoffs/increment08/HANDOFF.md`. 75 tests; terminology-aware retrieval, controlled session ranking, selected skill revisions, extractive history, attachment handles, job event/retry history, capability discovery and scoped profiles. Live API deferred. GitHub implementation commit verified; see `handoffs/increment08/GITHUB_RECEIPT.md`.
 
@@ -62,3 +62,5 @@ Increment 10 architecture-focused amendment: `docs/INTELLIGENCE_ROADMAP.md` supe
 Increment 11 exact 20-objective ledger: `handoffs/increment11/HANDOFF.md`. Unified project production decisions and profiles persist in validated synthetic snapshots; explicit prior-episode links, approval/inheritance, scoped evidence, source lineage redaction, versioned asynchronous semantic-index contract and extracted project controller. 106 passing tests. Three specialized candidates are pure plan-only functions, not active registry skills. Real artifacts, model embeddings, OpenAPI reconciliation and remaining frontend decomposition pending. GitHub verification: 21 changed files matched exactly, 310 unrelated files preserved, main unchanged; see `handoffs/increment11/GITHUB_RECEIPT.md`. 15 scoped passes, 5 partial.
 
 Increment 12 exact 20-objective ledger: `handoffs/increment12/HANDOFF.md`. Five primary navigation destinations, consolidated project/content/chat review, validated synthetic source and artifact metadata, exact simulated multipart progress/cancellation/resume, approval history and profile checks, timestamped local playback. 117 tests and ten increment-specific browser scripts passed; loopback HTTP separate. Native HTTP browser blocked, real upload and generated artifacts not implemented. GitHub implementation delivery verified (26 changed blobs, 317 unrelated files preserved, main unchanged); see `handoffs/increment12/GITHUB_RECEIPT.md`. 15 synthetic scoped passes, 1 engineering pass, 4 partial.
+
+Increment 13 original 20-objective ledger: `handoffs/increment13/HANDOFF.md`. 131 automated tests; grounded assistant and writing evaluation, production metadata and candidate evaluation, synthetic outcome linkage, retrieval metrics and four development documentation proposals. Additional Studio read-only source contract from `unpaidintern9/WhatAboutIt` at `c9423e744ca668e86e631d00f7afd38eaa160a05`: `docs/integration/STUDIO_STORAGE_CONTRACT.md`. No live source reads or media processing. Remote verification pending.

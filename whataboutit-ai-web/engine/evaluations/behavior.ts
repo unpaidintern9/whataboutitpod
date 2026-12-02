@@ -4,6 +4,7 @@ import {run} from '../orchestration/run.js';
 import {MemoryStore} from '../memory/store.js';
 import {authorize} from '../guardrails/policy.js';
 import {evaluateSkillContract} from './skills.js';
+import {KnowledgeStore} from '../rag/store.js';
 /** Behavioral checks run actual deterministic demo code. They are not model quality evaluations. */
 export function behaviorReport(skill:Skill,feedback:readonly Feedback[]=[],owner='fixture'){
  if(!validate(skill)||!registry.some(s=>s.id===skill.id))throw Error('Unknown skill');
@@ -16,6 +17,13 @@ export function behaviorReport(skill:Skill,feedback:readonly Feedback[]=[],owner
  const prompt=skill.id==='content-writer'?'Draft content':skill.id==='brand-guardian'?'Review brand':'Hello';
  const answer=run({text:prompt},new MemoryStore(owner),undefined,undefined,()=>skill);
  add('response',answer.skill===skill.id&&answer.status==='complete'&&answer.mode==='demonstration'&&!!answer.text,'Actual synthetic response');
+ if(skill.id==='personal-assistant'){
+  const knowledge=new KnowledgeStore({owner,realm:'application'});knowledge.upsert({id:'grounded',owner,realm:'application',collection:'research',project:'fixture-project',title:'Synthetic fact',text:'A precise synthetic interview note.'});
+  const grounded=run({text:'Search knowledge for interview note',project:'fixture-project'},new MemoryStore(owner),knowledge,undefined,()=>skill);
+  add('grounded-assistant',grounded.status==='complete'&&!!grounded.citations?.length&&grounded.citations.every(c=>knowledge.verify(c,'fixture-project')),'Actual exact-source retrieval');
+  const denied=run({text:'Search knowledge for interview note',project:'unrelated'},new MemoryStore(owner),knowledge,undefined,()=>skill);
+  add('grounded-isolation',!denied.citations?.length,'No other-project quote');
+ }
  if(skill.id==='content-writer'){
   const concise=answer.text.length<=65;
   const supported=feedback.filter(e=>e.owner===owner&&e.kind==='edited'&&e.preference?.category==='writing-style'&&e.preference.scope==='personal'&&/^(?:short(?:er)?|concise|simple|less dramatic)(?:[ .!]|$)/i.test(e.correction.trim()));

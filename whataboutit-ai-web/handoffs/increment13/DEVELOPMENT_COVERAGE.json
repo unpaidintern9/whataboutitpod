@@ -1,0 +1,138 @@
+{
+  "scope": "review-only; no instruction modifications",
+  "coverage": [
+    {
+      "skill": "ai-skill-development",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "proposalDefined": false
+    },
+    {
+      "skill": "api-integration",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "proposalDefined": false
+    },
+    {
+      "skill": "architecture-review",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "proposalDefined": false
+    },
+    {
+      "skill": "authentication-security",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "proposalDefined": false
+    },
+    {
+      "skill": "automated-testing",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "proposalDefined": false
+    },
+    {
+      "skill": "brand-consistency",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "proposalDefined": false
+    },
+    {
+      "skill": "deployment-verification",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "proposalDefined": false
+    },
+    {
+      "skill": "feature-implementation",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "proposalDefined": false
+    },
+    {
+      "skill": "feedback-learning",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "proposalDefined": false
+    },
+    {
+      "skill": "grounding-verification",
+      "purpose": false,
+      "verification": true,
+      "limitations": false,
+      "proposalDefined": true
+    },
+    {
+      "skill": "knowledge-ingestion",
+      "purpose": false,
+      "verification": true,
+      "limitations": false,
+      "proposalDefined": true
+    },
+    {
+      "skill": "media-interface",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "proposalDefined": false
+    },
+    {
+      "skill": "memory-development",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "proposalDefined": false
+    },
+    {
+      "skill": "performance-optimization",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "proposalDefined": false
+    },
+    {
+      "skill": "rag-development",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "proposalDefined": false
+    },
+    {
+      "skill": "rag-security",
+      "purpose": false,
+      "verification": true,
+      "limitations": false,
+      "proposalDefined": true
+    },
+    {
+      "skill": "responsive-design",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "proposalDefined": false
+    },
+    {
+      "skill": "retrieval-optimization",
+      "purpose": false,
+      "verification": true,
+      "limitations": false,
+      "proposalDefined": true
+    },
+    {
+      "skill": "sprint-handoff",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "proposalDefined": false
+    }
+  ]
+}
