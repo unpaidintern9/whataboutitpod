@@ -1,6 +1,6 @@
 # WhatAboutIt AI — master task ledger
 
-Status applies to Increment 07. Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md. PASS_DEMO is synthetic-only; local browser persistence is not private authenticated storage. PARTIAL tasks are not complete. Live API is deliberately deferred.
+Status applies to Increment 08. Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md. PASS_DEMO is synthetic-only; local browser persistence is not private authenticated storage. PARTIAL tasks are not complete. Live API is deliberately deferred.
 
 | ID | Task | Status | Acceptance / remaining evidence |
 |---|---|---|---|
@@ -21,7 +21,7 @@ Status applies to Increment 07. Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md.
 | T15 | Video/audio contextual previews | PASS_DEMO | Browser decoded synthetic WAV and WebM; local blob cleanup; remote artifacts deferred |
 | T16 | Mobile/desktop responsiveness and installation | PARTIAL | Desktop/mobile fixture, Escape and overflow; manifest and icons served; install/device validation pending |
 | T17 | Unified API adapter | PASS_DEMO | Typed asynchronous adapter used in UI; only synthetic capability |
-| T18 | Automated verification and evaluation | PARTIAL | 66 unit tests, real loopback storage HTTP tests and compiled browser fixtures; actual HTTP browser, full accessibility/security and skill evaluations pending |
+| T18 | Automated verification and evaluation | PARTIAL | 75 unit tests, real loopback storage HTTP tests and compiled browser fixtures; actual HTTP browser, full accessibility/security and skill evaluations pending |
 | T19 | Authentication and private persistence | PARTIAL | Synthetic localStorage UI; separate bearer-authenticated AES-GCM loopback storage API with CAS, expiry and deletion verified; production auth/UI connection and cross-device sync pending |
 | T20 | Backend API integration, job monitoring, artifacts | DEFERRED | User directed API later; no live calls or changes |
 | T21 | Git delivery | PASS | GitHub feature branch source snapshot committed and tree hash verified; main unchanged; see handoffs/increment07/GITHUB_RECEIPT.md |
@@ -52,3 +52,5 @@ Increment 05 exact 20-objective acceptance matrix: `handoffs/increment05/HANDOFF
 Increment 06 exact 20-objective acceptance matrix: `handoffs/increment06/HANDOFF.md`.
 
 Increment 07 exact 20-objective acceptance matrix: `handoffs/increment07/HANDOFF.md`. 66 automated tests; simulated streaming and branch UI, memory relevance, bounded evidence, feedback patterns, deletion lineage, contract boundary checks and nested development RAG indexing. Production integration remains deferred; remote delivery verified; see handoffs/increment07/GITHUB_RECEIPT.md.
+
+Increment 08 exact 20-objective acceptance matrix: `handoffs/increment08/HANDOFF.md`. 75 tests; terminology-aware retrieval, controlled session ranking, selected skill revisions, extractive history, attachment handles, job event/retry history, capability discovery and scoped profiles. Live API deferred. GitHub delivery separately verified by remote receipt.

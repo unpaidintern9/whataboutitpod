@@ -28,3 +28,8 @@ Added synthetic authenticated encrypted storage API, source lineage erasure, rev
 - Synthetic streaming, stop, conversation edit/regenerate branches, deterministic follow-ups and plan export.
 - Scoped personalization, bounded evidence, explicit alias validation, repeated preference discovery, session ranking lifecycle and derived-feedback deletion.
 - Static import boundary check and nested-repository development knowledge indexing. 66 tests pass; no live backend integration.
+
+## Increment 08
+- Explicit terminology and session ranking integrated into retrieval; scoped profile and conflict review.
+- Bounded user-only history, selected revisions, local attachment handles, job event and revision history, retry limits and versioned discovery.
+- Development evidence verification and committed source provenance; 75 passing tests. Live API and real reviewer activation remain deferred.
