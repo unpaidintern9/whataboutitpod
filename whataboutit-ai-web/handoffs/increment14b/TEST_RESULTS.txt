@@ -1,0 +1,19 @@
+Command: npm test
+  type: 'test'
+  ...
+1..148
+# tests 148
+# suites 0
+# pass 148
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1460.564327
+ok 131 - I14B embedding transport is fixed origin, model, shape and bounded batch
+ok 132 - I14B embedding failures reject bad shape and vector values without fallback
+ok 133 - I14B model selects skills, scoped hybrid evidence and per-chat history; no execution
+ok 134 - I14B cancellation and failed model response do not persist history or fake completion
+ok 135 - I14B real loopback preview requires local cookie and origin and returns ordered model events
+ok 136 - I14B account R2 catalog filters unapproved episodes; only manifest metadata is read
+ok 137 - I14B persisted semantic cache restores exact scoped vectors and rejects stale, foreign and malformed rows
