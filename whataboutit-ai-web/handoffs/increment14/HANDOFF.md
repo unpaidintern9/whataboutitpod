@@ -23,6 +23,6 @@ Baseline: remote `29aaa9b070a6cdc9362b8f4d65730981e8026954`, local 131 passing t
 | 17 | Actual generated artifact metadata | BLOCKED | No live job or contract |
 | 18 | Separate output storage and Studio write-back contract | PARTIAL | Required namespace/checksum/approval contract documented; not agreed or implemented |
 | 19 | Controlled end-to-end production workflow | BLOCKED | Cannot establish authorized backend access |
-| 20 | Regression and verified GitHub delivery | PARTIAL | 137 local tests (131 existing + 6 new); loopback storage and compiled desktop/mobile fixture passed; remote verification pending |
+| 20 | Regression and verified GitHub delivery | PASS | 137 local tests (131 existing + 6 new); loopback storage and compiled desktop/mobile fixture passed; exact changed blobs verified on GitHub |
 
-Acceptance before remote verification: 1 scoped demo pass, 10 partial (including delivery), 9 blocked. Real execution is not complete. The local HTTP Studio tests send requests to an actual loopback server with synthetic responses; no production network or bytes are claimed. Browser fixture remains restricted from native HTTP navigation.
+Final acceptance: 2 scoped passes (1 demo, 1 engineering), 9 partial, 9 blocked. Real execution is not complete. The local HTTP Studio tests send requests to an actual loopback server with synthetic responses; no production network or bytes are claimed. Browser fixture remains restricted from native HTTP navigation.
