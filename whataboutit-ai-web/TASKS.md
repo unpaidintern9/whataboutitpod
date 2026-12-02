@@ -24,7 +24,7 @@ Status applies to Increment 05. Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md.
 | T18 | Automated verification and evaluation | PARTIAL | 55 unit tests, real loopback storage HTTP tests and compiled browser fixtures; actual HTTP browser, full accessibility/security and skill evaluations pending |
 | T19 | Authentication and private persistence | PARTIAL | Synthetic localStorage UI; separate bearer-authenticated AES-GCM loopback storage API with CAS, expiry and deletion verified; production auth/UI connection and cross-device sync pending |
 | T20 | Backend API integration, job monitoring, artifacts | DEFERRED | User directed API later; no live calls or changes |
-| T21 | Git delivery | BLOCKED_REMOTE | Local commit and bundle; source-only public feature-branch authorized; direct Git transport unavailable; remote readback pending |
+| T21 | Git delivery | PASS | GitHub feature branch source snapshot committed and tree hash verified; main unchanged; see increment06/GITHUB_RECEIPT.md |
 | T22 | Security, packaging and handoff | PASS_DEMO | No credentials or real media; source-only feature branch authorized; verification archive |
 | T23 | RAG architecture and rules | PASS | Typed contracts, isolated engine modules and scoped rules |
 | T24 | Knowledge library | PASS_DEMO | Text/file import UI, source list, search and index removal; browser exercised text flow |
