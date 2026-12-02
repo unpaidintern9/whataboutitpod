@@ -1,0 +1,5 @@
+npm test: 66 passed, 0 failed (55 baseline + 11 new).
+python tests/private_http.py: PASS actual loopback HTTP authentication, encryption, CAS, isolation, deletion.
+python tests/browser_increment06.py: PASS compiled-module fixture; native HTTP blocked.
+Native HTTP browser blocked: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:4188/
+PASS compiled module fixture : stream cancellation, complete response, regeneration without duplicate prompt, edit branch, mobile navigation/overflow

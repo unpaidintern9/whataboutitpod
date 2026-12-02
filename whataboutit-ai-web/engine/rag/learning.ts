@@ -5,3 +5,5 @@ export function evaluateRanking(p:RankingProposal,baseline:number[],candidate:nu
 export function approveRanking(p:RankingProposal,reviewer:string):RankingProposal{if(p.state!=='evaluated'||!reviewer||reviewer===p.author)throw Error('Independent review required');return {...p,state:'approved',reviewer};}
 export function rollbackRanking(p:RankingProposal):RankingProposal{if(p.state!=='approved')throw Error('Not active');return {...p,state:'rolled-back'};}
 export const rankingBoost=(p:RankingProposal):Partial<Record<Collection,number>>=>p.state==='approved'?{[p.collection]:p.boost}:{};
+/** The runtime accepts only a freshly evaluated proposal and an independently identified reviewer. No browser snapshot grants authority. */
+export class SessionRanking{private proposal?:RankingProposal;activate(evaluated:RankingProposal,reviewer:string){if(this.proposal?.state==='approved')throw Error('Rollback active ranking first');this.proposal=approveRanking(evaluated,reviewer);}boost(){return this.proposal?rankingBoost(this.proposal):{};}rollback(){if(!this.proposal)throw Error('No active ranking');this.proposal=rollbackRanking(this.proposal);}}

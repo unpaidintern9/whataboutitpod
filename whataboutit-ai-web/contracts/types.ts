@@ -6,3 +6,5 @@ export interface Feedback {id:string;owner:string;kind:'accepted'|'rejected'|'ed
 export interface Skill {id:string;version:string;purpose:string;requiredInputs:string[];outputContract:string;tools:Capability[];capabilities:Capability[];permissions:string[];memoryScopes:Scope[];cost:'none'|'metered';constraints:string[];evaluations:string[];approvalRequired:boolean;enabled:boolean}
 export interface Request {text:string;project?:string;attachmentNames?:string[]}
 export interface Result {text:string;skill:string;mode:'demonstration';status:'complete'|'unavailable';appliedPreferences:string[];citations?:Citation[]}
+
+export const demoCapabilities: Capability[]=['synthetic-content'];

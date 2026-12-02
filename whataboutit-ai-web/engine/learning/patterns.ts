@@ -11,3 +11,5 @@ export function discoverPatterns(events:Feedback[],owner:string,input:Preference
  const now=distinct[distinct.length-1].createdAt;const m:Memory={...p,id,owner,source:'feedback:'+ids.join(','),confidence:.75,createdAt:now,updatedAt:now,approved:false,retention:'until-deleted',revision:1,history:['candidate from repeated structured feedback']};
  if(conflicts(m,existing).length)return;return m;
 }
+/** Discover only repeated, noncontradictory structured corrections; approval remains explicit. */
+export function discoverAllPatterns(events:Feedback[],owner:string,existing:Memory[]):Memory[]{const candidates:Memory[]=[];for(const e of events.filter(e=>e.owner===owner&&e.preference&&['edited','preferred'].includes(e.kind))){try{const p=discoverPatterns(events,owner,{category:e.preference!.category as PreferenceInput['category'],scope:e.preference!.scope,project:e.preference!.project,value:e.correction},[...existing,...candidates]);if(p)candidates.push(p);}catch{/* malformed candidate is not a preference */}}return candidates;}

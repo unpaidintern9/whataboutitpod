@@ -50,3 +50,5 @@ Increment 04 exact 20-objective acceptance matrix: `handoffs/increment04/HANDOFF
 Increment 05 exact 20-objective acceptance matrix: `handoffs/increment05/HANDOFF.md` (9 scoped passes, 10 partial, 1 blocked).
 
 Increment 06 exact 20-objective acceptance matrix: `handoffs/increment06/HANDOFF.md`.
+
+Increment 07 exact 20-objective acceptance matrix: `handoffs/increment07/HANDOFF.md`. 66 automated tests; simulated streaming and branch UI, memory relevance, bounded evidence, feedback patterns, deletion lineage, contract boundary checks and nested development RAG indexing. Production integration remains deferred; verify remote delivery receipt separately.

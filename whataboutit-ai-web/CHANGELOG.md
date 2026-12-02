@@ -23,3 +23,8 @@ Added synthetic authenticated encrypted storage API, source lineage erasure, rev
 - Conversational multi-intent planning and scoped evidence; bounded attachment selection, plan cards, explicit approval/revision/cancellation.
 - Feedback-derived review-only skill proposals with synthetic persistence; development RAG includes handoffs.
 - 55 passing tests and compiled-module desktop/mobile browser fixture. Real backend, browser HTTP navigation and private frontend storage remain outstanding.
+
+## Increment 07
+- Synthetic streaming, stop, conversation edit/regenerate branches, deterministic follow-ups and plan export.
+- Scoped personalization, bounded evidence, explicit alias validation, repeated preference discovery, session ranking lifecycle and derived-feedback deletion.
+- Static import boundary check and nested-repository development knowledge indexing. 66 tests pass; no live backend integration.

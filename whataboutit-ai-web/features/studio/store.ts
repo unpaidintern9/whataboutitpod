@@ -1,3 +1,4 @@
+import {branchMessages} from '../assistant/conversation.js';
 import {reviseWorkflow,type WorkflowRevision} from './workflows.js';
 import type {Citation} from '../../contracts/rag.js';
 export interface Message {role:'user'|'assistant';text:string;skill?:string;citations?:Citation[]}
@@ -14,6 +15,7 @@ export class StudioStore {
  restoreValidated(state:StudioState){this.state=structuredClone(state);}
  snapshot(){return structuredClone(this.state)}
  createChat(project?:string){if(project&&!this.state.episodes.some(e=>e.id===project))throw Error('Unknown episode');const chat={id:this.id(),title:'New chat',messages:[],project};this.state.conversations.push(chat);return chat.id;}
+ branchChat(id:string,index:number,replacement?:string){const source=this.state.conversations.find(c=>c.id===id);if(!source)throw Error('Unknown chat');const messages=branchMessages(source,index,replacement);const next=this.createChat(source.project);const branch=this.state.conversations.find(c=>c.id===next)!;branch.title=('Branch: '+source.title).slice(0,60);branch.messages=messages;return next;}
  addMessage(id:string,message:Message){const c=this.state.conversations.find(x=>x.id===id);if(!c)throw Error('Unknown chat');const text=bounded(message.text,10000);c.messages.push({...message,text});if(c.title==='New chat'&&message.role==='user')c.title=text.slice(0,60);}
  deleteChat(id:string){this.state.conversations=this.state.conversations.filter(c=>c.id!==id);}
  addEpisode(title:string,duration:number){if(!Number.isFinite(duration)||duration<=0||duration>86400)throw Error('Duration must be 1–86400 seconds');const e={id:this.id(),title:bounded(title),transcript:'',duration};this.state.episodes.push(e);return e.id;}
