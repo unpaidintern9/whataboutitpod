@@ -1,3 +1,5 @@
+import type {ProjectRecord} from '../../contracts/project.js';
+import {validateProjects} from '../../engine/project/records.js';
 import {branchMessages} from '../assistant/conversation.js';
 import {reviseWorkflow,type WorkflowRevision} from './workflows.js';
 import type {Citation} from '../../contracts/rag.js';
@@ -6,13 +8,14 @@ export interface Conversation {id:string;title:string;messages:Message[];project
 export interface Episode {id:string;title:string;transcript:string;duration:number}
 export interface Clip {id:string;episodeId:string;title:string;start:number;end:number}
 export type Workflow=WorkflowRevision;
-export interface StudioState {conversations:Conversation[];episodes:Episode[];clips:Clip[];workflows:Workflow[];caption:{foreground:string;background:string;size:number}}
+export interface StudioState {projects?:ProjectRecord[];conversations:Conversation[];episodes:Episode[];clips:Clip[];workflows:Workflow[];caption:{foreground:string;background:string;size:number}}
 export const emptyState=():StudioState=>({conversations:[],episodes:[],clips:[],workflows:[],caption:{foreground:'#fff5f7',background:'#190b18',size:32}});
 const bounded=(value:string,max=200)=>{const t=value.trim();if(!t||t.length>max)throw Error(`Enter 1–${max} characters`);return t;};
 export class StudioStore {
  private state=emptyState();constructor(private id:()=>string){}
  /** Internal synthetic snapshot loader; caller validates all references first. */
  restoreValidated(state:StudioState){this.state=structuredClone(state);}
+ setProjects(records:ProjectRecord[]){this.state.projects=validateProjects(records,this.state.episodes);}
  snapshot(){return structuredClone(this.state)}
  createChat(project?:string){if(project&&!this.state.episodes.some(e=>e.id===project))throw Error('Unknown episode');const chat={id:this.id(),title:'New chat',messages:[],project};this.state.conversations.push(chat);return chat.id;}
  branchChat(id:string,index:number,replacement?:string){const source=this.state.conversations.find(c=>c.id===id);if(!source)throw Error('Unknown chat');const messages=branchMessages(source,index,replacement);const next=this.createChat(source.project);const branch=this.state.conversations.find(c=>c.id===next)!;branch.title=('Branch: '+source.title).slice(0,60);branch.messages=messages;return next;}

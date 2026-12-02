@@ -1,3 +1,4 @@
+import type {ProjectContext} from '../../contracts/project.js';
 import type {Capability,Skill} from '../../contracts/types.js';
 import type {AttachmentDescriptor,AssistantPlan,PlanStep} from '../../contracts/assistant.js';
 import {registry} from '../skills/registry.js';
@@ -10,7 +11,7 @@ import {relevantMemory} from '../memory/relevance.js';
 import type {MemoryStore} from '../memory/store.js';
 
 export interface PlanningInput {request:string;project?:string;attachments:readonly AttachmentDescriptor[];}
-export interface PlanningMessage {request:string;project?:string;attachments:readonly AttachmentDescriptor[];skills:readonly (Pick<Skill,'id'|'version'|'purpose'|'capabilities'|'enabled'|'approvalRequired'>&{instructions:string})[];evidence?:ReturnType<typeof assemble>;}
+export interface PlanningMessage {request:string;project?:string;attachments:readonly AttachmentDescriptor[];projectContext?:ProjectContext;skills:readonly (Pick<Skill,'id'|'version'|'purpose'|'capabilities'|'enabled'|'approvalRequired'>&{instructions:string})[];evidence?:ReturnType<typeof assemble>;}
 /** This is an internal contract, not an asserted Qwen/OpenAPI wire schema. */
 export interface ModelPlanner {propose(input:PlanningMessage,signal:AbortSignal):Promise<unknown>}
 interface ProposedStep {skill:string;dependsOn:string[]}
@@ -25,12 +26,12 @@ export function validateProposal(value:unknown):ProposedStep[]{
  return out;
 }
 /** Model output never supplies permissions, capability availability, owner, project or execution status. */
-export async function planWithModel(model:ModelPlanner,input:PlanningInput,memory:MemoryStore,available:readonly Capability[],signal:AbortSignal,knowledge?:KnowledgeStore):Promise<AssistantPlan>{
+export async function planWithModel(model:ModelPlanner,input:PlanningInput,memory:MemoryStore,available:readonly Capability[],signal:AbortSignal,knowledge?:KnowledgeStore,context?:ProjectContext):Promise<AssistantPlan>{
  if(typeof input.request!=='string'||!input.request.trim()||input.request.length>4000)throw Error('Invalid request');
- signal.throwIfAborted();const files=attachments(input.attachments);
- const message:PlanningMessage={request:input.request,project:input.project,attachments:files,skills:registry.map(({id,version,purpose,capabilities,enabled,approvalRequired})=>({id,version,purpose,capabilities:[...capabilities],enabled,approvalRequired,instructions:instructions[id]})),evidence:knowledge?assemble(knowledge,input.request.slice(0,2000),'planning',[],input.project):undefined};
+ if(context&&context.project.id!==input.project)throw Error('Project context mismatch');signal.throwIfAborted();const files=attachments(input.attachments);
+ const message:PlanningMessage={request:input.request,project:input.project,attachments:files,projectContext:context,skills:registry.map(({id,version,purpose,capabilities,enabled,approvalRequired})=>({id,version,purpose,capabilities:[...capabilities],enabled,approvalRequired,instructions:instructions[id]})),evidence:knowledge?assemble(knowledge,input.request.slice(0,2000),'planning',[],input.project):undefined};
  const proposal=validateProposal(await model.propose(structuredClone(message),signal));signal.throwIfAborted();
  const steps:PlanStep[]=proposal.map(p=>{const skill=registry.find(s=>s.id===p.skill)!;const missing=skill.capabilities.filter(c=>!available.includes(c));const ready=authorize(skill,[...available],['demo:execute']);return {skill:skill.id,version:skill.version,dependsOn:p.dependsOn,status:ready?'ready':'unavailable',missing,reason:ready?'Synthetic planning available':missing.length?'Backend capability not connected':'Skill disabled or approval required',preferences:relevantMemory(memory,skill,input.project).map(m=>({category:m.category,value:m.value}))};});
  const requiresMedia=steps.some(s=>registry.find(x=>x.id===s.skill)!.capabilities.some(c=>['vision','transcription','audio-enhancement','episode-processing','clip-generation'].includes(c)));
- return {mode:'demonstration',request:input.request,project:input.project,attachments:files,steps,requiresMedia,warnings:['Model proposal validated for planning only. No tool executed.']};
+ return {mode:'demonstration',projectContext:context,request:input.request,project:input.project,attachments:files,steps,requiresMedia,warnings:['Model proposal validated for planning only. No tool executed.']};
 }

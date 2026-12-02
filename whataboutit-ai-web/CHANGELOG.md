@@ -47,3 +47,9 @@ Added synthetic authenticated encrypted storage API, source lineage erasure, rev
 - Add validated asynchronous model proposal boundary, semantic embedding response port and multipart sizing/resume preparation.
 - Extract reusable DOM controls; preserve lightweight frontend.
 - Preserve revised roadmap through Increment 15; defer authentication/deployment and candidate skill activation.
+
+## Increment 11 — project intelligence
+- Added validated versioned production profiles and explicit continuity links; approval and inheritance recorded in synthetic snapshots.
+- Project context is attached to local production plans and available to the injected model planner. Stale plan context cannot be approved or exported. Source deletion revokes linked decision history and inherited descendants.
+- Added asynchronous version-bound semantic index adapter with test vectors, plus three plan-only candidate functions. No new active skills or provider calls.
+- Extracted project controller and interface; 106 tests and browser fixture verified.
