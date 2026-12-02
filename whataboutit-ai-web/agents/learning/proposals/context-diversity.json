@@ -1,0 +1,28 @@
+{
+  "id": "ab6e5aee1b4d401889c2c4cb07dd8b23780a7f2c0202b3804d7289b5358ac736",
+  "skill": "rag-development",
+  "baseline": "a16e3adb57d201acaba5fad6bbf61d4b1dcbffe8c69a57fce1dfb879ffc4e08d",
+  "change": "Document source diversity as a retrieval-context fixture: preserve verified quotes and strict serialized budgets while preferring distinct source IDs. No permission change.",
+  "evidence": [
+    {
+      "task": "I09-10",
+      "test": "I09 context diversity retains exact quotes under the serialized budget",
+      "result": "pass",
+      "sha256": "6fb1374649ace65a54bbde22072cf7de8e6db69e51aca9b5eb1e15b8e65c4a2c",
+      "commit": "0d75674a9c88112a3dd7583cd79ad0f63034824e",
+      "path": "handoffs/increment09/TEST_RESULTS.txt"
+    }
+  ],
+  "author": "development-demo",
+  "status": "evaluated",
+  "history": [
+    "proposed",
+    "evaluated"
+  ],
+  "evaluation": [
+    {
+      "name": "I09 context diversity retains exact quotes under the serialized budget",
+      "pass": true
+    }
+  ]
+}
