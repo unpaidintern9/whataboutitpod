@@ -24,7 +24,7 @@ test('disabled and incomplete configuration fail closed',async()=>{
  for(const e of [{WAI_PRIVATE_CHAT_ENABLED:'0'},{WAI_ACCESS_AUDIENCE:''},{WAI_ALLOWED_EMAILS:''}]){const {handler,calls}=fixture({env:e});assert.equal((await handler(request())).status,503);assert.equal(calls.length,0);}
 });
 test('reject missing, expired, wrong audience, issuer, email, future nbf, algorithm and forged signature',async()=>{
- const {handler}=fixture();const good=token();const bad=good.split('.');bad[2]='a'+bad[2].slice(1);
+ const {handler}=fixture();const good=token();const bad=good.split('.');bad[2]=(bad[2][0]==='a'?'b':'a')+bad[2].slice(1);
  for(const jwt of ['',token({exp:now/1000}),token({aud:['wrong']}),token({iss:'https://wrong.cloudflareaccess.com'}),token({email:'other@example.com'}),token({nbf:now/1000+1}),token({},{alg:'none'}),bad.join('.')])assert.equal((await handler(request('/api/private/status',jwt))).status,403);
 });
 test('signed and authorized status reports no media or persistence',async()=>{
