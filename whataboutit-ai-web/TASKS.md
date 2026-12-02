@@ -69,4 +69,6 @@ Increment 14 exact 20-objective ledger: `handoffs/increment14/HANDOFF.md`. 137 t
 
 Increment 14 continuation: `handoffs/increment14-resume/HANDOFF.md`. GitHub Actions account discovery, deployed source inspection and exact managed Qwen synthetic inference verified. Server-only managed-model adapter added; 141/141 local tests. Custom Worker application auth and OpenAPI remain unresolved (anonymous 403), AI-to-Studio binding absent, real media and embeddings not verified. Do not mark live end-to-end complete.
 
-Increment 14B: `handoffs/increment14b/HANDOFF.md`. 148/148 local tests; live preview uses isolated synthetic knowledge and server-only Qwen/embedding ports; Studio metadata allowlist and revision indexing; no original media, real jobs or deployment. Live CI and remote merge evidence pending.
+Increment 14B: `handoffs/increment14b/HANDOFF.md`. 148/148 local tests; live preview uses isolated synthetic knowledge and server-only Qwen/embedding ports; Studio metadata allowlist and revision indexing; no original media, real jobs or deployment. Live CI run 46968837046 passed (148/148, live embeddings, Qwen + hybrid retrieval + verified citation, 38 Studio episode-index entries, one metadata manifest). 6 scoped passes, 9 partial, 5 blocked; main merge receipt separate.
+
+Current integration evidence: `handoffs/increment14b/HANDOFF.md`. Actual managed Qwen/BGE are verified with synthetic inputs; no real-media access, custom Worker auth, job execution, or production browser deployment. Preserve this boundary.
