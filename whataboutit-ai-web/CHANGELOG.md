@@ -64,3 +64,8 @@ Added synthetic authenticated encrypted storage API, source lineage erasure, rev
 - Expanded deterministic behavioral and production profile evaluations; candidate and preference outcome helpers; labeled scoped retrieval metrics.
 - Added source-inspected Studio manifest/key resolver and read-only discovery port, configuration label and integration contract.
 - Added development skill gap verification tooling; 131 tests passed; independent review required.
+
+## Increment 14 (partial, live integration blocked)
+- Read-only source-inspected Studio HTTP adapter, explicit project mapping, bounded server transport, exact manifest revision and SHA-256 HEAD receipt validation. Verified using actual local HTTP with synthetic responses.
+- Hybrid lexical/semantic adapter rank fusion and bounded provider context with authoritative instructions, scoped preferences and exact current evidence. No actual Qwen/embedding calls.
+- Documented exact integration prerequisites. 137 local automated tests passed; no live contract, credentials, production media or deployment accessed.

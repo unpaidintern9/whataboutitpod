@@ -1,0 +1,840 @@
+
+> whataboutit-ai-web@0.1.0 test
+> npm run build && node --test tests/*.test.mjs
+
+
+> whataboutit-ai-web@0.1.0 build
+> node scripts/generate-skill-registry.mjs && tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: registry and malformed definitions
+ok 1 - registry and malformed definitions
+  ---
+  duration_ms: 0.70684
+  type: 'test'
+  ...
+# Subtest: disabled media cannot run even with capability and approval
+ok 2 - disabled media cannot run even with capability and approval
+  ---
+  duration_ms: 0.383405
+  type: 'test'
+  ...
+# Subtest: missing grant fails
+ok 3 - missing grant fails
+  ---
+  duration_ms: 0.107351
+  type: 'test'
+  ...
+# Subtest: complete feedback lifecycle
+ok 4 - complete feedback lifecycle
+  ---
+  duration_ms: 1.013018
+  type: 'test'
+  ...
+# Subtest: owner separation
+ok 5 - owner separation
+  ---
+  duration_ms: 0.232359
+  type: 'test'
+  ...
+# Subtest: attachment names cannot grant permissions or create memory
+ok 6 - attachment names cannot grant permissions or create memory
+  ---
+  duration_ms: 0.141152
+  type: 'test'
+  ...
+# Subtest: bounded input
+ok 7 - bounded input
+  ---
+  duration_ms: 0.156896
+  type: 'test'
+  ...
+# Subtest: development intelligence proposal/evaluate/approval/rollback; no self approval
+ok 8 - development intelligence proposal/evaluate/approval/rollback; no self approval
+  ---
+  duration_ms: 1.639207
+  type: 'test'
+  ...
+# Subtest: feedback evidence does not directly change preferences
+ok 9 - feedback evidence does not directly change preferences
+  ---
+  duration_ms: 0.442914
+  type: 'test'
+  ...
+# Subtest: conflicting preferences need explicit replacement; disabled memory ignored
+ok 10 - conflicting preferences need explicit replacement; disabled memory ignored
+  ---
+  duration_ms: 2.428156
+  type: 'test'
+  ...
+# Subtest: project preferences only apply in matching episode
+ok 11 - project preferences only apply in matching episode
+  ---
+  duration_ms: 1.28059
+  type: 'test'
+  ...
+# Subtest: studio history, episode transcript, clip bounds and workflow presets
+ok 12 - studio history, episode transcript, clip bounds and workflow presets
+  ---
+  duration_ms: 0.905978
+  type: 'test'
+  ...
+# Subtest: API adapter exposes synthetic capability only
+ok 13 - API adapter exposes synthetic capability only
+  ---
+  duration_ms: 0.308453
+  type: 'test'
+  ...
+# Subtest: I04-01 synthetic state roundtrip preserves episodes, messages, approved preferences and source citations
+ok 14 - I04-01 synthetic state roundtrip preserves episodes, messages, approved preferences and source citations
+  ---
+  duration_ms: 6.182099
+  type: 'test'
+  ...
+# Subtest: I04-02 corrupt, oversized, foreign and invalid referenced storage fails closed
+ok 15 - I04-02 corrupt, oversized, foreign and invalid referenced storage fails closed
+  ---
+  duration_ms: 0.537396
+  type: 'test'
+  ...
+# Subtest: I04-03 deletion and source revision counters survive restore
+ok 16 - I04-03 deletion and source revision counters survive restore
+  ---
+  duration_ms: 1.369293
+  type: 'test'
+  ...
+# Subtest: I04-06 application skill revisions preserve capabilities and require evaluation and independent review
+ok 17 - I04-06 application skill revisions preserve capabilities and require evaluation and independent review
+  ---
+  duration_ms: 0.578217
+  type: 'test'
+  ...
+# Subtest: I04-07 pattern inference needs distinct structured corrections and approval
+ok 18 - I04-07 pattern inference needs distinct structured corrections and approval
+  ---
+  duration_ms: 0.297826
+  type: 'test'
+  ...
+# Subtest: I04-08 project approved writing preference overrides personal preference
+ok 19 - I04-08 project approved writing preference overrides personal preference
+  ---
+  duration_ms: 0.33332
+  type: 'test'
+  ...
+# Subtest: I04-09 cited source feedback requires current evidence and two independent sources
+ok 20 - I04-09 cited source feedback requires current evidence and two independent sources
+  ---
+  duration_ms: 7.151872
+  type: 'test'
+  ...
+# Subtest: I04-10 expanded retrieval fixture ranks relevant sources and rejects unauthorized scope
+ok 21 - I04-10 expanded retrieval fixture ranks relevant sources and rejects unauthorized scope
+  ---
+  duration_ms: 3.009171
+  type: 'test'
+  ...
+# Subtest: I04-11 WebVTT extraction preserves explicit cue intervals and rejects malformed or overlapping cues
+ok 22 - I04-11 WebVTT extraction preserves explicit cue intervals and rejects malformed or overlapping cues
+  ---
+  duration_ms: 1.044717
+  type: 'test'
+  ...
+# Subtest: I04-12 conversational retrieval recognizes archive questions without granting processing
+ok 23 - I04-12 conversational retrieval recognizes archive questions without granting processing
+  ---
+  duration_ms: 1.665276
+  type: 'test'
+  ...
+# Subtest: I04-13 skill context excludes unauthorized memory scopes and unapproved preferences
+ok 24 - I04-13 skill context excludes unauthorized memory scopes and unapproved preferences
+  ---
+  duration_ms: 0.488342
+  type: 'test'
+  ...
+# Subtest: I04-16 media-linked clip intervals respect actual decoded duration
+ok 25 - I04-16 media-linked clip intervals respect actual decoded duration
+  ---
+  duration_ms: 0.198057
+  type: 'test'
+  ...
+# Subtest: I04-17 workflow execution uses allowlisted steps and stops on unavailable or failed step
+ok 26 - I04-17 workflow execution uses allowlisted steps and stops on unavailable or failed step
+  ---
+  duration_ms: 0.370856
+  type: 'test'
+  ...
+# Subtest: I04-18 versioned workflow preserves immutable revision history
+ok 27 - I04-18 versioned workflow preserves immutable revision history
+  ---
+  duration_ms: 0.248142
+  type: 'test'
+  ...
+# Subtest: private store authentication, encryption, isolation, CAS, restart, expiry and deletion
+ok 28 - private store authentication, encryption, isolation, CAS, restart, expiry and deletion
+  ---
+  duration_ms: 16.235511
+  type: 'test'
+  ...
+# Subtest: encrypted snapshot corruption and wrong key fail closed
+ok 29 - encrypted snapshot corruption and wrong key fail closed
+  ---
+  duration_ms: 4.170403
+  type: 'test'
+  ...
+# Subtest: snapshot version gate and derived citation erasure
+ok 30 - snapshot version gate and derived citation erasure
+  ---
+  duration_ms: 1.995091
+  type: 'test'
+  ...
+# Subtest: revision registry replay and defensive rollback
+ok 31 - revision registry replay and defensive rollback
+  ---
+  duration_ms: 0.866389
+  type: 'test'
+  ...
+# Subtest: skill-specific fixtures for content, brand, assistant and unavailable media
+ok 32 - skill-specific fixtures for content, brand, assistant and unavailable media
+  ---
+  duration_ms: 2.64172
+  type: 'test'
+  ...
+# Subtest: source completeness indicators and explicit contradictions
+ok 33 - source completeness indicators and explicit contradictions
+  ---
+  duration_ms: 1.222893
+  type: 'test'
+  ...
+# Subtest: ranking fixture measures actual reciprocal rank and gates activation
+ok 34 - ranking fixture measures actual reciprocal rank and gates activation
+  ---
+  duration_ms: 9.003739
+  type: 'test'
+  ...
+# Subtest: context follow-up uses prior user not assistant, multi-skill plan denies unavailable
+ok 35 - context follow-up uses prior user not assistant, multi-skill plan denies unavailable
+  ---
+  duration_ms: 0.531126
+  type: 'test'
+  ...
+# Subtest: segment editing, nonoverlap, timeline and plan-only export
+ok 36 - segment editing, nonoverlap, timeline and plan-only export
+  ---
+  duration_ms: 0.968512
+  type: 'test'
+  ...
+# Subtest: offline PDF and DOCX extraction with source locators and invalid input rejection
+ok 37 - offline PDF and DOCX extraction with source locators and invalid input rejection
+  ---
+  duration_ms: 821.957064
+  type: 'test'
+  ...
+# Subtest: multi-intent request maps registered skills with explicit ordered dependencies and no media execution
+ok 38 - multi-intent request maps registered skills with explicit ordered dependencies and no media execution
+  ---
+  duration_ms: 2.383513
+  type: 'test'
+  ...
+# Subtest: attachment descriptors bounded and filenames safe
+ok 39 - attachment descriptors bounded and filenames safe
+  ---
+  duration_ms: 0.342654
+  type: 'test'
+  ...
+# Subtest: capability alone does not enable disabled skills; no selected skill substitution
+ok 40 - capability alone does not enable disabled skills; no selected skill substitution
+  ---
+  duration_ms: 0.159639
+  type: 'test'
+  ...
+# Subtest: scoped approved preferences applied to relevant plan steps only
+ok 41 - scoped approved preferences applied to relevant plan steps only
+  ---
+  duration_ms: 0.5732
+  type: 'test'
+  ...
+# Subtest: plan evidence stays within application owner and project, and verifies current revisions
+ok 42 - plan evidence stays within application owner and project, and verifies current revisions
+  ---
+  duration_ms: 2.807209
+  type: 'test'
+  ...
+# Subtest: local planning lifecycle, cancellation, revision checks and conversation isolation
+ok 43 - local planning lifecycle, cancellation, revision checks and conversation isolation
+  ---
+  duration_ms: 1.584255
+  type: 'test'
+  ...
+# Subtest: independent feedback creates proposal only; browser snapshot cannot restore approved authority
+ok 44 - independent feedback creates proposal only; browser snapshot cannot restore approved authority
+  ---
+  duration_ms: 0.982283
+  type: 'test'
+  ...
+# Subtest: I07 stream reconstructs final answer and rejects mismatched terminal event
+ok 45 - I07 stream reconstructs final answer and rejects mismatched terminal event
+  ---
+  duration_ms: 5.51567
+  type: 'test'
+  ...
+# Subtest: I07 retries only before output and never retries a visible partial response
+ok 46 - I07 retries only before output and never retries a visible partial response
+  ---
+  duration_ms: 0.593821
+  type: 'test'
+  ...
+# Subtest: I07 cancellation and timeout suppress late output
+ok 47 - I07 cancellation and timeout suppress late output
+  ---
+  duration_ms: 44.803161
+  type: 'test'
+  ...
+# Subtest: I07 conversation branching preserves original and project; edit only user messages
+ok 48 - I07 conversation branching preserves original and project; edit only user messages
+  ---
+  duration_ms: 1.123595
+  type: 'test'
+  ...
+# Subtest: I07 approved alias expansion and bounded exact evidence do not widen project scope
+ok 49 - I07 approved alias expansion and bounded exact evidence do not widen project scope
+  ---
+  duration_ms: 2.830835
+  type: 'test'
+  ...
+# Subtest: I07 personalization resolves project precedence and ignores unapproved memory
+ok 50 - I07 personalization resolves project precedence and ignores unapproved memory
+  ---
+  duration_ms: 0.682002
+  type: 'test'
+  ...
+# Subtest: I07 deletion propagates to repeated-feedback derived preferences
+ok 51 - I07 deletion propagates to repeated-feedback derived preferences
+  ---
+  duration_ms: 0.33988
+  type: 'test'
+  ...
+# Subtest: I07 job events enforce sequence, progress and terminal status
+ok 52 - I07 job events enforce sequence, progress and terminal status
+  ---
+  duration_ms: 0.235864
+  type: 'test'
+  ...
+# Subtest: I07 architecture contracts and engine never depend on application, server or feature modules
+ok 53 - I07 architecture contracts and engine never depend on application, server or feature modules
+  ---
+  duration_ms: 2.522883
+  type: 'test'
+  ...
+# Subtest: I07 repeated preference discovery is deduplicated and review-only
+ok 54 - I07 repeated preference discovery is deduplicated and review-only
+  ---
+  duration_ms: 0.609915
+  type: 'test'
+  ...
+# Subtest: I07 session ranking can activate only evaluated proposal and rollback
+ok 55 - I07 session ranking can activate only evaluated proposal and rollback
+  ---
+  duration_ms: 0.328954
+  type: 'test'
+  ...
+# Subtest: I08 terminology actually changes chat and planning retrieval without crossing scope
+ok 56 - I08 terminology actually changes chat and planning retrieval without crossing scope
+  ---
+  duration_ms: 6.398873
+  type: 'test'
+  ...
+# Subtest: I08 terminology persists with owner and schema checks; malformed restore is atomic
+ok 57 - I08 terminology persists with owner and schema checks; malformed restore is atomic
+  ---
+  duration_ms: 0.443114
+  type: 'test'
+  ...
+# Subtest: I08 ranking evaluated against actual retrieval affects default chat and can roll back
+ok 58 - I08 ranking evaluated against actual retrieval affects default chat and can roll back
+  ---
+  duration_ms: 8.09079
+  type: 'test'
+  ...
+# Subtest: I08 skill contract evaluation rejects authority changes and runtime plan selects reviewed revision
+ok 59 - I08 skill contract evaluation rejects authority changes and runtime plan selects reviewed revision
+  ---
+  duration_ms: 1.189644
+  type: 'test'
+  ...
+# Subtest: I08 extractive summaries and followup context have strict bounds and omit assistant text
+ok 60 - I08 extractive summaries and followup context have strict bounds and omit assistant text
+  ---
+  duration_ms: 0.664186
+  type: 'test'
+  ...
+# Subtest: I08 attachment handles and descriptors stay aligned after removal and invalid selection
+ok 61 - I08 attachment handles and descriptors stay aligned after removal and invalid selection
+  ---
+  duration_ms: 0.295873
+  type: 'test'
+  ...
+# Subtest: I08 job event subscriptions, bounded retry, revision history and isolation
+ok 62 - I08 job event subscriptions, bounded retry, revision history and isolation
+  ---
+  duration_ms: 2.855887
+  type: 'test'
+  ...
+# Subtest: I08 discovery version and unavailable capabilities never claim live processing
+ok 63 - I08 discovery version and unavailable capabilities never claim live processing
+  ---
+  duration_ms: 0.455833
+  type: 'test'
+  ...
+# Subtest: I08 development proposal verifier checks source bytes, named evaluations and lifecycle
+ok 64 - I08 development proposal verifier checks source bytes, named evaluations and lifecycle
+  ---
+  duration_ms: 1.723364
+  type: 'test'
+  ...
+# Subtest: I09 all 15 skills have deterministic behavioral or capability denial fixtures
+ok 65 - I09 all 15 skills have deterministic behavioral or capability denial fixtures
+  ---
+  duration_ms: 5.070662
+  type: 'test'
+  ...
+# Subtest: I09 writing feedback evaluation measures candidate and baseline actual output
+ok 66 - I09 writing feedback evaluation measures candidate and baseline actual output
+  ---
+  duration_ms: 1.19388
+  type: 'test'
+  ...
+# Subtest: I09 approved allowlisted behavior changes runtime and rollback restores baseline
+ok 67 - I09 approved allowlisted behavior changes runtime and rollback restores baseline
+  ---
+  duration_ms: 1.068081
+  type: 'test'
+  ...
+# Subtest: I09 memory evidence is scoped, deduplicated and reports missing evidence
+ok 68 - I09 memory evidence is scoped, deduplicated and reports missing evidence
+  ---
+  duration_ms: 0.421132
+  type: 'test'
+  ...
+# Subtest: I09 benchmark checks source-level recall no-match and project denial
+ok 69 - I09 benchmark checks source-level recall no-match and project denial
+  ---
+  duration_ms: 10.366117
+  type: 'test'
+  ...
+# Subtest: I09 ranking audit preserves activation and rollback without exposing mutable authority
+ok 70 - I09 ranking audit preserves activation and rollback without exposing mutable authority
+  ---
+  duration_ms: 0.859859
+  type: 'test'
+  ...
+# Subtest: I09 revision comparison preserves scope and reports changed lines without retaining text
+ok 71 - I09 revision comparison preserves scope and reports changed lines without retaining text
+  ---
+  duration_ms: 0.635623
+  type: 'test'
+  ...
+# Subtest: I09 conflict acknowledgements are invalidated by source revisions and cannot cross scope
+ok 72 - I09 conflict acknowledgements are invalidated by source revisions and cannot cross scope
+  ---
+  duration_ms: 1.159729
+  type: 'test'
+  ...
+# Subtest: I09 context diversity retains exact quotes under the serialized budget
+ok 73 - I09 context diversity retains exact quotes under the serialized budget
+  ---
+  duration_ms: 2.432157
+  type: 'test'
+  ...
+# Subtest: I09 regression evidence collection rejects incomplete, failed and duplicate TAP
+ok 74 - I09 regression evidence collection rejects incomplete, failed and duplicate TAP
+  ---
+  duration_ms: 1.585182
+  type: 'test'
+  ...
+# Subtest: I09 unified transport streams and emits job progress with artifact ready before review event
+ok 75 - I09 unified transport streams and emits job progress with artifact ready before review event
+  ---
+  duration_ms: 16.694689
+  type: 'test'
+  ...
+# Subtest: I09 stale or mismatched artifacts cannot be exported or approved
+ok 76 - I09 stale or mismatched artifacts cannot be exported or approved
+  ---
+  duration_ms: 1.075532
+  type: 'test'
+  ...
+# Subtest: I10 authoritative manifest parity and specialized instructions
+ok 77 - I10 authoritative manifest parity and specialized instructions
+  ---
+  duration_ms: 2.348952
+  type: 'test'
+  ...
+# Subtest: I10 provider proposes a multi-skill plan but cannot enable unavailable processing
+ok 78 - I10 provider proposes a multi-skill plan but cannot enable unavailable processing
+  ---
+  duration_ms: 1.446239
+  type: 'test'
+  ...
+# Subtest: I10 rejects proposed permissions, unknown tools, duplicates, forward dependencies and cycles
+ok 79 - I10 rejects proposed permissions, unknown tools, duplicates, forward dependencies and cycles
+  ---
+  duration_ms: 0.430325
+  type: 'test'
+  ...
+# Subtest: I10 model context is scoped and evidence cannot grant permissions
+ok 80 - I10 model context is scoped and evidence cannot grant permissions
+  ---
+  duration_ms: 2.104646
+  type: 'test'
+  ...
+# Subtest: I10 aborted planner cannot return a plan
+ok 81 - I10 aborted planner cannot return a plan
+  ---
+  duration_ms: 0.48708
+  type: 'test'
+  ...
+# Subtest: I10 multipart plans multi-gigabyte recordings and resumes only missing parts
+ok 82 - I10 multipart plans multi-gigabyte recordings and resumes only missing parts
+  ---
+  duration_ms: 0.45385
+  type: 'test'
+  ...
+# Subtest: I10 async embedding response validates count dimensions finite and nonzero data
+ok 83 - I10 async embedding response validates count dimensions finite and nonzero data
+  ---
+  duration_ms: 0.953289
+  type: 'test'
+  ...
+# Subtest: I11 production profiles validate camera, audio, caption, clip and workflow settings
+ok 84 - I11 production profiles validate camera, audio, caption, clip and workflow settings
+  ---
+  duration_ms: 2.245687
+  type: 'test'
+  ...
+# Subtest: I11 project decisions are versioned and only explicitly approved profiles become active
+ok 85 - I11 project decisions are versioned and only explicitly approved profiles become active
+  ---
+  duration_ms: 2.862731
+  type: 'test'
+  ...
+# Subtest: I11 explicit previous episode link and inheritance preserve approved profile and workflow revision
+ok 86 - I11 explicit previous episode link and inheritance preserve approved profile and workflow revision
+  ---
+  duration_ms: 1.185287
+  type: 'test'
+  ...
+# Subtest: I11 restored project records validate scope and persist decisions in existing snapshot
+ok 87 - I11 restored project records validate scope and persist decisions in existing snapshot
+  ---
+  duration_ms: 2.010124
+  type: 'test'
+  ...
+# Subtest: I11 context includes only current and explicitly linked previous scope, bounded whole quotes
+ok 88 - I11 context includes only current and explicitly linked previous scope, bounded whole quotes
+  ---
+  duration_ms: 8.080836
+  type: 'test'
+  ...
+# Subtest: I11 source revision invalidates approved and transitively inherited context
+ok 89 - I11 source revision invalidates approved and transitively inherited context
+  ---
+  duration_ms: 2.062032
+  type: 'test'
+  ...
+# Subtest: I11 deletion redacts linked and inherited decisions while preserving valid revision history
+ok 90 - I11 deletion redacts linked and inherited decisions while preserving valid revision history
+  ---
+  duration_ms: 1.33422
+  type: 'test'
+  ...
+# Subtest: I11 candidate director, continuity and context tools are plan only and not active registry skills
+ok 91 - I11 candidate director, continuity and context tools are plan only and not active registry skills
+  ---
+  duration_ms: 0.964997
+  type: 'test'
+  ...
+# Subtest: I11 project plan uses approved context and preserves approved local artifact reference as separate draft
+ok 92 - I11 project plan uses approved context and preserves approved local artifact reference as separate draft
+  ---
+  duration_ms: 3.416372
+  type: 'test'
+  ...
+# Subtest: I11 model planner receives project context without granting runtime authority
+ok 93 - I11 model planner receives project context without granting runtime authority
+  ---
+  duration_ms: 1.891055
+  type: 'test'
+  ...
+# Subtest: I11 async semantic fixture matches concepts without lexical overlap and rejects wrong model identity, stale revisions and foreign scope
+ok 94 - I11 async semantic fixture matches concepts without lexical overlap and rejects wrong model identity, stale revisions and foreign scope
+  ---
+  duration_ms: 1.439238
+  type: 'test'
+  ...
+# Subtest: I11 asynchronous index rejects source change during in-flight embedding and cancellation
+ok 95 - I11 asynchronous index rejects source change during in-flight embedding and cancellation
+  ---
+  duration_ms: 0.523065
+  type: 'test'
+  ...
+# Subtest: I12 multi-gigabyte simulation records exact byte totals with no file reads
+ok 96 - I12 multi-gigabyte simulation records exact byte totals with no file reads
+  ---
+  duration_ms: 309.831878
+  type: 'test'
+  ...
+# Subtest: I12 interrupted upload persists acknowledged parts and retries only missing parts
+ok 97 - I12 interrupted upload persists acknowledged parts and retries only missing parts
+  ---
+  duration_ms: 1.399708
+  type: 'test'
+  ...
+# Subtest: I12 cancellation preserves receipts and ignores in-flight late receipts
+ok 98 - I12 cancellation preserves receipts and ignores in-flight late receipts
+  ---
+  duration_ms: 0.426479
+  type: 'test'
+  ...
+# Subtest: I12 upload validation rejects fake completion and invalid or duplicated receipts
+ok 99 - I12 upload validation rejects fake completion and invalid or duplicated receipts
+  ---
+  duration_ms: 0.395092
+  type: 'test'
+  ...
+# Subtest: I12 snapshot restores running upload as paused, rejecting unknown projects and other owners
+ok 100 - I12 snapshot restores running upload as paused, rejecting unknown projects and other owners
+  ---
+  duration_ms: 0.694331
+  type: 'test'
+  ...
+# Subtest: I12 artifact creation requires completed same-project synthetic source and valid clip
+ok 101 - I12 artifact creation requires completed same-project synthetic source and valid clip
+  ---
+  duration_ms: 19.948398
+  type: 'test'
+  ...
+# Subtest: I12 artifact review revision retains previous approval and rejects stale mutations
+ok 102 - I12 artifact review revision retains previous approval and rejects stale mutations
+  ---
+  duration_ms: 17.873216
+  type: 'test'
+  ...
+# Subtest: I12 production profile change requires review revision and preserves historical profile reference
+ok 103 - I12 production profile change requires review revision and preserves historical profile reference
+  ---
+  duration_ms: 20.839303
+  type: 'test'
+  ...
+# Subtest: I12 media persistence rejects injected URL and cross-project source; deleting clip removes linked card
+ok 104 - I12 media persistence rejects injected URL and cross-project source; deleting clip removes linked card
+  ---
+  duration_ms: 18.600847
+  type: 'test'
+  ...
+# Subtest: I12 transcript playback locators reject invalid, untimed and out-of-clip cues
+ok 105 - I12 transcript playback locators reject invalid, untimed and out-of-clip cues
+  ---
+  duration_ms: 0.817946
+  type: 'test'
+  ...
+# Subtest: I12 concurrent upload attempts reject and clearing aborts active simulation
+ok 106 - I12 concurrent upload attempts reject and clearing aborts active simulation
+  ---
+  duration_ms: 0.502173
+  type: 'test'
+  ...
+# Subtest: I13 all registered skills have passing scoped contract or actual supported behavior checks
+ok 107 - I13 all registered skills have passing scoped contract or actual supported behavior checks
+  ---
+  duration_ms: 4.290693
+  type: 'test'
+  ...
+# Subtest: I13 specialized camera audio caption brand and social metadata evaluations detect mismatches
+ok 108 - I13 specialized camera audio caption brand and social metadata evaluations detect mismatches
+  ---
+  duration_ms: 1.281451
+  type: 'test'
+  ...
+# Subtest: I13 grounded highlight evaluation rejects fabricated quotations and incorrect media intervals
+ok 109 - I13 grounded highlight evaluation rejects fabricated quotations and incorrect media intervals
+  ---
+  duration_ms: 1.533449
+  type: 'test'
+  ...
+# Subtest: I13 candidate evaluations preserve project scope and explicitly require approval
+ok 110 - I13 candidate evaluations preserve project scope and explicitly require approval
+  ---
+  duration_ms: 8.44395
+  type: 'test'
+  ...
+# Subtest: I13 creative style candidate uses independent approved project decisions and flags divergence
+ok 111 - I13 creative style candidate uses independent approved project decisions and flags divergence
+  ---
+  duration_ms: 0.66726
+  type: 'test'
+  ...
+# Subtest: I13 approved production outcomes link exact feedback output project and artifact revision
+ok 112 - I13 approved production outcomes link exact feedback output project and artifact revision
+  ---
+  duration_ms: 0.548262
+  type: 'test'
+  ...
+# Subtest: I13 repeated structured feedback creates review cases and contradictions block readiness
+ok 113 - I13 repeated structured feedback creates review cases and contradictions block readiness
+  ---
+  duration_ms: 0.367011
+  type: 'test'
+  ...
+# Subtest: I13 skill comparisons measure actual supported behavior and never grant approval
+ok 114 - I13 skill comparisons measure actual supported behavior and never grant approval
+  ---
+  duration_ms: 0.845638
+  type: 'test'
+  ...
+# Subtest: I13 labeled project retrieval metrics measure precision recall diversity and isolation
+ok 115 - I13 labeled project retrieval metrics measure precision recall diversity and isolation
+  ---
+  duration_ms: 1.192778
+  type: 'test'
+  ...
+# Subtest: I13 Studio contract resolves manifest-selected versioned paths and canonical per-segment encoding
+ok 116 - I13 Studio contract resolves manifest-selected versioned paths and canonical per-segment encoding
+  ---
+  duration_ms: 0.87385
+  type: 'test'
+  ...
+# Subtest: I13 Studio resolver rejects cross-episode and traversal paths, stale references and fake verification
+ok 117 - I13 Studio resolver rejects cross-episode and traversal paths, stale references and fake verification
+  ---
+  duration_ms: 0.641351
+  type: 'test'
+  ...
+# Subtest: I13 Studio discovery authorizes before transport and revalidates exact manifest lineage
+ok 118 - I13 Studio discovery authorizes before transport and revalidates exact manifest lineage
+  ---
+  duration_ms: 0.80008
+  type: 'test'
+  ...
+# Subtest: I13 Studio references cannot substitute a different HTTP read route
+ok 119 - I13 Studio references cannot substitute a different HTTP read route
+  ---
+  duration_ms: 0.189094
+  type: 'test'
+  ...
+# Subtest: I13 development coverage identifies all four known gaps with review-only evidence requirements
+ok 120 - I13 development coverage identifies all four known gaps with review-only evidence requirements
+  ---
+  duration_ms: 21.298222
+  type: 'test'
+  ...
+# Subtest: I14 actual HTTP Studio catalog is filtered and unauthorized projects never reach transport
+ok 121 - I14 actual HTTP Studio catalog is filtered and unauthorized projects never reach transport
+  ---
+  duration_ms: 26.846651
+  type: 'test'
+  ...
+# Subtest: I14 real HTTP manifest discovery and HEAD receipt preserve source identity without reading media
+ok 122 - I14 real HTTP manifest discovery and HEAD receipt preserve source identity without reading media
+  ---
+  duration_ms: 13.692038
+  type: 'test'
+  ...
+# Subtest: I14 missing verification, changed revisions and forged routes fail closed
+ok 123 - I14 missing verification, changed revisions and forged routes fail closed
+  ---
+  duration_ms: 16.409872
+  type: 'test'
+  ...
+# Subtest: I14 transport refuses redirects, alternate origins, traversal, missing auth and aborts
+ok 124 - I14 transport refuses redirects, alternate origins, traversal, missing auth and aborts
+  ---
+  duration_ms: 3.734258
+  type: 'test'
+  ...
+# Subtest: I14 hybrid retrieval combines lexical and semantic channels with scope and deletion verification
+ok 125 - I14 hybrid retrieval combines lexical and semantic channels with scope and deletion verification
+  ---
+  duration_ms: 9.085442
+  type: 'test'
+  ...
+# Subtest: I14 provider context includes authoritative skill instructions and rejects stale or out-of-scope citations
+ok 126 - I14 provider context includes authoritative skill instructions and rejects stale or out-of-scope citations
+  ---
+  duration_ms: 1.253279
+  type: 'test'
+  ...
+# Subtest: T25 ingestion validation, duplicate and idempotent indexing
+ok 127 - T25 ingestion validation, duplicate and idempotent indexing
+  ---
+  duration_ms: 1.926869
+  type: 'test'
+  ...
+# Subtest: T26–27 extraction preserves exact source offsets and bounded chunks
+ok 128 - T26–27 extraction preserves exact source offsets and bounded chunks
+  ---
+  duration_ms: 7.761977
+  type: 'test'
+  ...
+# Subtest: T12 malformed, overlapping, out-of-range times reject; plain text has no invented timestamps
+ok 129 - T12 malformed, overlapping, out-of-range times reject; plain text has no invented timestamps
+  ---
+  duration_ms: 0.480761
+  type: 'test'
+  ...
+# Subtest: T28–29 replaceable embedding/index, vector validation and defensive copies
+ok 130 - T28–29 replaceable embedding/index, vector validation and defensive copies
+  ---
+  duration_ms: 0.392428
+  type: 'test'
+  ...
+# Subtest: T30–31/T39 deterministic retrieval fixture and abstention
+ok 131 - T30–31/T39 deterministic retrieval fixture and abstention
+  ---
+  duration_ms: 3.066037
+  type: 'test'
+  ...
+# Subtest: T32 exact citation validation rejects fabricated quote, interval or stale revision
+ok 132 - T32 exact citation validation rejects fabricated quote, interval or stale revision
+  ---
+  duration_ms: 0.388152
+  type: 'test'
+  ...
+# Subtest: T33 bounded context, read-only chat retrieval, no-match and unavailable processing
+ok 133 - T33 bounded context, read-only chat retrieval, no-match and unavailable processing
+  ---
+  duration_ms: 1.536113
+  type: 'test'
+  ...
+# Subtest: T34 realm, owner and project separation; injection is evidence only
+ok 134 - T34 realm, owner and project separation; injection is evidence only
+  ---
+  duration_ms: 0.578617
+  type: 'test'
+  ...
+# Subtest: T35 ranking proposal requires evidence, improvement and independent review; rollback
+ok 135 - T35 ranking proposal requires evidence, improvement and independent review; rollback
+  ---
+  duration_ms: 0.522183
+  type: 'test'
+  ...
+# Subtest: T36 separate engineering fixture is queryable only in development realm
+ok 136 - T36 separate engineering fixture is queryable only in development realm
+  ---
+  duration_ms: 0.648793
+  type: 'test'
+  ...
+# Subtest: T37–38 episode revision, empty transcript removes index, reindex uses monotonic revision
+ok 137 - T37–38 episode revision, empty transcript removes index, reindex uses monotonic revision
+  ---
+  duration_ms: 0.567261
+  type: 'test'
+  ...
+1..137
+# tests 137
+# suites 0
+# pass 137
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1006.814713

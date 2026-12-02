@@ -21,9 +21,9 @@ Status applies through Increment 13 (see increment-specific acceptance matrices 
 | T15 | Video/audio contextual previews | PASS_DEMO | Contextual project-scoped browser WAV/WebM decoding and transcript-linked playback; local blob cleanup; remote artifacts deferred |
 | T16 | Mobile/desktop responsiveness and installation | PARTIAL | Desktop/mobile fixture, Escape and overflow; manifest and icons served; install/device validation pending |
 | T17 | Unified API adapter | PASS_DEMO | Typed asynchronous adapter used in UI; only synthetic capability |
-| T18 | Automated verification and evaluation | PARTIAL | 131 unit tests, real loopback storage HTTP tests and compiled browser fixtures; actual HTTP browser, full accessibility/security and skill evaluations pending |
+| T18 | Automated verification and evaluation | PARTIAL | 137 unit tests, real loopback storage HTTP tests and compiled browser fixtures; actual HTTP browser, full accessibility/security and skill evaluations pending |
 | T19 | Authentication and private persistence | PARTIAL | Synthetic localStorage UI; separate bearer-authenticated AES-GCM loopback storage API with CAS, expiry and deletion verified; production auth/UI connection and cross-device sync pending |
-| T20 | Backend API integration, job monitoring, artifacts | DEFERRED | User directed API later; no live calls or changes |
+| T20 | Backend API integration, job monitoring, artifacts | BLOCKED | Increment 14 contract recovery blocked; accessible account 404 for named Workers; server-only Studio HTTP reader locally verified; no live AI calls |
 | T21 | Git delivery | PASS | GitHub feature branch source snapshot committed and tree hash verified; main unchanged; see handoffs/increment12/GITHUB_RECEIPT.md |
 | T22 | Security, packaging and handoff | PASS_DEMO | No credentials or real media; source-only feature branch authorized; verification archive |
 | T23 | RAG architecture and rules | PASS | Typed contracts, isolated engine modules and scoped rules |
@@ -33,7 +33,7 @@ Status applies through Increment 13 (see increment-specific acceptance matrices 
 | T27 | Chunking | PASS_DEMO | Bounded line/word chunks, source offsets and explicit segment intervals |
 | T28 | Embedding adapter | PASS_DEMO | Replaceable deterministic lexical feature-hash adapter; model embeddings T40 |
 | T29 | Vector index adapter | PASS_DEMO | In-memory replace/get/remove, defensive copies; durable index T40 |
-| T30 | Hybrid retrieval | PARTIAL | Keyword and lexical feature-hash cosine; true semantic retrieval deferred |
+| T30 | Hybrid retrieval | PARTIAL | Reciprocal rank fusion of lexical and async semantic adapter results verified with injected vectors; real embeddings pending |
 | T31 | Ranking | PASS_DEMO | Deterministic lexical/vector scoring; 3/3 expected top results and 1/1 no-match fixture |
 | T32 | Source citations | PASS_DEMO | Exact source quote, revision, offsets and supplied timestamps; forged and stale citations rejected |
 | T33 | Context assembly | PARTIAL | Explicit follow-up continuity, multi-intent skill plan and per-step scoped source evidence; actual chained execution pending |
@@ -64,3 +64,5 @@ Increment 11 exact 20-objective ledger: `handoffs/increment11/HANDOFF.md`. Unifi
 Increment 12 exact 20-objective ledger: `handoffs/increment12/HANDOFF.md`. Five primary navigation destinations, consolidated project/content/chat review, validated synthetic source and artifact metadata, exact simulated multipart progress/cancellation/resume, approval history and profile checks, timestamped local playback. 117 tests and ten increment-specific browser scripts passed; loopback HTTP separate. Native HTTP browser blocked, real upload and generated artifacts not implemented. GitHub implementation delivery verified (26 changed blobs, 317 unrelated files preserved, main unchanged); see `handoffs/increment12/GITHUB_RECEIPT.md`. 15 synthetic scoped passes, 1 engineering pass, 4 partial.
 
 Increment 13 original 20-objective ledger: `handoffs/increment13/HANDOFF.md`. 131 automated tests; grounded assistant and writing evaluation, production metadata and candidate evaluation, synthetic outcome linkage, retrieval metrics and four development documentation proposals. Additional Studio read-only source contract from `unpaidintern9/WhatAboutIt` at `c9423e744ca668e86e631d00f7afd38eaa160a05`: `docs/integration/STUDIO_STORAGE_CONTRACT.md`. No live source reads or media processing. GitHub implementation delivery verified: 19 changed blobs matched, 338 unrelated blobs and main preserved. See `handoffs/increment13/GITHUB_RECEIPT.md`. 16 scoped passes, 4 partial; four engineering proposals evaluated but unapproved.
+
+Increment 14 exact 20-objective ledger: `handoffs/increment14/HANDOFF.md`. 137 tests; source-inspected Studio HTTP adapter with explicit project mapping and SHA-256 receipt/revision checks; hybrid retrieval and bounded provider context. Live contract and correct Cloudflare account/authorization missing; no live execution or Studio writes. Remote delivery pending.
