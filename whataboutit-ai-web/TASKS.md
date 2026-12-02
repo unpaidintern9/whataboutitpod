@@ -72,3 +72,6 @@ Increment 14 continuation: `handoffs/increment14-resume/HANDOFF.md`. GitHub Acti
 Increment 14B: `handoffs/increment14b/HANDOFF.md`. 148/148 local tests; live preview uses isolated synthetic knowledge and server-only Qwen/embedding ports; Studio metadata allowlist and revision indexing; no original media, real jobs or deployment. Live CI run 46968837046 passed (148/148, live embeddings, Qwen + hybrid retrieval + verified citation, 38 Studio episode-index entries, one metadata manifest). 6 scoped passes, 9 partial, 5 blocked; main merge receipt separate.
 
 Current integration evidence: `handoffs/increment14b/HANDOFF.md`. Actual managed Qwen/BGE are verified with synthetic inputs; no real-media access, custom Worker auth, job execution, or production browser deployment. Preserve this boundary.
+
+
+Increment 15 checkpoint 01: [production integration acceptance ledger](handoffs/increment15/CHECKPOINT_01.md). Source-only private chat candidate and seven unexecuted regression fixtures; no live production acceptance, main merge, media processing, or default-mode change. Prior 148-test evidence is historical, not a test result for this branch.
