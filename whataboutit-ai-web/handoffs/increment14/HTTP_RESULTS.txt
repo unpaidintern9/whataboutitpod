@@ -1,0 +1,2 @@
+PASS real loopback HTTP: 401, owner mismatch, encrypted save/read, revision conflict, owner isolation, route denial, deletion
+Additional actual Studio loopback tests: see I14 tests in TEST_RESULTS.txt. Synthetic responses only.

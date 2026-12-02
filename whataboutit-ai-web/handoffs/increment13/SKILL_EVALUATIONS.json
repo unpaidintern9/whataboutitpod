@@ -1,0 +1,357 @@
+{
+  "scope": "synthetic deterministic behavior for enabled skills; contract/denial only for disabled skills",
+  "enabled": [
+    "personal-assistant",
+    "brand-guardian",
+    "content-writer"
+  ],
+  "checks": 48,
+  "passed": 48,
+  "reports": [
+    {
+      "skill": "personal-assistant",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "response",
+          "pass": true,
+          "detail": "Actual synthetic response"
+        },
+        {
+          "id": "grounded-assistant",
+          "pass": true,
+          "detail": "Actual exact-source retrieval"
+        },
+        {
+          "id": "grounded-isolation",
+          "pass": true,
+          "detail": "No other-project quote"
+        }
+      ]
+    },
+    {
+      "skill": "audio-engineer",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "brand-guardian",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "response",
+          "pass": true,
+          "detail": "Actual synthetic response"
+        }
+      ]
+    },
+    {
+      "skill": "camera-director",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "caption-designer",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "cold-open-editor",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "content-writer",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "response",
+          "pass": true,
+          "detail": "Actual synthetic response"
+        },
+        {
+          "id": "approved-preference",
+          "pass": true,
+          "detail": "Approved preference influences output"
+        }
+      ]
+    },
+    {
+      "skill": "episode-researcher",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "highlight-finder",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "podcast-editor",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "quality-reviewer",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "reel-creator",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "social-media-strategist",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "video-enhancer",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "youtube-strategist",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    }
+  ]
+}

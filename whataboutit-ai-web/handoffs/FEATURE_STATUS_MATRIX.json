@@ -1,0 +1,17 @@
+{
+  "architecture": "partial",
+  "rules": "implemented",
+  "development_skills": "starter",
+  "assistant_ui": "verified_fixture",
+  "skill_registry": "verified_compiled",
+  "memory": "demo_only",
+  "learning": "verified_demo",
+  "backend": "interface_only",
+  "auth": "not_started",
+  "persistent_storage": "not_started",
+  "episodes": "not_started",
+  "clips": "not_started",
+  "history": "not_started",
+  "media_preview": "not_started",
+  "live_inference": "blocked"
+}

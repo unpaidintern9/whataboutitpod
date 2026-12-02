@@ -1,0 +1,5 @@
+Native HTTP browser blocked: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:4192/
+PASS Studio source contract visible; no live connection claimed
+PASS navigation, 3 GiB simulated upload cancellation/resume, clip review, approval and revision history
+PASS decoded local WAV/WebM and timestamp seek, contextual chat card, revision prefill, consolidated library, validated snapshot rehydration and clear-data
+PASS compiled module fixture : mobile navigation, review card, no horizontal overflow

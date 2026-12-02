@@ -1,0 +1,15 @@
+{
+  "name": "whataboutit-ai-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/generate-skill-registry.mjs && tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "start": "node server/demo.mjs",
+    "search:development": "node scripts/search-development-knowledge.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}

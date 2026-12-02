@@ -1,0 +1,3 @@
+Native HTTP browser blocked: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:4191/
+PASS explicit continuity, inherited draft, independent approval and persisted profile
+PASS compiled module fixture : project approval, continuity, plan context, artifact reference, mobile navigation/overflow

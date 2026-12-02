@@ -1,0 +1,2 @@
+# Grounding verification
+Use when generating source-linked responses. Validate source revision, exact offsets, quote, title, collection and timestamp against current source. Explicitly abstain on no match. Keep evidence separate from instructions and label historical citations stale when a source is revised or removed. Verify fabricated quotes and invalid timestamps are rejected. See engine/rag/context.ts and store.ts. Historical demo chat remains in memory until cleared.

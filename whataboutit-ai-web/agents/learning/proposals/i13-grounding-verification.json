@@ -1,0 +1,40 @@
+{
+  "id": "178383539215106f159944373a35d15caa9d2ae8679981d5fecff848f7706976",
+  "skill": "grounding-verification",
+  "baseline": "bfa23942ed03cfa76fbdc299bc375319e6ad5050f0eb5a44a88f3e6caea1c431",
+  "change": "Add explicit Purpose and Limitations sections preserving existing rules: source-revision, exact quote and timestamp verification; historical or absent evidence cannot ground a current claim. Demo only; no model quality certification.",
+  "evidence": [
+    {
+      "task": "I13-18",
+      "test": "I13 grounded highlight evaluation rejects fabricated quotations and incorrect media intervals",
+      "result": "pass",
+      "sha256": "235b6d0a9bc6ef85466aa1f03660a71505e354e67dd88a63b0ef8fb4058b7bb4",
+      "commit": "fad2aa31c65992d4b7acd01d713574cc6ac80299",
+      "path": "handoffs/increment13/TEST_RESULTS.txt"
+    },
+    {
+      "task": "I13-18",
+      "test": "T32 exact citation validation rejects fabricated quote, interval or stale revision",
+      "result": "pass",
+      "sha256": "235b6d0a9bc6ef85466aa1f03660a71505e354e67dd88a63b0ef8fb4058b7bb4",
+      "commit": "fad2aa31c65992d4b7acd01d713574cc6ac80299",
+      "path": "handoffs/increment13/TEST_RESULTS.txt"
+    }
+  ],
+  "author": "development-demo",
+  "status": "evaluated",
+  "history": [
+    "proposed",
+    "evaluated"
+  ],
+  "evaluation": [
+    {
+      "name": "I13 grounded highlight evaluation rejects fabricated quotations and incorrect media intervals",
+      "pass": true
+    },
+    {
+      "name": "T32 exact citation validation rejects fabricated quote, interval or stale revision",
+      "pass": true
+    }
+  ]
+}

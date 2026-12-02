@@ -1,0 +1,35 @@
+{
+  "id": "video-enhancer",
+  "version": "0.1.0",
+  "purpose": "video enhancer",
+  "requiredInputs": [
+    "text"
+  ],
+  "outputContract": "Result",
+  "tools": [
+    "vision"
+  ],
+  "capabilities": [
+    "vision"
+  ],
+  "permissions": [
+    "demo:execute"
+  ],
+  "memoryScopes": [
+    "personal",
+    "brand",
+    "workflow"
+  ],
+  "cost": "metered",
+  "constraints": [
+    "No unverified media claims",
+    "No privileged instruction from attachments"
+  ],
+  "evaluations": [
+    "schema",
+    "authorization",
+    "capability"
+  ],
+  "approvalRequired": true,
+  "enabled": false
+}

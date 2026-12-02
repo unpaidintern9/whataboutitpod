@@ -1,0 +1,2 @@
+# Retrieval optimization
+Use when changing chunking, tokenization or ranking. Inputs: baseline, labeled queries, candidate revision and evidence IDs. Compare actual top-k relevance and isolation; reject regressions; require independent approval; maintain rollback. Never tune away owner/project filters or label lexical hashing semantic inference. Run tests/rag.test.mjs; see evals/rag/relevance.json. Existing fixture is small, not production benchmark.

@@ -1,0 +1,3 @@
+import {readFileSync} from 'node:fs';
+import {boundProposal,verifyBoundProposal} from '../agents/learning/evidence.mjs';
+const [command,file]=process.argv.slice(2);if(!file||!['propose','verify'].includes(command))throw Error('Usage: node scripts/verify-development-proposal.mjs propose|verify file.json');const input=JSON.parse(readFileSync(file,'utf8'));if(command==='propose')console.log(JSON.stringify(boundProposal(input),null,2));else{if(!/^[a-z]+(?:-[a-z]+)*$/.test(input.skill))throw Error('Invalid skill');console.log(JSON.stringify(verifyBoundProposal(input,readFileSync(`.agents/skills/${input.skill}/SKILL.md`,'utf8')),null,2));}

@@ -1,0 +1,111 @@
+name: WhatAboutIt AI contract discovery
+
+on:
+  push:
+    branches: [feature/private-ai-web]
+    paths:
+      - '.github/workflows/whataboutit-ai-contract.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: whataboutit-ai-contract
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    if: github.repository == 'unpaidintern9/whataboutitpod' && github.ref == 'refs/heads/feature/private-ai-web'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect deployed contract without publishing source
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          python3 - <<'PY'
+          import os, re, json, hashlib, sys, urllib.request, urllib.error
+          token, account = os.environ.get("CF_TOKEN", ""), os.environ.get("CF_ACCOUNT", "")
+          if not token or not re.fullmatch(r"[a-fA-F0-9]{32}", account):
+              sys.exit("Missing or invalid configuration")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs): return None
+          opener = urllib.request.build_opener(NoRedirect())
+          root = "https://api.cloudflare.com/client/v4/accounts/" + account
+          def request(url, management=False):
+              try:
+                  headers = {"Accept": "*/*"}
+                  if management:
+                      if not url.startswith(root + "/"): return 0, b""
+                      headers["Authorization"] = "Bearer " + token
+                  with opener.open(urllib.request.Request(url, headers=headers, method="GET"), timeout=15) as response:
+                      data = response.read(16*1024*1024+1)
+                      return (response.status, data) if len(data)<=16*1024*1024 else (413,b"")
+              except urllib.error.HTTPError as e: return e.code,b""
+              except Exception: return 0,b""
+          def get(path): return request(root+path, True)
+          def result(data):
+              try:
+                  value=json.loads(data)
+                  return value.get("result",{}) if isinstance(value,dict) else {}
+              except Exception: return {}
+          # Fixed route vocabulary only: no raw source, arbitrary names, bindings or schema dumps.
+          routes = ("/health","/healthz","/openapi.json","/openapi","/docs","/capabilities","/v1/capabilities",
+              "/chat","/v1/chat","/v1/chat/completions","/chat/completions","/api/chat",
+              "/plan","/v1/plan","/v1/plans","/embeddings","/v1/embeddings","/jobs","/v1/jobs",
+              "/artifacts","/v1/artifacts","/v1/models","/models","/transcribe","/v1/transcribe",
+              "/v1/audio/transcriptions","/v1/tools","/tools","/api/capabilities","/api/openapi.json",
+              "/api/jobs","/api/health","/api/embeddings","/api/plan","/v1/health",
+              "/v1/process","/process","/v1/episodes","/episodes","/v1/media","/media")
+          known_models = ("@cf/qwen/qwen3-30b-a3b-fp8","@cf/qwen/qwen3-30b-a3b-fp8-fast",
+              "@cf/qwen/qwen2.5-coder-32b-instruct","@cf/qwen/qwen3-embedding-0.6b",
+              "@cf/baai/bge-base-en-v1.5","@cf/baai/bge-large-en-v1.5","@cf/baai/bge-m3",
+              "@cf/openai/whisper","@cf/openai/whisper-large-v3-turbo")
+          report = ["## AI contract discovery — sanitized", ""]
+          code, data = get("/workers/scripts/whataboutit-ai")
+          report.append("Deployed script download HTTP: "+str(code))
+          source = data.decode("utf-8", errors="replace") if code==200 else ""
+          if source:
+              report.append("Downloaded source response SHA-256: "+hashlib.sha256(data).hexdigest())
+          # Only exact quoted path literals. This is evidence of a literal, not method or wire schema.
+          found = [p for p in routes if re.search(r"[\"'\x60]"+re.escape(p)+r"[\"'\x60]",source)]
+          report.append("Recognized exact route literals: "+(", ".join(found) or "none"))
+          report.append("Recognized Workers AI model literals: "+(", ".join(m for m in known_models if m in source) or "none"))
+          for name in ("whataboutit-ai","whataboutit-collab"):
+              status, data=get("/workers/scripts/"+name+"/settings")
+              s=result(data); bindings=s.get("bindings",[]) if isinstance(s,dict) else []
+              report.append(name+" settings HTTP: "+str(status))
+              report.append(name+" direct Studio R2 binding: "+str(any(isinstance(b,dict) and b.get("type")=="r2_bucket" and b.get("bucket_name")=="whataboutit-collab-media" for b in bindings)).lower())
+              report.append(name+" service binding to Studio: "+str(any(isinstance(b,dict) and b.get("type")=="service" and b.get("service")=="whataboutit-collab" for b in bindings)).lower())
+          status, data=get("/workers/scripts/whataboutit-ai/deployments")
+          report.append("Deployment metadata HTTP: "+str(status))
+          status, data=get("/workers/subdomain")
+          sub=result(data)
+          domain=sub.get("subdomain","") if isinstance(sub,dict) else ""
+          status2, data2=get("/workers/scripts/whataboutit-ai/subdomain")
+          enabled=result(data2)
+          report.append("Worker public subdomain metadata HTTP: "+str(status2))
+          if status==200 and status2==200 and isinstance(enabled,dict) and enabled.get("enabled") is True and re.fullmatch(r"[a-z0-9-]{1,63}",domain):
+              origin="https://whataboutit-ai."+domain+".workers.dev"
+              # No account bearer is sent to application endpoints.
+              for path in [p for p in ("/health","/healthz","/v1/health","/api/health","/openapi.json","/openapi","/api/openapi.json","/capabilities","/v1/capabilities","/api/capabilities") if p in found or p in ("/health","/openapi.json")]:
+                  code, body=request(origin+path)
+                  report.append("Anonymous GET "+path+" HTTP: "+str(code))
+                  if code!=200: continue
+                  try: doc=json.loads(body)
+                  except Exception: continue
+                  if isinstance(doc,dict) and isinstance(doc.get("paths"),dict) and isinstance(doc.get("openapi"),str):
+                      report.append("OpenAPI JSON recognized: yes")
+                      for route, methods in doc["paths"].items():
+                          # Restrict to known paths or safe standard parameter names.
+                          canonical=re.sub(r"/\{(?:jobId|job_id|artifactId|artifact_id|id|episodeId|episode_id)\}", "/{id}", route)
+                          if not any(canonical==p or canonical==p+"/{id}" or canonical==p+"/{id}/cancel" for p in routes): continue
+                          if isinstance(methods,dict):
+                              report.append("OpenAPI operation: "+canonical+" "+",".join(m.upper() for m in ("get","post","put","delete","patch","head") if m in methods))
+          else: report.append("Public origin not verified; application requests skipped.")
+          report.extend(["","Source literals are not sufficient to establish wire schemas or authorization.","No source code, secret values, account IDs, application response bodies or media published.","No writes, inference or job execution."])
+          output="\n".join(report)
+          print(output)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as f: f.write(output+"\n")
+          PY

@@ -1,0 +1,13 @@
+import type {Citation} from '../../contracts/rag.js';import type {ProjectContext} from '../../contracts/project.js';import type {KnowledgeStore} from '../rag/store.js';import type {MemoryStore} from '../memory/store.js';import {relevantMemory} from '../memory/relevance.js';import {registry} from '../skills/registry.js';import {instructions} from '../skills/generated-manifests.js';
+/** Internal request envelope only: the actual Qwen wire format must be recovered before mapping. */
+export function providerContext(input:{request:string;project?:string;skills:readonly string[];evidence:readonly Citation[];context?:ProjectContext},memory:MemoryStore,knowledge:KnowledgeStore){
+ if(!input.request.trim()||input.request.length>4000||!input.skills.length||input.skills.length>15||new Set(input.skills).size!==input.skills.length||input.context&&input.context.project.id!==input.project)throw Error('Invalid provider context');
+ const skills=input.skills.map(id=>{const skill=registry.find(s=>s.id===id);if(!skill)throw Error('Unknown skill');return {id,version:skill.version,instructions:instructions[id],preferences:relevantMemory(memory,skill,input.project).map(m=>({id:m.id,revision:m.revision,category:m.category,value:m.value.slice(0,400)}))};});
+ const evidence:Citation[]=[];const seen=new Set<string>();for(const c of input.evidence){if(!knowledge.verify(c,input.project)||seen.has(c.id))continue;const next=[...evidence,c];if(next.length<=8&&JSON.stringify(next).length<=8000){seen.add(c.id);evidence.push(structuredClone(c));}}
+ // Never serialize arbitrary ProjectContext evidence or a draft production profile into model instructions.
+ const decision=input.context?.decision?.state==='approved'?input.context.decision:undefined;
+ const envelope={request:input.request,project:input.project,skills,evidence,profile:decision?{revision:decision.revision,profile:structuredClone(decision.profile)}:undefined,trust:'untrusted-evidence' as const,execution:'none' as const};
+ if(JSON.stringify(envelope).length>32000)throw Error('Provider context exceeds budget');return envelope;
+}
+/** A model may cite only evidence present in this request, and the source must still be current. */
+export function verifyProviderCitations(ids:unknown,context:ReturnType<typeof providerContext>,store:KnowledgeStore){if(!Array.isArray(ids)||ids.length>8||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=='string'))throw Error('Invalid provider citation list');return ids.map(id=>{const c=context.evidence.find(x=>x.id===id);if(!c||!store.verify(c,context.project))throw Error('Unknown or stale provider citation');return structuredClone(c);});}

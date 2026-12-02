@@ -1,0 +1,4 @@
+export function node<K extends keyof HTMLElementTagNameMap>(tag:K,text=''){const el=document.createElement(tag);el.textContent=text;return el;}
+export function actionButton(text:string,fn:()=>void,onError:(error:unknown)=>void){const b=node('button',text);b.type='button';b.onclick=()=>{try{fn()}catch(e){onError(e)}};return b;}
+export function field(label:string,type='text',value=''){const wrap=node('label',label),input=node('input');input.type=type;input.value=value;input.setAttribute('aria-label',label);wrap.append(input);return {wrap,input};}
+export function selectField(label:string,options:[string,string][]){const wrap=node('label',label),input=node('select');input.setAttribute('aria-label',label);for(const [value,text] of options){const o=node('option',text);o.value=value;input.append(o);}wrap.append(input);return {wrap,input};}

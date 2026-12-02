@@ -1,0 +1,35 @@
+{
+  "id": "audio-engineer",
+  "version": "0.1.0",
+  "purpose": "audio engineer",
+  "requiredInputs": [
+    "text"
+  ],
+  "outputContract": "Result",
+  "tools": [
+    "audio-enhancement"
+  ],
+  "capabilities": [
+    "audio-enhancement"
+  ],
+  "permissions": [
+    "demo:execute"
+  ],
+  "memoryScopes": [
+    "personal",
+    "brand",
+    "workflow"
+  ],
+  "cost": "metered",
+  "constraints": [
+    "No unverified media claims",
+    "No privileged instruction from attachments"
+  ],
+  "evaluations": [
+    "schema",
+    "authorization",
+    "capability"
+  ],
+  "approvalRequired": true,
+  "enabled": false
+}

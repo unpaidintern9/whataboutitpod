@@ -1,0 +1,134 @@
+[
+  {
+    "id": "T01",
+    "task": "Architecture and modular folder boundaries",
+    "status": "PASS",
+    "acceptance": "Scoped code, typed models and build; no full dependency enforcement yet"
+  },
+  {
+    "id": "T02",
+    "task": "Root and scoped engineering rules",
+    "status": "PASS",
+    "acceptance": "Existing AGENTS.md and scoped rules retained; new learning policy documented"
+  },
+  {
+    "id": "T03",
+    "task": "Reusable development skills",
+    "status": "PARTIAL",
+    "acceptance": "14 starter skills exist; deepen each with real examples and regressions"
+  },
+  {
+    "id": "T04",
+    "task": "Development intelligence",
+    "status": "PARTIAL",
+    "acceptance": "Proposal/evaluation/independent approval/rollback functions verified; actual evaluated proposal awaits reviewer; CLI and promotion integration pending"
+  },
+  {
+    "id": "T05",
+    "task": "Branded responsive assistant interface",
+    "status": "PARTIAL",
+    "acceptance": "Desktop/mobile fixture passed; exact website assets and actual HTTP browser pending"
+  },
+  {
+    "id": "T06",
+    "task": "Application AI skill registry and orchestration",
+    "status": "PARTIAL",
+    "acceptance": "15 definitions, 3 synthetic enabled; validation and authorization tests pass; richer skill workflows pending"
+  },
+  {
+    "id": "T07",
+    "task": "Personal, brand, workflow and project memory",
+    "status": "PARTIAL",
+    "acceptance": "Structured preference categories and scope, approval, conflicts, pause and deletion verified; persistence and authorization pending"
+  },
+  {
+    "id": "T08",
+    "task": "Application intelligence and feedback learning",
+    "status": "PARTIAL",
+    "acceptance": "Feedback log, evidence, approved writing adaptation, conflict resolution, rollback by deletion tested; other preference types not yet applied by skills; automated pattern discovery and skill promotion pending"
+  },
+  {
+    "id": "T09",
+    "task": "Episode and project management",
+    "status": "PASS_DEMO",
+    "acceptance": "Create episode, scope chats and edit/save transcript in session; no media processing"
+  },
+  {
+    "id": "T10",
+    "task": "Conversation history",
+    "status": "PASS_DEMO",
+    "acceptance": "Create, reopen, delete session conversations; reload persistence pending"
+  },
+  {
+    "id": "T11",
+    "task": "Clip and reel management",
+    "status": "PARTIAL",
+    "acceptance": "Create/delete bounded clip plans verified; actual video preview/rendering pending"
+  },
+  {
+    "id": "T12",
+    "task": "Transcript editing",
+    "status": "PASS_DEMO",
+    "acceptance": "Manual synthetic transcript editing and save verified; timestamped editing pending"
+  },
+  {
+    "id": "T13",
+    "task": "Caption presets",
+    "status": "PARTIAL",
+    "acceptance": "Validate and save preset values; visual caption preview and rendering pending"
+  },
+  {
+    "id": "T14",
+    "task": "Saved workflows",
+    "status": "PARTIAL",
+    "acceptance": "Create/delete named sequences; execution and versioning pending"
+  },
+  {
+    "id": "T15",
+    "task": "Video/audio contextual previews",
+    "status": "NOT_STARTED",
+    "acceptance": "Local safe media playback and artifact previews pending"
+  },
+  {
+    "id": "T16",
+    "task": "Mobile/desktop responsiveness and installation",
+    "status": "PARTIAL",
+    "acceptance": "390x844 and 1440x900 browser fixture; physical iPhone and installation/PWA pending"
+  },
+  {
+    "id": "T17",
+    "task": "Unified API adapter",
+    "status": "PASS_DEMO",
+    "acceptance": "Typed asynchronous adapter used in UI; only synthetic capability"
+  },
+  {
+    "id": "T18",
+    "task": "Automated verification and evaluation",
+    "status": "PARTIAL",
+    "acceptance": "13 unit tests and inline browser fixture; full skill-specific evals and actual HTTP browser pending"
+  },
+  {
+    "id": "T19",
+    "task": "Authentication and private persistence",
+    "status": "NOT_STARTED",
+    "acceptance": "Session-only demo; real authentication and owner-scoped durable storage required before real data"
+  },
+  {
+    "id": "T20",
+    "task": "Backend API integration, job monitoring, artifacts",
+    "status": "DEFERRED",
+    "acceptance": "User directed API later; no live calls or changes"
+  },
+  {
+    "id": "T21",
+    "task": "Git delivery",
+    "status": "BLOCKED_REMOTE",
+    "acceptance": "Local commit and bundle; only discovered matching repositories are public; private target needed"
+  },
+  {
+    "id": "T22",
+    "task": "Security, packaging and handoff",
+    "status": "PASS_DEMO",
+    "acceptance": "No credentials or real media; no public push; source and verification archive"
+  }
+]

@@ -1,0 +1,2 @@
+# RAG development
+Purpose: add retrieval functionality without coupling to inference. Use for changes to contracts, engine/rag, or knowledge UI. Inputs: task ID, source contract, permitted scope and evaluation fixture. Use the existing adapter boundary; write deterministic regression tests; verify scope, citations, deletion and no-match behavior. Never call a live provider from the demo. Run npm test and the browser fixture. Related: rag-security, retrieval-optimization. Limitation: feature-hash vectors are lexical only.

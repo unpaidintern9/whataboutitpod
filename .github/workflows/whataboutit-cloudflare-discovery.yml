@@ -1,0 +1,124 @@
+name: WhatAboutIt Cloudflare discovery
+
+on:
+  push:
+    branches: [feature/private-ai-web]
+    paths:
+      - '.github/workflows/whataboutit-cloudflare-discovery.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: whataboutit-cloudflare-discovery
+  cancel-in-progress: false
+
+jobs:
+  inventory:
+    if: github.repository == 'unpaidintern9/whataboutitpod' && github.ref == 'refs/heads/feature/private-ai-web'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read-only sanitized inventory
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.request, urllib.error
+          token = os.environ.get("CF_TOKEN", "")
+          account = os.environ.get("CF_ACCOUNT", "")
+          if not token or not re.fullmatch(r"[a-fA-F0-9]{32}", account):
+              print("Configuration missing or invalid; no requests sent.")
+              sys.exit(1)
+
+          # No redirects, arbitrary URLs, write methods, response dumps or media reads.
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect())
+          root = "https://api.cloudflare.com/client/v4/accounts/" + account
+          def read(path):
+              try:
+                  req = urllib.request.Request(root + path, method="GET",
+                      headers={"Authorization": "Bearer " + token, "Accept": "application/json"})
+                  with opener.open(req, timeout=15) as response:
+                      body = response.read(4 * 1024 * 1024 + 1)
+                      if len(body) > 4 * 1024 * 1024:
+                          return 413, None
+                      value = json.loads(body)
+                      if isinstance(value, dict) and value.get("success") is False:
+                          return 422, None
+                      return response.status, value
+              except urllib.error.HTTPError as e:
+                  return e.code, None
+              except Exception:
+                  return 0, None
+
+          def records(value, fields):
+              if isinstance(value, dict):
+                  value = value.get("result", value)
+              if isinstance(value, dict):
+                  for field in fields:
+                      if isinstance(value.get(field), list):
+                          return value[field]
+                  return None
+              return value if isinstance(value, list) else None
+
+          def safe_count(value, fields, keys):
+              items = records(value, fields)
+              if items is None:
+                  return "response shape unrecognized"
+              names = [str(item.get(key, "")) for item in items if isinstance(item, dict) for key in keys]
+              matching = sum(1 for item in items if isinstance(item, dict)
+                  and any(re.search(r"what[-_ ]?about[-_ ]?it", str(item.get(key, "")), re.I) for key in keys))
+              return "matching entries on returned page: " + str(matching)
+
+          checks = []
+          status, _ = read("")
+          checks.append(("Account access", status, "account ID and response withheld"))
+          if status != 200:
+              print("Account access failed; HTTP " + str(status) + ". No further requests.")
+              sys.exit(1)
+          for label, path, fields, keys in [
+              ("Workers", "/workers/scripts", ("scripts",), ("id", "name")),
+              ("R2 buckets", "/r2/buckets?per_page=100&name_contains=whataboutit", ("buckets",), ("name",)),
+              ("D1 databases", "/d1/database?per_page=100", ("databases",), ("name",)),
+              ("Vectorize", "/vectorize/v2/indexes", ("indexes",), ("name",)),
+              ("Containers", "/containers/applications?per_page=100", ("applications",), ("name",)),
+              ("Queues", "/queues?per_page=100", ("queues",), ("queue_name", "name")),
+              ("KV namespaces", "/storage/kv/namespaces?per_page=100", ("namespaces",), ("title", "name")),
+          ]:
+              code, value = read(path)
+              checks.append((label, code, safe_count(value, fields, keys) if code == 200 else "not verified"))
+          for name in ("whataboutit-collab", "whataboutit-ai"):
+              code, value = read("/workers/scripts/" + name + "/settings")
+              detail = "not verified"
+              if code == 200:
+                  result = value.get("result", {}) if isinstance(value, dict) else {}
+                  bindings = result.get("bindings", []) if isinstance(result, dict) else []
+                  allowed = {"r2_bucket", "durable_object_namespace", "d1", "ai", "vectorize", "queue", "service", "container", "kv_namespace"}
+                  types = sorted({b.get("type") for b in bindings if isinstance(b, dict) and b.get("type") in allowed})
+                  detail = "binding categories: " + (", ".join(types) or "none recognized")
+                  if name == "whataboutit-collab":
+                      matched = any(isinstance(b, dict) and b.get("name") == "EPISODE_MEDIA" and b.get("bucket_name") == "whataboutit-collab-media" for b in bindings)
+                      detail += "; published Studio bucket binding match: " + ("yes" if matched else "not confirmed")
+              checks.append((name, code, detail))
+          code, _ = read("/r2/buckets/whataboutit-collab-media")
+          checks.append(("Published Studio bucket name", code, "metadata only; no object access"))
+          code, _ = read("/ai/models/search?per_page=1&search=qwen")
+          checks.append(("Workers AI model catalog", code, "catalog access only; no inference"))
+          lines = ["## Cloudflare discovery (read-only)", "",
+                   "| Check | HTTP | Result |", "|---|---:|---|"]
+          for label, code, detail in checks:
+              lines.append(f"| {label} | {code} | {detail} |")
+          lines.extend(["", "Counts are limited to returned pages; absence is not proof of nonexistence.",
+                        "No raw responses, account IDs, tokens, arbitrary resource names, objects or recordings published.",
+                        "No deployment or inference performed."])
+          report = "\n".join(lines)
+          print(report)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write(report + "\n")
+          PY

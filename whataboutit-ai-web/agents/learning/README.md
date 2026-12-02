@@ -1,0 +1,2 @@
+# Development intelligence
+Every sprint records a task, observed problem, exact reproduction, test evidence SHA-256 and bounded proposed skill change. `revisions.mjs` models proposal, evaluation, independent approval and rollback; it never edits instructions. Review proposed skill changes through Git, run baseline and new regressions, and promote only a passing, independently approved revision. Keep rejected proposals for audit. No secrets or personal data in evidence. Reuse accepted resolutions in the next sprint's task setup.

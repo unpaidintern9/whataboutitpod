@@ -1,0 +1,8 @@
+{
+  "required": [
+    "schema",
+    "authorization",
+    "capability"
+  ],
+  "status": "shared core checks; skill-specific fixtures pending"
+}

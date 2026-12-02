@@ -1,0 +1,2 @@
+import {loadDevelopmentKnowledge} from './development-knowledge.mjs';
+const {store,head}=loadDevelopmentKnowledge();const query=process.argv.slice(2).join(' ');if(!query.trim())throw Error('Usage: npm run search:development -- <query>');console.log(JSON.stringify(store.search(query).map(c=>({title:c.title,commit:head,revision:c.revision,offsets:[c.startOffset,c.endOffset],quote:c.text})),null,2));

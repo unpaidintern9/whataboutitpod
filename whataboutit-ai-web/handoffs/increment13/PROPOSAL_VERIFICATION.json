@@ -1,0 +1,37 @@
+{
+  "scope": "Verified local evidence and matching GitHub blob transfer; independent approval still required",
+  "proposals": [
+    {
+      "skill": "grounding-verification",
+      "id": "178383539215106f159944373a35d15caa9d2ae8679981d5fecff848f7706976",
+      "status": "evaluated",
+      "localEvidenceCommit": "0568f6922d9e54e4646596078a20c009673d6718",
+      "remoteEvidenceCommit": "fad2aa31c65992d4b7acd01d713574cc6ac80299",
+      "independentApproval": false
+    },
+    {
+      "skill": "knowledge-ingestion",
+      "id": "92d7df885c0ab5205e7b879710824e9aa85fe98bb120e807aac9d5a52a769616",
+      "status": "evaluated",
+      "localEvidenceCommit": "0568f6922d9e54e4646596078a20c009673d6718",
+      "remoteEvidenceCommit": "fad2aa31c65992d4b7acd01d713574cc6ac80299",
+      "independentApproval": false
+    },
+    {
+      "skill": "rag-security",
+      "id": "7d96616b87251871d87ce643238aafd341183fc56cb2977c6ef65d3a45228245",
+      "status": "evaluated",
+      "localEvidenceCommit": "0568f6922d9e54e4646596078a20c009673d6718",
+      "remoteEvidenceCommit": "fad2aa31c65992d4b7acd01d713574cc6ac80299",
+      "independentApproval": false
+    },
+    {
+      "skill": "retrieval-optimization",
+      "id": "602f9047ddb082f9dda282a731cb51e7653357f1481c6c862194d70fd9a5ddf3",
+      "status": "evaluated",
+      "localEvidenceCommit": "0568f6922d9e54e4646596078a20c009673d6718",
+      "remoteEvidenceCommit": "fad2aa31c65992d4b7acd01d713574cc6ac80299",
+      "independentApproval": false
+    }
+  ]
+}

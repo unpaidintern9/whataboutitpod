@@ -1,0 +1,164 @@
+
+> whataboutit-ai-web@0.1.0 test
+> npm run build && node --test tests/*.test.mjs
+
+
+> whataboutit-ai-web@0.1.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: registry and malformed definitions
+ok 1 - registry and malformed definitions
+  ---
+  duration_ms: 0.838077
+  type: 'test'
+  ...
+# Subtest: disabled media cannot run even with capability and approval
+ok 2 - disabled media cannot run even with capability and approval
+  ---
+  duration_ms: 0.516404
+  type: 'test'
+  ...
+# Subtest: missing grant fails
+ok 3 - missing grant fails
+  ---
+  duration_ms: 0.195423
+  type: 'test'
+  ...
+# Subtest: complete feedback lifecycle
+ok 4 - complete feedback lifecycle
+  ---
+  duration_ms: 1.070806
+  type: 'test'
+  ...
+# Subtest: owner separation
+ok 5 - owner separation
+  ---
+  duration_ms: 0.230746
+  type: 'test'
+  ...
+# Subtest: attachment names cannot grant permissions or create memory
+ok 6 - attachment names cannot grant permissions or create memory
+  ---
+  duration_ms: 0.117346
+  type: 'test'
+  ...
+# Subtest: bounded input
+ok 7 - bounded input
+  ---
+  duration_ms: 0.962924
+  type: 'test'
+  ...
+# Subtest: development intelligence proposal/evaluate/approval/rollback; no self approval
+ok 8 - development intelligence proposal/evaluate/approval/rollback; no self approval
+  ---
+  duration_ms: 2.178617
+  type: 'test'
+  ...
+# Subtest: feedback evidence does not directly change preferences
+ok 9 - feedback evidence does not directly change preferences
+  ---
+  duration_ms: 0.439308
+  type: 'test'
+  ...
+# Subtest: conflicting preferences need explicit replacement; disabled memory ignored
+ok 10 - conflicting preferences need explicit replacement; disabled memory ignored
+  ---
+  duration_ms: 1.081041
+  type: 'test'
+  ...
+# Subtest: project preferences only apply in matching episode
+ok 11 - project preferences only apply in matching episode
+  ---
+  duration_ms: 0.772959
+  type: 'test'
+  ...
+# Subtest: studio history, episode transcript, clip bounds and workflow presets
+ok 12 - studio history, episode transcript, clip bounds and workflow presets
+  ---
+  duration_ms: 0.582874
+  type: 'test'
+  ...
+# Subtest: API adapter exposes synthetic capability only
+ok 13 - API adapter exposes synthetic capability only
+  ---
+  duration_ms: 0.218267
+  type: 'test'
+  ...
+# Subtest: T25 ingestion validation, duplicate and idempotent indexing
+ok 14 - T25 ingestion validation, duplicate and idempotent indexing
+  ---
+  duration_ms: 4.082992
+  type: 'test'
+  ...
+# Subtest: T26–27 extraction preserves exact source offsets and bounded chunks
+ok 15 - T26–27 extraction preserves exact source offsets and bounded chunks
+  ---
+  duration_ms: 9.039794
+  type: 'test'
+  ...
+# Subtest: T12 malformed, overlapping, out-of-range times reject; plain text has no invented timestamps
+ok 16 - T12 malformed, overlapping, out-of-range times reject; plain text has no invented timestamps
+  ---
+  duration_ms: 1.342783
+  type: 'test'
+  ...
+# Subtest: T28–29 replaceable embedding/index, vector validation and defensive copies
+ok 17 - T28–29 replaceable embedding/index, vector validation and defensive copies
+  ---
+  duration_ms: 0.524166
+  type: 'test'
+  ...
+# Subtest: T30–31/T39 deterministic retrieval fixture and abstention
+ok 18 - T30–31/T39 deterministic retrieval fixture and abstention
+  ---
+  duration_ms: 3.44167
+  type: 'test'
+  ...
+# Subtest: T32 exact citation validation rejects fabricated quote, interval or stale revision
+ok 19 - T32 exact citation validation rejects fabricated quote, interval or stale revision
+  ---
+  duration_ms: 0.421972
+  type: 'test'
+  ...
+# Subtest: T33 bounded context, read-only chat retrieval, no-match and unavailable processing
+ok 20 - T33 bounded context, read-only chat retrieval, no-match and unavailable processing
+  ---
+  duration_ms: 1.063885
+  type: 'test'
+  ...
+# Subtest: T34 realm, owner and project separation; injection is evidence only
+ok 21 - T34 realm, owner and project separation; injection is evidence only
+  ---
+  duration_ms: 0.398738
+  type: 'test'
+  ...
+# Subtest: T35 ranking proposal requires evidence, improvement and independent review; rollback
+ok 22 - T35 ranking proposal requires evidence, improvement and independent review; rollback
+  ---
+  duration_ms: 0.550325
+  type: 'test'
+  ...
+# Subtest: T36 separate engineering fixture is queryable only in development realm
+ok 23 - T36 separate engineering fixture is queryable only in development realm
+  ---
+  duration_ms: 0.669274
+  type: 'test'
+  ...
+# Subtest: T37–38 episode revision, empty transcript removes index, reindex uses monotonic revision
+ok 24 - T37–38 episode revision, empty transcript removes index, reindex uses monotonic revision
+  ---
+  duration_ms: 0.575093
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 106.655318
+PASS: inline compiled browser fixture; HTTP/CSP checked separately; knowledge add/search/delete, chat citations and stale suppression, episode indexing, visual captions, decoded synthetic WAV and WebM, mobile layout.
+PASS inline browser fixture; HTTP server separately reachable: feedback approve/apply/delete/revert, history reopen, episode and transcript, clip plan, workflow, caption preset, desktop/mobile rendering and no overflow

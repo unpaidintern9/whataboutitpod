@@ -1,0 +1,2 @@
+import {KnowledgeStore} from '../../engine/rag/store.js';
+export function indexEpisode(store:KnowledgeStore,owner:string,episode:{id:string;title:string;duration:number;transcript:string}){const id=`episode-${episode.id}`;if(!episode.transcript.trim()){store.remove(id,episode.id);return;}return store.upsert({id,owner,realm:'application',project:episode.id,collection:'podcast',title:episode.title,text:episode.transcript,duration:episode.duration});}

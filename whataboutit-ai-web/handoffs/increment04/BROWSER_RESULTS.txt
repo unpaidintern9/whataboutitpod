@@ -1,0 +1,1 @@
+PASS: compiled browser fixture with injected storage port, restore into new page, reset, WebVTT, explicit cross-episode search, workflow revision/execution, decoded clip preview, mobile Escape and overflow; actual HTTP asset/manifest/CSP/404 checks separately.

@@ -1,0 +1,24 @@
+import type {ProductionProfile,ProductionDecision,ProjectRecord,ProjectEpisode} from '../../contracts/project.js';
+const validId=(x:unknown):x is string=>typeof x==='string'&&/^[\w-]{1,128}$/.test(x);
+const allowed=(v:unknown,values:readonly string[])=>typeof v==='string'&&values.includes(v);
+const integer=(n:unknown,min=1,max=10000):n is number=>Number.isInteger(n)&&Number(n)>=min&&Number(n)<=max;
+const exact=(o:unknown,required:string[],optional:string[]=[])=>!!o&&typeof o==='object'&&!Array.isArray(o)&&required.every(k=>Object.hasOwn(o,k))&&Object.keys(o).every(k=>required.includes(k)||optional.includes(k));
+const date=(v:unknown)=>typeof v==='string'&&v.length<=40&&Number.isFinite(Date.parse(v));
+export const defaultProfile=():ProductionProfile=>({camera:{movement:'stationary',zoom:'avoid',headroom:'consistent'},audio:{noiseReduction:'gentle',loudness:'even'},captions:{style:'minimal',foreground:'#fff5f7',background:'#190b18',size:32},social:{clipSeconds:30,aspect:'9:16'}});
+export function validateProfile(p:ProductionProfile):ProductionProfile{
+ if(!exact(p,['camera','audio','captions','social'],['workflow'])||!exact(p.camera,['movement','zoom','headroom'])||!allowed(p.camera.movement,['stationary','natural'])||!allowed(p.camera.zoom,['avoid','allow'])||!allowed(p.camera.headroom,['consistent','adaptive'])||!exact(p.audio,['noiseReduction','loudness'])||!allowed(p.audio.noiseReduction,['off','gentle','strong'])||!allowed(p.audio.loudness,['natural','even'])||!exact(p.captions,['style','foreground','background','size'])||!allowed(p.captions.style,['minimal','highlighted'])||![p.captions.foreground,p.captions.background].every(x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x))||!integer(p.captions.size,16,64)||!exact(p.social,['clipSeconds','aspect'])||!integer(p.social.clipSeconds,5,180)||!allowed(p.social.aspect,['9:16','1:1','16:9']))throw Error('Invalid production profile');
+ const w=p.workflow;if(w!==undefined&&(!exact(w,['id','revision','steps'])||!validId(w.id)||!integer(w.revision)||!Array.isArray(w.steps)||w.steps.length<1||w.steps.length>20||w.steps.some(s=>typeof s!=='string'||!s.trim()||s.length>200)))throw Error('Invalid workflow reference');return structuredClone(p);
+}
+export function validateProjects(records:ProjectRecord[],episodes:readonly ProjectEpisode[]):ProjectRecord[]{
+ if(!Array.isArray(records)||records.length>1000)throw Error('Invalid project records');const ids=new Set(episodes.map(e=>e.id)),seen=new Set<string>();
+ for(const r of records){if(!exact(r,['episodeId','decisions'],['previousEpisode'])||!ids.has(r.episodeId)||seen.has(r.episodeId)||r.previousEpisode!==undefined&&(!ids.has(r.previousEpisode)||r.previousEpisode===r.episodeId)||!Array.isArray(r.decisions)||r.decisions.length>100)throw Error('Invalid project record');seen.add(r.episodeId);
+  for(const [i,d] of r.decisions.entries()){if(!exact(d,['revision','note','profile','sourceRefs','state','createdAt'],['artifact','previous','approvedAt'])||d.revision!==i+1||typeof d.note!=='string'||!d.note.trim()||d.note.length>1000||!date(d.createdAt)||!allowed(d.state,['draft','approved','revoked'])||d.state==='approved'&&!date(d.approvedAt)||d.state!=='approved'&&d.approvedAt!==undefined||!Array.isArray(d.sourceRefs)||d.sourceRefs.length>10)throw Error('Invalid production decision');validateProfile(d.profile);
+   if(d.sourceRefs.some(s=>!exact(s,['id','revision'],['project'])||!validId(s.id)||!integer(s.revision)||s.project!==undefined&&s.project!==r.episodeId&&s.project!==d.previous?.project)||new Set(d.sourceRefs.map(s=>s.id)).size!==d.sourceRefs.length)throw Error('Invalid decision source references');
+   if(d.artifact!==undefined&&(!exact(d.artifact,['jobId','revision','kind'])||!validId(d.artifact.jobId)||!integer(d.artifact.revision)||d.artifact.kind!=='production-plan'))throw Error('Invalid plan artifact reference');
+   if(d.previous!==undefined&&(!exact(d.previous,['project','revision'])||!ids.has(d.previous.project)||d.previous.project===r.episodeId||!integer(d.previous.revision)))throw Error('Invalid inherited decision');
+  }
+ }
+ const byId=new Map(records.map(r=>[r.episodeId,r]));for(const r of records){const chain=new Set([r.episodeId]);let p=r.previousEpisode;while(p){if(chain.has(p))throw Error('Circular episode continuity');chain.add(p);p=byId.get(p)?.previousEpisode;}for(const d of r.decisions)if(d.previous&&!byId.get(d.previous.project)?.decisions.some(x=>x.revision===d.previous!.revision&&['approved','revoked'].includes(x.state)))throw Error('Inherited approval missing');}
+ return structuredClone(records);
+}
+export function approvedDecision(record?:ProjectRecord):ProductionDecision|undefined{const value=record?.decisions.slice().reverse().find(d=>d.state!=='draft');return value?.state==='approved'?structuredClone(value):undefined;}
