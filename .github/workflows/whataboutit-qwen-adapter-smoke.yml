@@ -24,6 +24,11 @@ jobs:
           git fetch --depth=1 origin "$GITHUB_SHA"
           git checkout --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Prepare pinned PDF fixture dependency without credentials
+        run: |
+          python3 -m venv "$RUNNER_TEMP/wai-tests"
+          "$RUNNER_TEMP/wai-tests/bin/python" -m pip install --disable-pip-version-check 'PyMuPDF==1.26.7'
+          echo "$RUNNER_TEMP/wai-tests/bin" >> "$GITHUB_PATH"
       - name: Compile and run regression tests without credentials
         working-directory: src/whataboutit-ai-web
         run: npx --yes --package typescript@5.8.3 -c 'npm test'
