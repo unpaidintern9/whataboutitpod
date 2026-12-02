@@ -1,0 +1,107 @@
+name: WhatAboutIt Qwen integration preflight
+on:
+  push:
+    branches: [feature/private-ai-web]
+    paths:
+      - '.github/workflows/whataboutit-qwen-preflight.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: whataboutit-qwen-preflight
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    if: github.repository == 'unpaidintern9/whataboutitpod' && github.ref == 'refs/heads/feature/private-ai-web'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Confirm deployed model and run one bounded synthetic request
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          python3 - <<'PY'
+          import os, re, json, sys, urllib.request, urllib.error, urllib.parse
+          token, account = os.environ.get("CF_TOKEN",""), os.environ.get("CF_ACCOUNT","")
+          if not token or not re.fullmatch(r"[a-fA-F0-9]{32}", account): sys.exit("Missing configuration")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          root="https://api.cloudflare.com/client/v4/accounts/"+account
+          model="@cf/qwen/qwen3.8-27b"
+          run_path="/ai/run/"+model
+          def req(path, payload=None):
+              if payload is not None and path!=run_path: raise ValueError("Unexpected write route")
+              try:
+                  headers={"Authorization":"Bearer "+token,"Accept":"application/json"}
+                  data=None
+                  if payload is not None:
+                      data=json.dumps(payload).encode()
+                      headers["Content-Type"]="application/json"
+                  with opener.open(urllib.request.Request(root+path,headers=headers,data=data,method="POST" if data else "GET"),timeout=50 if data else 15) as r:
+                      b=r.read(16*1024*1024+1)
+                      return (r.status,b) if len(b)<=16*1024*1024 else (413,b"")
+              except urllib.error.HTTPError as e: return e.code,b""
+              except Exception: return 0,b""
+          def parse(b):
+              try: return json.loads(b)
+              except Exception: return {}
+          def result(b):
+              j=parse(b)
+              return j.get("result",{}) if isinstance(j,dict) else {}
+          lines=["## Qwen preflight — one synthetic request at most"]
+          code,b=req("/workers/scripts/whataboutit-ai")
+          source=b.decode("utf-8",errors="replace") if code==200 else ""
+          matched=model in source
+          lines.append("Deployed managed Qwen literal confirmed: "+str(matched).lower())
+          # Report only fixed credential binding names and literal header names; never values.
+          code,b=req("/workers/scripts/whataboutit-ai/settings")
+          bindings=result(b)
+          bindings=bindings.get("bindings",[]) if isinstance(bindings,dict) else []
+          allowed={"API_KEY","AI_API_KEY","AI_ACCESS_KEY","ACCESS_KEY","ACCESS_TOKEN","WHATABOUTIT_AI_API_KEY","WHATABOUTIT_API_KEY","WHATABOUTIT_ACCESS_KEY","WHATABOUTIT_COLLAB_ACCESS_KEY","COLLAB_ACCESS_KEY","INTERNAL_API_KEY","API_TOKEN","AUTH_TOKEN","AUTH_SECRET","SERVICE_TOKEN","SERVICE_KEY","CLIENT_API_KEY"}
+          names=sorted({v.get("name") for v in bindings if isinstance(v,dict) and v.get("type") in ("secret_text","secret_key","secrets_store_secret") and v.get("name") in allowed})
+          lines.append("Recognized application credential binding names: "+(", ".join(names) or "none recognized"))
+          headers=["authorization","x-api-key","x-whataboutit-key","x-whataboutit-ai-key","x-access-key","cf-access-client-id","cf-access-client-secret"]
+          observed=[h for h in headers if re.search(r"[\"'\x60]"+re.escape(h)+r"[\"'\x60]",source,re.I)]
+          lines.append("Recognized header literals (not authentication proof): "+(", ".join(observed) or "none"))
+          for path in ("/v1/chat","/v1/capabilities","/v1/jobs","/v1/models","/v1/episodes","/v1/media"):
+              match=re.search(r"[\"'\x60]"+re.escape(path)+r"[\"'\x60]",source)
+              if not match: continue
+              window=source[max(0,match.start()-240):match.end()+240]
+              methods=[m for m in ("GET","POST","PUT","DELETE","PATCH","HEAD") if re.search(r"[\"'\x60]"+m+r"[\"'\x60]",window)]
+              lines.append("Route "+path+" nearby method literals: "+(", ".join(methods) or "none"))
+          code,b=req("/ai/models/schema?"+urllib.parse.urlencode({"model":model}))
+          lines.append("Exact Qwen model schema HTTP: "+str(code))
+          schema=result(b)
+          # Search property definitions, not arbitrary strings.
+          def prop_schema(value, depth=0):
+              if depth>12 or not isinstance(value,(dict,list)): return []
+              if isinstance(value,list): return [p for x in value for p in prop_schema(x,depth+1)]
+              out=[value["properties"]] if isinstance(value.get("properties"),dict) else []
+              return out+[p for x in value.values() for p in prop_schema(x,depth+1)]
+          properties=prop_schema(schema)
+          compatible=any("messages" in p and "max_tokens" in p for p in properties)
+          lines.append("Bounded chat input schema recognized: "+str(compatible).lower())
+          if matched and code==200 and compatible:
+              payload={"messages":[{"role":"user","content":"Reply with exactly WAI_OK and no explanation."}],"max_tokens":64,"temperature":0}
+              code,b=req(run_path,payload)
+              lines.append("Direct Workers AI Qwen synthetic inference HTTP: "+str(code))
+              value=result(b)
+              answer=None
+              if isinstance(value,dict):
+                  if isinstance(value.get("response"),str): answer=value["response"]
+                  elif isinstance(value.get("choices"),list) and value["choices"] and isinstance(value["choices"][0],dict):
+                      msg=value["choices"][0].get("message",{})
+                      if isinstance(msg,dict): answer=msg.get("content")
+              lines.append("Recognized nonempty response: "+str(isinstance(answer,str) and bool(answer.strip())).lower())
+              lines.append("Exact synthetic response check: "+str(isinstance(answer,str) and answer.strip()=="WAI_OK").lower())
+          else:
+              lines.append("Inference skipped: deployed identity or schema not confirmed.")
+          lines.append("This is direct managed-model inference, not authenticated application Worker execution. No episode data or deployments.")
+          report="\n".join(lines)
+          print(report)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as f: f.write(report+"\n")
+          PY
