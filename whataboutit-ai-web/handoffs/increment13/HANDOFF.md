@@ -21,9 +21,9 @@ Original 20 objectives retained from Increment 12. Additional read-only Studio s
 | 15 | Versioned skill comparison and approval | PASS_DEMO | Baseline/candidate actual synthetic behavior compared, fixed authority and next patch required; proposal not approval |
 | 16 | Project-aware retrieval benchmarks | PASS_DEMO | Labeled project isolation and no-match fixtures |
 | 17 | Precision, relevance, diversity | PASS_DEMO | Source precision/recall, chunk diversity, exact grounding and isolation measured; limited lexical fixture |
-| 18 | Four engineering skill documentation gaps | PARTIAL | Reviewed proposal candidates with named regression evidence; independent approval and instruction edits pending |
+| 18 | Four engineering skill documentation gaps | PARTIAL | Four evaluated proposal candidates bound to verified remote named regression evidence; independent approval and instruction edits pending |
 | 19 | Development evidence/coverage automation | PASS | Four gap definitions and reusable verification tooling; audit detects missing metadata instead of granting approval |
-| 20 | Full regression and verified GitHub delivery | PARTIAL | 131 local tests, current desktop/mobile fixture and loopback HTTP passed; remote verification pending |
+| 20 | Full regression and verified GitHub delivery | PASS | 131 local tests, current desktop/mobile fixture and loopback HTTP passed; 19 changed blobs matched remotely; 338 unrelated blobs and main preserved; see GITHUB_RECEIPT.md |
 
 ## Added Studio integration preparation
 
@@ -39,3 +39,5 @@ See `docs/integration/STUDIO_STORAGE_CONTRACT.md`, `contracts/studio-source.ts`,
 ## Next milestones
 
 Increment 14: real API reconciliation and controlled Qwen/Studio source integration when contracts and authorization are available. Avoid adding more simulated features. Need exact current AI OpenAPI contract, backend access to existing Studio source objects, explicit project/episode authorization, source-byte verification, and generated-output write-back namespace agreement. Real embedding evaluation and actual media quality remain outstanding. Increment 15 authentication, deployment and cross-device persistence remains deferred.
+
+Final acceptance: 14 synthetic scoped passes, 2 engineering passes, 4 partial. See `PROPOSAL_VERIFICATION.json` for evaluated but unapproved proposals.

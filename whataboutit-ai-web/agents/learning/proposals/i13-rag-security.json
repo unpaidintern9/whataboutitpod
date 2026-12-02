@@ -1,0 +1,40 @@
+{
+  "id": "7d96616b87251871d87ce643238aafd341183fc56cb2977c6ef65d3a45228245",
+  "skill": "rag-security",
+  "baseline": "55d45da0f67e686b961d724743f59d939f73cfdff1a48fe6539cab362a9460ef",
+  "change": "Add explicit Purpose and Limitations sections preserving existing rules: scope checks precede retrieval and Studio transport; reject cross-episode references. Synthetic isolation does not certify production authentication.",
+  "evidence": [
+    {
+      "task": "I13-18",
+      "test": "T34 realm, owner and project separation; injection is evidence only",
+      "result": "pass",
+      "sha256": "235b6d0a9bc6ef85466aa1f03660a71505e354e67dd88a63b0ef8fb4058b7bb4",
+      "commit": "fad2aa31c65992d4b7acd01d713574cc6ac80299",
+      "path": "handoffs/increment13/TEST_RESULTS.txt"
+    },
+    {
+      "task": "I13-18",
+      "test": "I13 Studio discovery authorizes before transport and revalidates exact manifest lineage",
+      "result": "pass",
+      "sha256": "235b6d0a9bc6ef85466aa1f03660a71505e354e67dd88a63b0ef8fb4058b7bb4",
+      "commit": "fad2aa31c65992d4b7acd01d713574cc6ac80299",
+      "path": "handoffs/increment13/TEST_RESULTS.txt"
+    }
+  ],
+  "author": "development-demo",
+  "status": "evaluated",
+  "history": [
+    "proposed",
+    "evaluated"
+  ],
+  "evaluation": [
+    {
+      "name": "T34 realm, owner and project separation; injection is evidence only",
+      "pass": true
+    },
+    {
+      "name": "I13 Studio discovery authorizes before transport and revalidates exact manifest lineage",
+      "pass": true
+    }
+  ]
+}

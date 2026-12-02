@@ -1,0 +1,40 @@
+{
+  "id": "92d7df885c0ab5205e7b879710824e9aa85fe98bb120e807aac9d5a52a769616",
+  "skill": "knowledge-ingestion",
+  "baseline": "c647631f427ab0cc120554bc9f4e2ce5a1fd48af3d0a5749a8ead75d7389b6ac",
+  "change": "Add explicit Purpose and Limitations sections preserving existing rules: validated scoped ingestion, atomic replacement and removal of empty transcripts; text extraction is limited to supported formats, not arbitrary media.",
+  "evidence": [
+    {
+      "task": "I13-18",
+      "test": "T25 ingestion validation, duplicate and idempotent indexing",
+      "result": "pass",
+      "sha256": "235b6d0a9bc6ef85466aa1f03660a71505e354e67dd88a63b0ef8fb4058b7bb4",
+      "commit": "fad2aa31c65992d4b7acd01d713574cc6ac80299",
+      "path": "handoffs/increment13/TEST_RESULTS.txt"
+    },
+    {
+      "task": "I13-18",
+      "test": "T37–38 episode revision, empty transcript removes index, reindex uses monotonic revision",
+      "result": "pass",
+      "sha256": "235b6d0a9bc6ef85466aa1f03660a71505e354e67dd88a63b0ef8fb4058b7bb4",
+      "commit": "fad2aa31c65992d4b7acd01d713574cc6ac80299",
+      "path": "handoffs/increment13/TEST_RESULTS.txt"
+    }
+  ],
+  "author": "development-demo",
+  "status": "evaluated",
+  "history": [
+    "proposed",
+    "evaluated"
+  ],
+  "evaluation": [
+    {
+      "name": "T25 ingestion validation, duplicate and idempotent indexing",
+      "pass": true
+    },
+    {
+      "name": "T37–38 episode revision, empty transcript removes index, reindex uses monotonic revision",
+      "pass": true
+    }
+  ]
+}

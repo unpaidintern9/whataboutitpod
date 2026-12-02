@@ -1,0 +1,40 @@
+{
+  "id": "602f9047ddb082f9dda282a731cb51e7653357f1481c6c862194d70fd9a5ddf3",
+  "skill": "retrieval-optimization",
+  "baseline": "8118e90a781a9553d685d610fee52334cd3df2279ba7f941e33a988705cd4c7c",
+  "change": "Add explicit Purpose and Limitations sections preserving existing rules: measure labeled source precision, recall, diversity and isolation; require reviewed ranking changes. Small lexical fixtures do not certify semantic retrieval.",
+  "evidence": [
+    {
+      "task": "I13-18",
+      "test": "I13 labeled project retrieval metrics measure precision recall diversity and isolation",
+      "result": "pass",
+      "sha256": "235b6d0a9bc6ef85466aa1f03660a71505e354e67dd88a63b0ef8fb4058b7bb4",
+      "commit": "fad2aa31c65992d4b7acd01d713574cc6ac80299",
+      "path": "handoffs/increment13/TEST_RESULTS.txt"
+    },
+    {
+      "task": "I13-18",
+      "test": "T35 ranking proposal requires evidence, improvement and independent review; rollback",
+      "result": "pass",
+      "sha256": "235b6d0a9bc6ef85466aa1f03660a71505e354e67dd88a63b0ef8fb4058b7bb4",
+      "commit": "fad2aa31c65992d4b7acd01d713574cc6ac80299",
+      "path": "handoffs/increment13/TEST_RESULTS.txt"
+    }
+  ],
+  "author": "development-demo",
+  "status": "evaluated",
+  "history": [
+    "proposed",
+    "evaluated"
+  ],
+  "evaluation": [
+    {
+      "name": "I13 labeled project retrieval metrics measure precision recall diversity and isolation",
+      "pass": true
+    },
+    {
+      "name": "T35 ranking proposal requires evidence, improvement and independent review; rollback",
+      "pass": true
+    }
+  ]
+}
