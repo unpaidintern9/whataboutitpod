@@ -1,0 +1,35 @@
+{
+  "id": "reel-creator",
+  "version": "0.1.0",
+  "purpose": "reel creator",
+  "requiredInputs": [
+    "text"
+  ],
+  "outputContract": "Result",
+  "tools": [
+    "clip-generation"
+  ],
+  "capabilities": [
+    "clip-generation"
+  ],
+  "permissions": [
+    "demo:execute"
+  ],
+  "memoryScopes": [
+    "personal",
+    "brand",
+    "workflow"
+  ],
+  "cost": "metered",
+  "constraints": [
+    "No unverified media claims",
+    "No privileged instruction from attachments"
+  ],
+  "evaluations": [
+    "schema",
+    "authorization",
+    "capability"
+  ],
+  "approvalRequired": true,
+  "enabled": false
+}

@@ -1,0 +1,26 @@
+{
+  "id": "2453b4e45aa9d38c3a52d6c6a91123f9f18c5c5e9b183ee0c9900a7010192b6b",
+  "skill": "rag-security",
+  "baseline": "Increment 03",
+  "change": "Verify snapshot restore rejects corrupt, oversized, foreign and invalid references before publishing restored state.",
+  "evidence": [
+    {
+      "task": "T19",
+      "test": "I04-02 corrupt, oversized, foreign and invalid referenced storage fails closed",
+      "result": "pass",
+      "sha256": "a802079ce2a49d0b07f249cacd1a52266b9bfd445322a00b8702c196db440550"
+    }
+  ],
+  "author": "increment04-agent",
+  "status": "evaluated",
+  "history": [
+    "proposed",
+    "evaluated"
+  ],
+  "evaluation": [
+    {
+      "name": "I04-02 corrupt, oversized, foreign and invalid referenced storage fails closed",
+      "pass": true
+    }
+  ]
+}

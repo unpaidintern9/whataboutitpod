@@ -1,0 +1,26 @@
+{
+  "id": "56ba7cd60d6350e8842f0acf162c8b29ff26a8cc18e95647fe25add74ee2ec26",
+  "skill": "automated-testing",
+  "baseline": "Sprint 01",
+  "change": "Require clip intervals to be finite, positive length, and bounded by known episode duration; include a failing interval regression.",
+  "evidence": [
+    {
+      "task": "T09",
+      "test": "studio history, episode transcript, clip bounds and workflow presets",
+      "result": "pass",
+      "sha256": "62eceaa768f53d7421e52050f0dba4010cd164b03c54375122840c77219e6c5c"
+    }
+  ],
+  "author": "increment02-agent",
+  "status": "evaluated",
+  "history": [
+    "proposed",
+    "evaluated"
+  ],
+  "evaluation": [
+    {
+      "name": "Studio interval test recorded as pass",
+      "pass": true
+    }
+  ]
+}

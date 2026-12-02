@@ -1,0 +1,96 @@
+
+> whataboutit-ai-web@0.1.0 test
+> npm run build && node --test tests/*.test.mjs
+
+
+> whataboutit-ai-web@0.1.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: registry and malformed definitions
+ok 1 - registry and malformed definitions
+  ---
+  duration_ms: 0.796885
+  type: 'test'
+  ...
+# Subtest: disabled media cannot run even with capability and approval
+ok 2 - disabled media cannot run even with capability and approval
+  ---
+  duration_ms: 0.375954
+  type: 'test'
+  ...
+# Subtest: missing grant fails
+ok 3 - missing grant fails
+  ---
+  duration_ms: 0.110375
+  type: 'test'
+  ...
+# Subtest: complete feedback lifecycle
+ok 4 - complete feedback lifecycle
+  ---
+  duration_ms: 1.026469
+  type: 'test'
+  ...
+# Subtest: owner separation
+ok 5 - owner separation
+  ---
+  duration_ms: 0.226019
+  type: 'test'
+  ...
+# Subtest: attachment names cannot grant permissions or create memory
+ok 6 - attachment names cannot grant permissions or create memory
+  ---
+  duration_ms: 0.214752
+  type: 'test'
+  ...
+# Subtest: bounded input
+ok 7 - bounded input
+  ---
+  duration_ms: 0.151267
+  type: 'test'
+  ...
+# Subtest: development intelligence proposal/evaluate/approval/rollback; no self approval
+ok 8 - development intelligence proposal/evaluate/approval/rollback; no self approval
+  ---
+  duration_ms: 2.332116
+  type: 'test'
+  ...
+# Subtest: feedback evidence does not directly change preferences
+ok 9 - feedback evidence does not directly change preferences
+  ---
+  duration_ms: 0.316244
+  type: 'test'
+  ...
+# Subtest: conflicting preferences need explicit replacement; disabled memory ignored
+ok 10 - conflicting preferences need explicit replacement; disabled memory ignored
+  ---
+  duration_ms: 1.255081
+  type: 'test'
+  ...
+# Subtest: project preferences only apply in matching episode
+ok 11 - project preferences only apply in matching episode
+  ---
+  duration_ms: 0.738717
+  type: 'test'
+  ...
+# Subtest: studio history, episode transcript, clip bounds and workflow presets
+ok 12 - studio history, episode transcript, clip bounds and workflow presets
+  ---
+  duration_ms: 0.648052
+  type: 'test'
+  ...
+# Subtest: API adapter exposes synthetic capability only
+ok 13 - API adapter exposes synthetic capability only
+  ---
+  duration_ms: 0.378858
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.675799

@@ -1,0 +1,2 @@
+# RAG security
+Use for new retrieval or ingestion paths. Require trusted identity and realm, enforce project scope, isolate development collections, bound inputs and context, treat documents as untrusted data. Test cross-owner, cross-project, injection and deletion. Do not add secrets or personal information to Git or browser persistence. Demo scope checks are not real server authentication. Production gate: server authorization and durable deletion. See engine/rag/AGENTS.md and tests/rag.test.mjs.

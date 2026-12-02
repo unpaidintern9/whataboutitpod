@@ -1,0 +1,2 @@
+import type {Feedback,Memory} from '../../contracts/types.js';
+export function candidate(f:Feedback):Memory {if(!['edited','instruction','preferred'].includes(f.kind)||!f.correction.trim()||f.correction.length>300)throw Error('Explicit bounded correction required');return {id:f.id,owner:f.owner,scope:'personal',category:'writing-style',value:f.correction.trim(),source:`feedback:${f.id}`,confidence:f.kind==='instruction'?1:0.5,createdAt:f.createdAt,updatedAt:f.createdAt,approved:false,retention:'until-deleted',revision:1,history:['candidate']};}

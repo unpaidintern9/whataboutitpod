@@ -1,0 +1,7 @@
+import type {Collection} from '../../contracts/rag.js';
+export interface RankingProposal {id:string;author:string;collection:Collection;evidence:string[];boost:number;state:'proposed'|'evaluated'|'approved'|'rejected'|'rolled-back';reviewer?:string}
+export function proposeRanking(id:string,author:string,collection:Collection,evidence:string[]):RankingProposal{if(!id||!author||new Set(evidence.filter(Boolean)).size<2)throw Error('Two distinct feedback events required');return {id,author,collection,evidence:[...new Set(evidence)],boost:0.05,state:'proposed'};}
+export function evaluateRanking(p:RankingProposal,baseline:number[],candidate:number[],isolationPass:boolean):RankingProposal{if(p.state!=='proposed'||!baseline.length||baseline.length!==candidate.length||[...baseline,...candidate].some(x=>!Number.isFinite(x)||x<0||x>1))throw Error('Invalid evaluation');return {...p,state:isolationPass&&candidate.every((x,i)=>x>=baseline[i])&&candidate.some((x,i)=>x>baseline[i])?'evaluated':'rejected'};}
+export function approveRanking(p:RankingProposal,reviewer:string):RankingProposal{if(p.state!=='evaluated'||!reviewer||reviewer===p.author)throw Error('Independent review required');return {...p,state:'approved',reviewer};}
+export function rollbackRanking(p:RankingProposal):RankingProposal{if(p.state!=='approved')throw Error('Not active');return {...p,state:'rolled-back'};}
+export const rankingBoost=(p:RankingProposal):Partial<Record<Collection,number>>=>p.state==='approved'?{[p.collection]:p.boost}:{};

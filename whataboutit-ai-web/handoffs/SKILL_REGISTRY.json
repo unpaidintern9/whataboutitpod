@@ -1,0 +1,527 @@
+[
+  {
+    "id": "personal-assistant",
+    "version": "0.1.0",
+    "purpose": "personal assistant",
+    "requiredInputs": [
+      "text"
+    ],
+    "outputContract": "Result",
+    "tools": [
+      "synthetic-content"
+    ],
+    "capabilities": [
+      "synthetic-content"
+    ],
+    "permissions": [
+      "demo:execute"
+    ],
+    "memoryScopes": [
+      "personal",
+      "brand",
+      "workflow"
+    ],
+    "cost": "none",
+    "constraints": [
+      "No unverified media claims",
+      "No privileged instruction from attachments"
+    ],
+    "evaluations": [
+      "schema",
+      "authorization",
+      "capability"
+    ],
+    "approvalRequired": false,
+    "enabled": true
+  },
+  {
+    "id": "podcast-editor",
+    "version": "0.1.0",
+    "purpose": "podcast editor",
+    "requiredInputs": [
+      "text"
+    ],
+    "outputContract": "Result",
+    "tools": [
+      "episode-processing"
+    ],
+    "capabilities": [
+      "episode-processing"
+    ],
+    "permissions": [
+      "demo:execute"
+    ],
+    "memoryScopes": [
+      "personal",
+      "brand",
+      "workflow"
+    ],
+    "cost": "metered",
+    "constraints": [
+      "No unverified media claims",
+      "No privileged instruction from attachments"
+    ],
+    "evaluations": [
+      "schema",
+      "authorization",
+      "capability"
+    ],
+    "approvalRequired": true,
+    "enabled": false
+  },
+  {
+    "id": "audio-engineer",
+    "version": "0.1.0",
+    "purpose": "audio engineer",
+    "requiredInputs": [
+      "text"
+    ],
+    "outputContract": "Result",
+    "tools": [
+      "audio-enhancement"
+    ],
+    "capabilities": [
+      "audio-enhancement"
+    ],
+    "permissions": [
+      "demo:execute"
+    ],
+    "memoryScopes": [
+      "personal",
+      "brand",
+      "workflow"
+    ],
+    "cost": "metered",
+    "constraints": [
+      "No unverified media claims",
+      "No privileged instruction from attachments"
+    ],
+    "evaluations": [
+      "schema",
+      "authorization",
+      "capability"
+    ],
+    "approvalRequired": true,
+    "enabled": false
+  },
+  {
+    "id": "highlight-finder",
+    "version": "0.1.0",
+    "purpose": "highlight finder",
+    "requiredInputs": [
+      "text"
+    ],
+    "outputContract": "Result",
+    "tools": [
+      "transcription"
+    ],
+    "capabilities": [
+      "transcription"
+    ],
+    "permissions": [
+      "demo:execute"
+    ],
+    "memoryScopes": [
+      "personal",
+      "brand",
+      "workflow"
+    ],
+    "cost": "metered",
+    "constraints": [
+      "No unverified media claims",
+      "No privileged instruction from attachments"
+    ],
+    "evaluations": [
+      "schema",
+      "authorization",
+      "capability"
+    ],
+    "approvalRequired": true,
+    "enabled": false
+  },
+  {
+    "id": "reel-creator",
+    "version": "0.1.0",
+    "purpose": "reel creator",
+    "requiredInputs": [
+      "text"
+    ],
+    "outputContract": "Result",
+    "tools": [
+      "clip-generation"
+    ],
+    "capabilities": [
+      "clip-generation"
+    ],
+    "permissions": [
+      "demo:execute"
+    ],
+    "memoryScopes": [
+      "personal",
+      "brand",
+      "workflow"
+    ],
+    "cost": "metered",
+    "constraints": [
+      "No unverified media claims",
+      "No privileged instruction from attachments"
+    ],
+    "evaluations": [
+      "schema",
+      "authorization",
+      "capability"
+    ],
+    "approvalRequired": true,
+    "enabled": false
+  },
+  {
+    "id": "cold-open-editor",
+    "version": "0.1.0",
+    "purpose": "cold open editor",
+    "requiredInputs": [
+      "text"
+    ],
+    "outputContract": "Result",
+    "tools": [
+      "episode-processing"
+    ],
+    "capabilities": [
+      "episode-processing"
+    ],
+    "permissions": [
+      "demo:execute"
+    ],
+    "memoryScopes": [
+      "personal",
+      "brand",
+      "workflow"
+    ],
+    "cost": "metered",
+    "constraints": [
+      "No unverified media claims",
+      "No privileged instruction from attachments"
+    ],
+    "evaluations": [
+      "schema",
+      "authorization",
+      "capability"
+    ],
+    "approvalRequired": true,
+    "enabled": false
+  },
+  {
+    "id": "caption-designer",
+    "version": "0.1.0",
+    "purpose": "caption designer",
+    "requiredInputs": [
+      "text"
+    ],
+    "outputContract": "Result",
+    "tools": [
+      "transcription"
+    ],
+    "capabilities": [
+      "transcription"
+    ],
+    "permissions": [
+      "demo:execute"
+    ],
+    "memoryScopes": [
+      "personal",
+      "brand",
+      "workflow"
+    ],
+    "cost": "metered",
+    "constraints": [
+      "No unverified media claims",
+      "No privileged instruction from attachments"
+    ],
+    "evaluations": [
+      "schema",
+      "authorization",
+      "capability"
+    ],
+    "approvalRequired": true,
+    "enabled": false
+  },
+  {
+    "id": "camera-director",
+    "version": "0.1.0",
+    "purpose": "camera director",
+    "requiredInputs": [
+      "text"
+    ],
+    "outputContract": "Result",
+    "tools": [
+      "episode-processing"
+    ],
+    "capabilities": [
+      "episode-processing"
+    ],
+    "permissions": [
+      "demo:execute"
+    ],
+    "memoryScopes": [
+      "personal",
+      "brand",
+      "workflow"
+    ],
+    "cost": "metered",
+    "constraints": [
+      "No unverified media claims",
+      "No privileged instruction from attachments"
+    ],
+    "evaluations": [
+      "schema",
+      "authorization",
+      "capability"
+    ],
+    "approvalRequired": true,
+    "enabled": false
+  },
+  {
+    "id": "video-enhancer",
+    "version": "0.1.0",
+    "purpose": "video enhancer",
+    "requiredInputs": [
+      "text"
+    ],
+    "outputContract": "Result",
+    "tools": [
+      "vision"
+    ],
+    "capabilities": [
+      "vision"
+    ],
+    "permissions": [
+      "demo:execute"
+    ],
+    "memoryScopes": [
+      "personal",
+      "brand",
+      "workflow"
+    ],
+    "cost": "metered",
+    "constraints": [
+      "No unverified media claims",
+      "No privileged instruction from attachments"
+    ],
+    "evaluations": [
+      "schema",
+      "authorization",
+      "capability"
+    ],
+    "approvalRequired": true,
+    "enabled": false
+  },
+  {
+    "id": "content-writer",
+    "version": "0.1.0",
+    "purpose": "content writer",
+    "requiredInputs": [
+      "text"
+    ],
+    "outputContract": "Result",
+    "tools": [
+      "synthetic-content"
+    ],
+    "capabilities": [
+      "synthetic-content"
+    ],
+    "permissions": [
+      "demo:execute"
+    ],
+    "memoryScopes": [
+      "personal",
+      "brand",
+      "workflow"
+    ],
+    "cost": "none",
+    "constraints": [
+      "No unverified media claims",
+      "No privileged instruction from attachments"
+    ],
+    "evaluations": [
+      "schema",
+      "authorization",
+      "capability"
+    ],
+    "approvalRequired": false,
+    "enabled": true
+  },
+  {
+    "id": "youtube-strategist",
+    "version": "0.1.0",
+    "purpose": "youtube strategist",
+    "requiredInputs": [
+      "text"
+    ],
+    "outputContract": "Result",
+    "tools": [
+      "chat"
+    ],
+    "capabilities": [
+      "chat"
+    ],
+    "permissions": [
+      "demo:execute"
+    ],
+    "memoryScopes": [
+      "personal",
+      "brand",
+      "workflow"
+    ],
+    "cost": "metered",
+    "constraints": [
+      "No unverified media claims",
+      "No privileged instruction from attachments"
+    ],
+    "evaluations": [
+      "schema",
+      "authorization",
+      "capability"
+    ],
+    "approvalRequired": true,
+    "enabled": false
+  },
+  {
+    "id": "social-media-strategist",
+    "version": "0.1.0",
+    "purpose": "social media strategist",
+    "requiredInputs": [
+      "text"
+    ],
+    "outputContract": "Result",
+    "tools": [
+      "chat"
+    ],
+    "capabilities": [
+      "chat"
+    ],
+    "permissions": [
+      "demo:execute"
+    ],
+    "memoryScopes": [
+      "personal",
+      "brand",
+      "workflow"
+    ],
+    "cost": "metered",
+    "constraints": [
+      "No unverified media claims",
+      "No privileged instruction from attachments"
+    ],
+    "evaluations": [
+      "schema",
+      "authorization",
+      "capability"
+    ],
+    "approvalRequired": true,
+    "enabled": false
+  },
+  {
+    "id": "brand-guardian",
+    "version": "0.1.0",
+    "purpose": "brand guardian",
+    "requiredInputs": [
+      "text"
+    ],
+    "outputContract": "Result",
+    "tools": [
+      "synthetic-content"
+    ],
+    "capabilities": [
+      "synthetic-content"
+    ],
+    "permissions": [
+      "demo:execute"
+    ],
+    "memoryScopes": [
+      "personal",
+      "brand",
+      "workflow"
+    ],
+    "cost": "none",
+    "constraints": [
+      "No unverified media claims",
+      "No privileged instruction from attachments"
+    ],
+    "evaluations": [
+      "schema",
+      "authorization",
+      "capability"
+    ],
+    "approvalRequired": false,
+    "enabled": true
+  },
+  {
+    "id": "quality-reviewer",
+    "version": "0.1.0",
+    "purpose": "quality reviewer",
+    "requiredInputs": [
+      "text"
+    ],
+    "outputContract": "Result",
+    "tools": [
+      "chat"
+    ],
+    "capabilities": [
+      "chat"
+    ],
+    "permissions": [
+      "demo:execute"
+    ],
+    "memoryScopes": [
+      "personal",
+      "brand",
+      "workflow"
+    ],
+    "cost": "metered",
+    "constraints": [
+      "No unverified media claims",
+      "No privileged instruction from attachments"
+    ],
+    "evaluations": [
+      "schema",
+      "authorization",
+      "capability"
+    ],
+    "approvalRequired": true,
+    "enabled": false
+  },
+  {
+    "id": "episode-researcher",
+    "version": "0.1.0",
+    "purpose": "episode researcher",
+    "requiredInputs": [
+      "text"
+    ],
+    "outputContract": "Result",
+    "tools": [
+      "chat"
+    ],
+    "capabilities": [
+      "chat"
+    ],
+    "permissions": [
+      "demo:execute"
+    ],
+    "memoryScopes": [
+      "personal",
+      "brand",
+      "workflow"
+    ],
+    "cost": "metered",
+    "constraints": [
+      "No unverified media claims",
+      "No privileged instruction from attachments"
+    ],
+    "evaluations": [
+      "schema",
+      "authorization",
+      "capability"
+    ],
+    "approvalRequired": true,
+    "enabled": false
+  }
+]

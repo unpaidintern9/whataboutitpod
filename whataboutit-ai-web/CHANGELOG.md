@@ -1,0 +1,25 @@
+# 0.1.0
+Initial synthetic studio prototype and tests.
+
+
+## Increment 02
+- Added development-skill revision evidence, review and rollback foundation.
+- Added structured application feedback and scoped preferences with explicit conflict handling.
+- Implemented session studio history, episodes, transcripts, clip plans, caption presets and workflows.
+- Connected the UI to the synthetic async adapter. Expanded regression coverage.
+
+## Increment 03
+Master plan expanded to 40 tasks. Added scoped RAG foundations, knowledge UI, source lifecycle, explicit timestamped transcripts, visual caption preview, local media decoding, development knowledge CLI, five RAG engineering skills and eleven automated regression tests. Production API remains deferred.
+
+## Increment 04
+Validated synthetic snapshots, approved preference precedence, feedback pattern and retrieval proposal discovery, skill revisions, committed development indexing, WebVTT import, explicit cross-episode search, local clip preview, versioned workflows, mobile metadata, 38 regression tests. See `handoffs/increment04/HANDOFF.md`.
+
+## Increment 05
+
+Added synthetic authenticated encrypted storage API, source lineage erasure, revision registry restore, promotion precheck, retrieval evaluation and structured fact conflicts, bounded offline PDF/DOCX extraction, follow-up context and skill planning, timestamp segment controls, clip timeline, workflow templates and JSON production plans. Verified 48 tests and loopback API; native HTTP browser remains blocked. No remote push.
+
+## Increment 06
+
+- Conversational multi-intent planning and scoped evidence; bounded attachment selection, plan cards, explicit approval/revision/cancellation.
+- Feedback-derived review-only skill proposals with synthetic persistence; development RAG includes handoffs.
+- 55 passing tests and compiled-module desktop/mobile browser fixture. Real backend, browser HTTP navigation and private frontend storage remain outstanding.

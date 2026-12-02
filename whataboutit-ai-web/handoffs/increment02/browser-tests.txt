@@ -1,0 +1,1 @@
+PASS inline browser fixture; HTTP server separately reachable: feedback approve/apply/delete/revert, history reopen, episode and transcript, clip plan, workflow, caption preset, desktop/mobile rendering and no overflow

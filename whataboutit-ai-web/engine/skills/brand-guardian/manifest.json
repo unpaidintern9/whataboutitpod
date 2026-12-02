@@ -1,0 +1,35 @@
+{
+  "id": "brand-guardian",
+  "version": "0.1.0",
+  "purpose": "brand guardian",
+  "requiredInputs": [
+    "text"
+  ],
+  "outputContract": "Result",
+  "tools": [
+    "synthetic-content"
+  ],
+  "capabilities": [
+    "synthetic-content"
+  ],
+  "permissions": [
+    "demo:execute"
+  ],
+  "memoryScopes": [
+    "personal",
+    "brand",
+    "workflow"
+  ],
+  "cost": "none",
+  "constraints": [
+    "No unverified media claims",
+    "No privileged instruction from attachments"
+  ],
+  "evaluations": [
+    "schema",
+    "authorization",
+    "capability"
+  ],
+  "approvalRequired": false,
+  "enabled": true
+}

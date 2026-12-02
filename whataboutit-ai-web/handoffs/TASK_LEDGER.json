@@ -1,0 +1,62 @@
+[
+  {
+    "task": "architecture",
+    "status": "partial"
+  },
+  {
+    "task": "rules",
+    "status": "implemented"
+  },
+  {
+    "task": "development_skills",
+    "status": "starter"
+  },
+  {
+    "task": "assistant_ui",
+    "status": "verified_fixture"
+  },
+  {
+    "task": "skill_registry",
+    "status": "verified_compiled"
+  },
+  {
+    "task": "memory",
+    "status": "demo_only"
+  },
+  {
+    "task": "learning",
+    "status": "verified_demo"
+  },
+  {
+    "task": "backend",
+    "status": "interface_only"
+  },
+  {
+    "task": "auth",
+    "status": "not_started"
+  },
+  {
+    "task": "persistent_storage",
+    "status": "not_started"
+  },
+  {
+    "task": "episodes",
+    "status": "not_started"
+  },
+  {
+    "task": "clips",
+    "status": "not_started"
+  },
+  {
+    "task": "history",
+    "status": "not_started"
+  },
+  {
+    "task": "media_preview",
+    "status": "not_started"
+  },
+  {
+    "task": "live_inference",
+    "status": "blocked"
+  }
+]

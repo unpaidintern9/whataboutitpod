@@ -1,0 +1,2 @@
+# Architecture
+App → orchestration → skill registry / authorization / memory → typed backend capability boundary. TypeScript DOM frontend chosen because package downloads blocked; React migration deferred. Registry is compiled TS; JSON manifests are generated snapshots, not runtime-loaded. In-memory owner-scoped demo store; no durable production storage. Future live calls must be server-side with real authentication.

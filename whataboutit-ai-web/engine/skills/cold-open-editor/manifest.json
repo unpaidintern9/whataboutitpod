@@ -1,0 +1,35 @@
+{
+  "id": "cold-open-editor",
+  "version": "0.1.0",
+  "purpose": "cold open editor",
+  "requiredInputs": [
+    "text"
+  ],
+  "outputContract": "Result",
+  "tools": [
+    "episode-processing"
+  ],
+  "capabilities": [
+    "episode-processing"
+  ],
+  "permissions": [
+    "demo:execute"
+  ],
+  "memoryScopes": [
+    "personal",
+    "brand",
+    "workflow"
+  ],
+  "cost": "metered",
+  "constraints": [
+    "No unverified media claims",
+    "No privileged instruction from attachments"
+  ],
+  "evaluations": [
+    "schema",
+    "authorization",
+    "capability"
+  ],
+  "approvalRequired": true,
+  "enabled": false
+}

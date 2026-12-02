@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "required": [
+    "text",
+    "skill",
+    "mode",
+    "status",
+    "appliedPreferences"
+  ],
+  "properties": {
+    "text": {
+      "type": "string"
+    },
+    "skill": {
+      "const": "podcast-editor"
+    },
+    "mode": {
+      "const": "demonstration"
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "unavailable"
+      ]
+    },
+    "appliedPreferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

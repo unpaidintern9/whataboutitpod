@@ -1,0 +1,52 @@
+# WhatAboutIt AI — master task ledger
+
+Status applies to Increment 05. Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md. PASS_DEMO is synthetic-only; local browser persistence is not private authenticated storage. PARTIAL tasks are not complete. Live API is deliberately deferred.
+
+| ID | Task | Status | Acceptance / remaining evidence |
+|---|---|---|---|
+| T01 | Architecture and modular folder boundaries | PASS | Scoped code, typed models and build; no full dependency enforcement yet |
+| T02 | Root and scoped engineering rules | PASS | Existing AGENTS.md and scoped rules retained; new learning policy documented |
+| T03 | Reusable development skills | PARTIAL | 19 development skills; actual evaluated snapshot validation proposal; deepen examples and approved skill promotion |
+| T04 | Development intelligence | PARTIAL | Revision CLI evaluates actual named regression output; snapshot-validation proposal evaluated, independent review and reviewed Git promotion pending |
+| T05 | Branded responsive assistant interface | PARTIAL | Desktop/mobile fixture passed; exact website assets and actual HTTP browser pending |
+| T06 | Application AI skill registry and orchestration | PARTIAL | 15 registered definitions; multi-intent plan, capability gating, ordered dependencies and scoped preferences tested; live execution and runtime promotion pending |
+| T07 | Personal, brand, workflow and project memory | PARTIAL | Validated synthetic browser snapshot, approval and scope precedence; private authenticated storage pending |
+| T08 | Application intelligence and feedback learning | PARTIAL | Structured repeated correction detection and candidate creation; writing adaptation and persisted review-only proposals tested; independent promotion pending |
+| T09 | Episode and project management | PASS_DEMO | Episode creation, transcript and project chat; validated browser snapshot fixture |
+| T10 | Conversation history | PASS_DEMO | Create/open/delete conversations and snapshot restore; native reload not independently verified |
+| T11 | Clip and reel management | PASS_DEMO | Bounded clip planning, live timeline percentages, local decoded audio interval preview and plan export; rendered media deferred |
+| T12 | Transcript editing | PASS_DEMO | Timestamped transcript editing, segment-specific editing and WebVTT subset import, validation and automatic indexing; browser fixture pass |
+| T13 | Caption presets | PASS_DEMO | Validated presets and live visual preview; rendered video captions deferred |
+| T14 | Saved workflows | PASS_DEMO | Versioned named workflows, production templates, JSON plan export, limited allowlisted synthetic execution and fail-closed unsupported steps |
+| T15 | Video/audio contextual previews | PASS_DEMO | Browser decoded synthetic WAV and WebM; local blob cleanup; remote artifacts deferred |
+| T16 | Mobile/desktop responsiveness and installation | PARTIAL | Desktop/mobile fixture, Escape and overflow; manifest and icons served; install/device validation pending |
+| T17 | Unified API adapter | PASS_DEMO | Typed asynchronous adapter used in UI; only synthetic capability |
+| T18 | Automated verification and evaluation | PARTIAL | 55 unit tests, real loopback storage HTTP tests and compiled browser fixtures; actual HTTP browser, full accessibility/security and skill evaluations pending |
+| T19 | Authentication and private persistence | PARTIAL | Synthetic localStorage UI; separate bearer-authenticated AES-GCM loopback storage API with CAS, expiry and deletion verified; production auth/UI connection and cross-device sync pending |
+| T20 | Backend API integration, job monitoring, artifacts | DEFERRED | User directed API later; no live calls or changes |
+| T21 | Git delivery | BLOCKED_REMOTE | Local commit and bundle; source-only public feature-branch authorized; direct Git transport unavailable; remote readback pending |
+| T22 | Security, packaging and handoff | PASS_DEMO | No credentials or real media; source-only feature branch authorized; verification archive |
+| T23 | RAG architecture and rules | PASS | Typed contracts, isolated engine modules and scoped rules |
+| T24 | Knowledge library | PASS_DEMO | Text/file import UI, source list, search and index removal; browser exercised text flow |
+| T25 | Ingestion | PASS_DEMO | Bounded validation, idempotency, scope and duplicate checks |
+| T26 | Extraction | PARTIAL | Plain text, Markdown, transcript and WebVTT subset; offline bounded PDF and DOCX extraction with locators verified; authenticated UI ingestion, OCR and media extraction pending |
+| T27 | Chunking | PASS_DEMO | Bounded line/word chunks, source offsets and explicit segment intervals |
+| T28 | Embedding adapter | PASS_DEMO | Replaceable deterministic lexical feature-hash adapter; model embeddings T40 |
+| T29 | Vector index adapter | PASS_DEMO | In-memory replace/get/remove, defensive copies; durable index T40 |
+| T30 | Hybrid retrieval | PARTIAL | Keyword and lexical feature-hash cosine; true semantic retrieval deferred |
+| T31 | Ranking | PASS_DEMO | Deterministic lexical/vector scoring; 3/3 expected top results and 1/1 no-match fixture |
+| T32 | Source citations | PASS_DEMO | Exact source quote, revision, offsets and supplied timestamps; forged and stale citations rejected |
+| T33 | Context assembly | PARTIAL | Explicit follow-up continuity, multi-intent skill plan and per-step scoped source evidence; actual chained execution pending |
+| T34 | Knowledge isolation | PASS_DEMO | Owner/realm/project isolation, explicit selected-episode query with allowed scopes; server auth pending |
+| T35 | RAG learning | PARTIAL | Cited-source feedback and evidence-driven proposal discovery connected to UI; actual reciprocal-rank fixture and controlled activation/rollback tested; independent review and runtime integration pending |
+| T36 | Development RAG | PASS_DEMO | Allowlisted committed docs, increment handoffs and development skills indexed from Git at query time |
+| T37 | Episode indexing | PASS_DEMO | Automatic index on transcript save, update and empty transcript removal |
+| T38 | Knowledge lifecycle | PASS_DEMO | Source revision and removal survive synthetic restore; cited-message, feedback and linked-preference erasure implemented; unlinked copies, backup and retention lifecycle pending |
+| T39 | RAG evaluations | PARTIAL | Expanded deterministic relevance and scope fixtures; true semantic/adversarial production benchmarks pending |
+| T40 | Production RAG | DEFERRED | No live embeddings, Vectorize or Cloudflare provisioning until API integration |
+
+Increment 04 exact 20-objective acceptance matrix: `handoffs/increment04/HANDOFF.md`.
+
+Increment 05 exact 20-objective acceptance matrix: `handoffs/increment05/HANDOFF.md` (9 scoped passes, 10 partial, 1 blocked).
+
+Increment 06 exact 20-objective acceptance matrix: `handoffs/increment06/HANDOFF.md`.

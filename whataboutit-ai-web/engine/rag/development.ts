@@ -1,0 +1,2 @@
+import {KnowledgeStore} from './store.js';
+export function developmentKnowledge(){const s=new KnowledgeStore({owner:'engineering-demo',realm:'development'});s.upsert({id:'clip-bounds',owner:'engineering-demo',realm:'development',collection:'engineering',title:'Increment 02 regression: clip interval',text:'Clip end must be greater than start and must not exceed episode duration. Verified by tests/increment02.test.mjs.'});return s;}

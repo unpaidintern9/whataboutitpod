@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Master implementation plan",
+    "revision": 1,
+    "offsets": [
+      4761,
+      4825
+    ],
+    "quote": "| T23 | RAG architecture | Scoped rules, modules and contracts |"
+  },
+  {
+    "title": "Master task ledger",
+    "revision": 1,
+    "offsets": [
+      3558,
+      3661
+    ],
+    "quote": "| T23 | RAG architecture and rules | PASS | Typed contracts, isolated engine modules and scoped rules |"
+  },
+  {
+    "title": "Application architecture",
+    "revision": 1,
+    "offsets": [
+      450,
+      1117
+    ],
+    "quote": "`contracts/rag.ts` defines source, chunk, embedding/index and context boundaries. `engine/rag/` owns extraction, deterministic feature-hash embeddings, in-memory retrieval, citations and reviewable ranking proposals. `features/knowledge/episodes.ts` binds transcript saves to the index. `app/main.ts` owns user-facing source management and read-only cited search. A separate engineering-only CLI indexes a fixed allowlist of repository docs; no application knowledge is shared. See `docs/MASTER_IMPLEMENTATION_PLAN.md` for the full architecture and 40-task roadmap. Production authentication, model embeddings, persistence and actual media operations remain deferred."
+  },
+  {
+    "title": "Application architecture",
+    "revision": 1,
+    "offsets": [
+      0,
+      14
+    ],
+    "quote": "# Architecture"
+  },
+  {
+    "title": "Master implementation plan",
+    "revision": 1,
+    "offsets": [
+      1044,
+      1069
+    ],
+    "quote": "## Knowledge architecture"
+  }
+]

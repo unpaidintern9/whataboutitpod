@@ -1,0 +1,2 @@
+# Knowledge ingestion
+Use when indexing source text or episodes. Inputs: trusted owner/realm, project, source ID, text and optional transcript duration. Validate before replacing index; reject empty, malformed or duplicate sources; preserve original offsets and explicit intervals. Verify invalid inputs leave existing revisions intact; verify empty transcript deletes prior index. No unsupported format or fabricated timestamps. See engine/rag/extract.ts and features/knowledge/episodes.ts. Broader parsers deferred.

@@ -1,0 +1,4 @@
+import {registry} from '../skills/registry.js';import {authorize} from '../guardrails/policy.js';import type {Capability} from '../../contracts/types.js';
+export function planSkills(ids:string[],capabilities:Capability[],permissions:string[]){if(!ids.length||ids.length>10||new Set(ids).size!==ids.length)throw Error('Invalid plan');return ids.map(id=>{const skill=registry.find(s=>s.id===id);if(!skill)throw Error('Unknown skill');return {skill:id,version:skill.version,status:authorize(skill,capabilities,permissions)?'ready' as const:'unavailable' as const};});}
+/** Carry only the current conversation's preceding user query for explicit follow-ups. */
+export function contextualQuery(text:string,history:readonly {role:string;text:string}[]){if(!/^(?:and what about|what about|and also|tell me more)\b/i.test(text))return text;const previous=history.slice(-10).reverse().find(m=>m.role==='user');return previous?`${previous.text.slice(0,1000)}\n${text}`:text;}

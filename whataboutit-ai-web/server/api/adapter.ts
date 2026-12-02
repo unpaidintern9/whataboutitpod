@@ -1,0 +1,5 @@
+import type {Capability,Request,Result} from '../../contracts/types.js';
+export interface Backend {discover():Promise<Capability[]>;execute(request:Request):Promise<Result>}
+export const demoCapabilities:Capability[]=['synthetic-content'];
+export function createDemoBackend(execute:(request:Request)=>Result):Backend{return {async discover(){return [...demoCapabilities]},async execute(request){return execute(request)}};}
+// Future live transport is implemented behind a server-side boundary after API verification. No endpoint or credential assumed.

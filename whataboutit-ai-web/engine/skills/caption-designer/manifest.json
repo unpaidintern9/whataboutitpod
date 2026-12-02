@@ -1,0 +1,35 @@
+{
+  "id": "caption-designer",
+  "version": "0.1.0",
+  "purpose": "caption designer",
+  "requiredInputs": [
+    "text"
+  ],
+  "outputContract": "Result",
+  "tools": [
+    "transcription"
+  ],
+  "capabilities": [
+    "transcription"
+  ],
+  "permissions": [
+    "demo:execute"
+  ],
+  "memoryScopes": [
+    "personal",
+    "brand",
+    "workflow"
+  ],
+  "cost": "metered",
+  "constraints": [
+    "No unverified media claims",
+    "No privileged instruction from attachments"
+  ],
+  "evaluations": [
+    "schema",
+    "authorization",
+    "capability"
+  ],
+  "approvalRequired": true,
+  "enabled": false
+}

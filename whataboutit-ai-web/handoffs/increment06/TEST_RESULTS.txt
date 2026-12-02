@@ -1,0 +1,348 @@
+
+> whataboutit-ai-web@0.1.0 test
+> npm run build && node --test tests/*.test.mjs
+
+
+> whataboutit-ai-web@0.1.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: registry and malformed definitions
+ok 1 - registry and malformed definitions
+  ---
+  duration_ms: 1.055213
+  type: 'test'
+  ...
+# Subtest: disabled media cannot run even with capability and approval
+ok 2 - disabled media cannot run even with capability and approval
+  ---
+  duration_ms: 0.542093
+  type: 'test'
+  ...
+# Subtest: missing grant fails
+ok 3 - missing grant fails
+  ---
+  duration_ms: 0.117075
+  type: 'test'
+  ...
+# Subtest: complete feedback lifecycle
+ok 4 - complete feedback lifecycle
+  ---
+  duration_ms: 1.877146
+  type: 'test'
+  ...
+# Subtest: owner separation
+ok 5 - owner separation
+  ---
+  duration_ms: 0.891718
+  type: 'test'
+  ...
+# Subtest: attachment names cannot grant permissions or create memory
+ok 6 - attachment names cannot grant permissions or create memory
+  ---
+  duration_ms: 0.13301
+  type: 'test'
+  ...
+# Subtest: bounded input
+ok 7 - bounded input
+  ---
+  duration_ms: 0.144997
+  type: 'test'
+  ...
+# Subtest: development intelligence proposal/evaluate/approval/rollback; no self approval
+ok 8 - development intelligence proposal/evaluate/approval/rollback; no self approval
+  ---
+  duration_ms: 1.855394
+  type: 'test'
+  ...
+# Subtest: feedback evidence does not directly change preferences
+ok 9 - feedback evidence does not directly change preferences
+  ---
+  duration_ms: 0.524146
+  type: 'test'
+  ...
+# Subtest: conflicting preferences need explicit replacement; disabled memory ignored
+ok 10 - conflicting preferences need explicit replacement; disabled memory ignored
+  ---
+  duration_ms: 1.958739
+  type: 'test'
+  ...
+# Subtest: project preferences only apply in matching episode
+ok 11 - project preferences only apply in matching episode
+  ---
+  duration_ms: 1.088383
+  type: 'test'
+  ...
+# Subtest: studio history, episode transcript, clip bounds and workflow presets
+ok 12 - studio history, episode transcript, clip bounds and workflow presets
+  ---
+  duration_ms: 0.856144
+  type: 'test'
+  ...
+# Subtest: API adapter exposes synthetic capability only
+ok 13 - API adapter exposes synthetic capability only
+  ---
+  duration_ms: 0.26001
+  type: 'test'
+  ...
+# Subtest: I04-01 synthetic state roundtrip preserves episodes, messages, approved preferences and source citations
+ok 14 - I04-01 synthetic state roundtrip preserves episodes, messages, approved preferences and source citations
+  ---
+  duration_ms: 6.89148
+  type: 'test'
+  ...
+# Subtest: I04-02 corrupt, oversized, foreign and invalid referenced storage fails closed
+ok 15 - I04-02 corrupt, oversized, foreign and invalid referenced storage fails closed
+  ---
+  duration_ms: 0.76638
+  type: 'test'
+  ...
+# Subtest: I04-03 deletion and source revision counters survive restore
+ok 16 - I04-03 deletion and source revision counters survive restore
+  ---
+  duration_ms: 0.837707
+  type: 'test'
+  ...
+# Subtest: I04-06 application skill revisions preserve capabilities and require evaluation and independent review
+ok 17 - I04-06 application skill revisions preserve capabilities and require evaluation and independent review
+  ---
+  duration_ms: 0.716856
+  type: 'test'
+  ...
+# Subtest: I04-07 pattern inference needs distinct structured corrections and approval
+ok 18 - I04-07 pattern inference needs distinct structured corrections and approval
+  ---
+  duration_ms: 0.37988
+  type: 'test'
+  ...
+# Subtest: I04-08 project approved writing preference overrides personal preference
+ok 19 - I04-08 project approved writing preference overrides personal preference
+  ---
+  duration_ms: 0.471267
+  type: 'test'
+  ...
+# Subtest: I04-09 cited source feedback requires current evidence and two independent sources
+ok 20 - I04-09 cited source feedback requires current evidence and two independent sources
+  ---
+  duration_ms: 8.760183
+  type: 'test'
+  ...
+# Subtest: I04-10 expanded retrieval fixture ranks relevant sources and rejects unauthorized scope
+ok 21 - I04-10 expanded retrieval fixture ranks relevant sources and rejects unauthorized scope
+  ---
+  duration_ms: 2.489856
+  type: 'test'
+  ...
+# Subtest: I04-11 WebVTT extraction preserves explicit cue intervals and rejects malformed or overlapping cues
+ok 22 - I04-11 WebVTT extraction preserves explicit cue intervals and rejects malformed or overlapping cues
+  ---
+  duration_ms: 0.873391
+  type: 'test'
+  ...
+# Subtest: I04-12 conversational retrieval recognizes archive questions without granting processing
+ok 23 - I04-12 conversational retrieval recognizes archive questions without granting processing
+  ---
+  duration_ms: 1.846301
+  type: 'test'
+  ...
+# Subtest: I04-13 skill context excludes unauthorized memory scopes and unapproved preferences
+ok 24 - I04-13 skill context excludes unauthorized memory scopes and unapproved preferences
+  ---
+  duration_ms: 0.642644
+  type: 'test'
+  ...
+# Subtest: I04-16 media-linked clip intervals respect actual decoded duration
+ok 25 - I04-16 media-linked clip intervals respect actual decoded duration
+  ---
+  duration_ms: 0.165539
+  type: 'test'
+  ...
+# Subtest: I04-17 workflow execution uses allowlisted steps and stops on unavailable or failed step
+ok 26 - I04-17 workflow execution uses allowlisted steps and stops on unavailable or failed step
+  ---
+  duration_ms: 0.278598
+  type: 'test'
+  ...
+# Subtest: I04-18 versioned workflow preserves immutable revision history
+ok 27 - I04-18 versioned workflow preserves immutable revision history
+  ---
+  duration_ms: 0.212639
+  type: 'test'
+  ...
+# Subtest: private store authentication, encryption, isolation, CAS, restart, expiry and deletion
+ok 28 - private store authentication, encryption, isolation, CAS, restart, expiry and deletion
+  ---
+  duration_ms: 18.726617
+  type: 'test'
+  ...
+# Subtest: encrypted snapshot corruption and wrong key fail closed
+ok 29 - encrypted snapshot corruption and wrong key fail closed
+  ---
+  duration_ms: 5.69818
+  type: 'test'
+  ...
+# Subtest: snapshot version gate and derived citation erasure
+ok 30 - snapshot version gate and derived citation erasure
+  ---
+  duration_ms: 3.070767
+  type: 'test'
+  ...
+# Subtest: revision registry replay and defensive rollback
+ok 31 - revision registry replay and defensive rollback
+  ---
+  duration_ms: 0.961473
+  type: 'test'
+  ...
+# Subtest: skill-specific fixtures for content, brand, assistant and unavailable media
+ok 32 - skill-specific fixtures for content, brand, assistant and unavailable media
+  ---
+  duration_ms: 2.784208
+  type: 'test'
+  ...
+# Subtest: source completeness indicators and explicit contradictions
+ok 33 - source completeness indicators and explicit contradictions
+  ---
+  duration_ms: 1.418968
+  type: 'test'
+  ...
+# Subtest: ranking fixture measures actual reciprocal rank and gates activation
+ok 34 - ranking fixture measures actual reciprocal rank and gates activation
+  ---
+  duration_ms: 8.411521
+  type: 'test'
+  ...
+# Subtest: context follow-up uses prior user not assistant, multi-skill plan denies unavailable
+ok 35 - context follow-up uses prior user not assistant, multi-skill plan denies unavailable
+  ---
+  duration_ms: 0.520231
+  type: 'test'
+  ...
+# Subtest: segment editing, nonoverlap, timeline and plan-only export
+ok 36 - segment editing, nonoverlap, timeline and plan-only export
+  ---
+  duration_ms: 0.864788
+  type: 'test'
+  ...
+# Subtest: offline PDF and DOCX extraction with source locators and invalid input rejection
+ok 37 - offline PDF and DOCX extraction with source locators and invalid input rejection
+  ---
+  duration_ms: 844.148658
+  type: 'test'
+  ...
+# Subtest: multi-intent request maps registered skills with explicit ordered dependencies and no media execution
+ok 38 - multi-intent request maps registered skills with explicit ordered dependencies and no media execution
+  ---
+  duration_ms: 3.557848
+  type: 'test'
+  ...
+# Subtest: attachment descriptors bounded and filenames safe
+ok 39 - attachment descriptors bounded and filenames safe
+  ---
+  duration_ms: 0.452649
+  type: 'test'
+  ...
+# Subtest: capability alone does not enable disabled skills; no selected skill substitution
+ok 40 - capability alone does not enable disabled skills; no selected skill substitution
+  ---
+  duration_ms: 0.320981
+  type: 'test'
+  ...
+# Subtest: scoped approved preferences applied to relevant plan steps only
+ok 41 - scoped approved preferences applied to relevant plan steps only
+  ---
+  duration_ms: 1.105739
+  type: 'test'
+  ...
+# Subtest: plan evidence stays within application owner and project, and verifies current revisions
+ok 42 - plan evidence stays within application owner and project, and verifies current revisions
+  ---
+  duration_ms: 3.329806
+  type: 'test'
+  ...
+# Subtest: local planning lifecycle, cancellation, revision checks and conversation isolation
+ok 43 - local planning lifecycle, cancellation, revision checks and conversation isolation
+  ---
+  duration_ms: 1.555564
+  type: 'test'
+  ...
+# Subtest: independent feedback creates proposal only; browser snapshot cannot restore approved authority
+ok 44 - independent feedback creates proposal only; browser snapshot cannot restore approved authority
+  ---
+  duration_ms: 1.743586
+  type: 'test'
+  ...
+# Subtest: T25 ingestion validation, duplicate and idempotent indexing
+ok 45 - T25 ingestion validation, duplicate and idempotent indexing
+  ---
+  duration_ms: 2.826301
+  type: 'test'
+  ...
+# Subtest: T26–27 extraction preserves exact source offsets and bounded chunks
+ok 46 - T26–27 extraction preserves exact source offsets and bounded chunks
+  ---
+  duration_ms: 9.677289
+  type: 'test'
+  ...
+# Subtest: T12 malformed, overlapping, out-of-range times reject; plain text has no invented timestamps
+ok 47 - T12 malformed, overlapping, out-of-range times reject; plain text has no invented timestamps
+  ---
+  duration_ms: 1.216785
+  type: 'test'
+  ...
+# Subtest: T28–29 replaceable embedding/index, vector validation and defensive copies
+ok 48 - T28–29 replaceable embedding/index, vector validation and defensive copies
+  ---
+  duration_ms: 0.419119
+  type: 'test'
+  ...
+# Subtest: T30–31/T39 deterministic retrieval fixture and abstention
+ok 49 - T30–31/T39 deterministic retrieval fixture and abstention
+  ---
+  duration_ms: 3.807252
+  type: 'test'
+  ...
+# Subtest: T32 exact citation validation rejects fabricated quote, interval or stale revision
+ok 50 - T32 exact citation validation rejects fabricated quote, interval or stale revision
+  ---
+  duration_ms: 0.368413
+  type: 'test'
+  ...
+# Subtest: T33 bounded context, read-only chat retrieval, no-match and unavailable processing
+ok 51 - T33 bounded context, read-only chat retrieval, no-match and unavailable processing
+  ---
+  duration_ms: 1.563956
+  type: 'test'
+  ...
+# Subtest: T34 realm, owner and project separation; injection is evidence only
+ok 52 - T34 realm, owner and project separation; injection is evidence only
+  ---
+  duration_ms: 0.572309
+  type: 'test'
+  ...
+# Subtest: T35 ranking proposal requires evidence, improvement and independent review; rollback
+ok 53 - T35 ranking proposal requires evidence, improvement and independent review; rollback
+  ---
+  duration_ms: 0.59269
+  type: 'test'
+  ...
+# Subtest: T36 separate engineering fixture is queryable only in development realm
+ok 54 - T36 separate engineering fixture is queryable only in development realm
+  ---
+  duration_ms: 0.758037
+  type: 'test'
+  ...
+# Subtest: T37–38 episode revision, empty transcript removes index, reindex uses monotonic revision
+ok 55 - T37–38 episode revision, empty transcript removes index, reindex uses monotonic revision
+  ---
+  duration_ms: 0.576145
+  type: 'test'
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1039.807017
