@@ -1,0 +1,32 @@
+=== python tests/browser_increment02.py ===
+PASS inline browser fixture; HTTP server separately reachable: feedback approve/apply/delete/revert, history reopen, episode and transcript, clip plan, workflow, caption preset, desktop/mobile rendering and no overflow
+=== python tests/browser_increment03.py ===
+PASS: inline compiled browser fixture; HTTP/CSP checked separately; knowledge add/search/delete, chat citations and stale suppression, episode indexing, visual captions, decoded synthetic WAV and WebM, mobile layout.
+=== python tests/browser_increment04.py ===
+PASS: compiled browser fixture with injected storage port, restore into new page, reset, WebVTT, explicit cross-episode search, workflow revision/execution, decoded clip preview, mobile Escape and overflow; actual HTTP asset/manifest/CSP/404 checks separately.
+=== python tests/browser_increment05.py ===
+Native HTTP browser blocked: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:4186/
+PASS compiled fixture : segment edit, timeline, template, downloaded plan, citation erasure, mobile keyboard and overflow
+=== python tests/browser_increment06.py ===
+Native HTTP browser blocked: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:4188/
+PASS compiled module fixture : bounded attachment selection/removal, multi-skill plan, missing capabilities, review, approval, revision, cancellation, conversation isolation, mobile navigation/overflow
+=== python tests/browser_increment07.py ===
+Native HTTP browser blocked: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:4188/
+PASS compiled module fixture : stream cancellation, complete response, regeneration without duplicate prompt, edit branch, mobile navigation/overflow
+=== python tests/browser_increment08.py ===
+Native HTTP browser blocked: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:4188/
+PASS compiled module fixture : terminology search, attachment removal, local progress/retry/history, history summary, mobile navigation/overflow
+=== python tests/browser_increment09.py ===
+Native HTTP browser blocked: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:4189/
+PASS compiled module fixture : memory evidence, explicit conflict review and revision, event-driven progress, artifact approval, mobile navigation/overflow
+=== python tests/browser_increment11.py ===
+Native HTTP browser blocked: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:4191/
+PASS explicit continuity, inherited draft, independent approval and persisted profile
+PASS compiled module fixture : project approval, continuity, plan context, artifact reference, mobile navigation/overflow
+=== python tests/browser_increment12.py ===
+Native HTTP browser blocked: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:4192/
+PASS navigation, 3 GiB simulated upload cancellation/resume, clip review, approval and revision history
+PASS decoded local WAV/WebM and timestamp seek, contextual chat card, revision prefill, consolidated library, validated snapshot rehydration and clear-data
+PASS compiled module fixture : mobile navigation, review card, no horizontal overflow
+=== python tests/private_http.py ===
+PASS real loopback HTTP: 401, owner mismatch, encrypted save/read, revision conflict, owner isolation, route denial, deletion

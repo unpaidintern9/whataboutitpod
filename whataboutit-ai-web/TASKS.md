@@ -1,6 +1,6 @@
 # WhatAboutIt AI — master task ledger
 
-Status applies to Increment 09. Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md. PASS_DEMO is synthetic-only; local browser persistence is not private authenticated storage. PARTIAL tasks are not complete. Live API is deliberately deferred.
+Status applies through Increment 12 (see increment-specific acceptance matrices for scoped results). Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md. PASS_DEMO is synthetic-only; local browser persistence is not private authenticated storage. PARTIAL tasks are not complete. Live API is deliberately deferred.
 
 | ID | Task | Status | Acceptance / remaining evidence |
 |---|---|---|---|
@@ -12,16 +12,16 @@ Status applies to Increment 09. Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md.
 | T06 | Application AI skill registry and orchestration | PARTIAL | 15 registered definitions; multi-intent plan, capability gating, ordered dependencies and scoped preferences tested; live execution and runtime promotion pending |
 | T07 | Personal, brand, workflow and project memory | PARTIAL | Validated synthetic browser snapshot, approval and scope precedence; private authenticated storage pending |
 | T08 | Application intelligence and feedback learning | PARTIAL | Structured repeated correction detection and candidate creation; writing adaptation and persisted review-only proposals tested; independent promotion pending |
-| T09 | Episode and project management | PASS_DEMO | Episode creation, transcript and project chat; validated browser snapshot fixture |
+| T09 | Episode and project management | PASS_DEMO | Episode creation, project profiles/continuity, scoped simulated sources and review, transcript and project chat; validated browser snapshot fixture |
 | T10 | Conversation history | PASS_DEMO | Create/open/delete, streaming, cancellation, branching, edit and regenerate; native reload not independently verified |
-| T11 | Clip and reel management | PASS_DEMO | Bounded clip planning, live timeline percentages, local decoded audio interval preview and plan export; rendered media deferred |
+| T11 | Clip and reel management | PASS_DEMO | Bounded clip planning, local decoded WAV/WebM interval preview and review metadata with approval/revision history; rendered media deferred |
 | T12 | Transcript editing | PASS_DEMO | Timestamped transcript editing, segment-specific editing and WebVTT subset import, validation and automatic indexing; browser fixture pass |
 | T13 | Caption presets | PASS_DEMO | Validated presets and live visual preview; rendered video captions deferred |
 | T14 | Saved workflows | PASS_DEMO | Versioned named workflows, production templates, JSON plan export, limited allowlisted synthetic execution and fail-closed unsupported steps |
-| T15 | Video/audio contextual previews | PASS_DEMO | Browser decoded synthetic WAV and WebM; local blob cleanup; remote artifacts deferred |
+| T15 | Video/audio contextual previews | PASS_DEMO | Contextual project-scoped browser WAV/WebM decoding and transcript-linked playback; local blob cleanup; remote artifacts deferred |
 | T16 | Mobile/desktop responsiveness and installation | PARTIAL | Desktop/mobile fixture, Escape and overflow; manifest and icons served; install/device validation pending |
 | T17 | Unified API adapter | PASS_DEMO | Typed asynchronous adapter used in UI; only synthetic capability |
-| T18 | Automated verification and evaluation | PARTIAL | 87 unit tests, real loopback storage HTTP tests and compiled browser fixtures; actual HTTP browser, full accessibility/security and skill evaluations pending |
+| T18 | Automated verification and evaluation | PARTIAL | 117 unit tests, real loopback storage HTTP tests and compiled browser fixtures; actual HTTP browser, full accessibility/security and skill evaluations pending |
 | T19 | Authentication and private persistence | PARTIAL | Synthetic localStorage UI; separate bearer-authenticated AES-GCM loopback storage API with CAS, expiry and deletion verified; production auth/UI connection and cross-device sync pending |
 | T20 | Backend API integration, job monitoring, artifacts | DEFERRED | User directed API later; no live calls or changes |
 | T21 | Git delivery | PASS | GitHub feature branch source snapshot committed and tree hash verified; main unchanged; see handoffs/increment07/GITHUB_RECEIPT.md |
@@ -60,3 +60,5 @@ Increment 09 exact 20-objective acceptance matrix: `handoffs/increment09/HANDOFF
 Increment 10 architecture-focused amendment: `docs/INTELLIGENCE_ROADMAP.md` supersedes the previous proposed sequence, without closing outstanding master tasks. See `handoffs/increment10/HANDOFF.md`. Manifest-derived registry and specialized instruction loading verified; model proposal, async embedding and multipart preparation ports added. No live provider, file upload, semantic retrieval or production tool execution. Full frontend controller decomposition and Sprint 07 OpenAPI reconciliation remain pending.
 
 Increment 11 exact 20-objective ledger: `handoffs/increment11/HANDOFF.md`. Unified project production decisions and profiles persist in validated synthetic snapshots; explicit prior-episode links, approval/inheritance, scoped evidence, source lineage redaction, versioned asynchronous semantic-index contract and extracted project controller. 106 passing tests. Three specialized candidates are pure plan-only functions, not active registry skills. Real artifacts, model embeddings, OpenAPI reconciliation and remaining frontend decomposition pending. GitHub verification: 21 changed files matched exactly, 310 unrelated files preserved, main unchanged; see `handoffs/increment11/GITHUB_RECEIPT.md`. 15 scoped passes, 5 partial.
+
+Increment 12 exact 20-objective ledger: `handoffs/increment12/HANDOFF.md`. Five primary navigation destinations, consolidated project/content/chat review, validated synthetic source and artifact metadata, exact simulated multipart progress/cancellation/resume, approval history and profile checks, timestamped local playback. 117 tests and ten increment-specific browser scripts passed; loopback HTTP separate. Native HTTP browser blocked, real upload and generated artifacts not implemented. GitHub delivery pending readback.

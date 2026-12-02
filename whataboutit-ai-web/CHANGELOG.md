@@ -53,3 +53,9 @@ Added synthetic authenticated encrypted storage API, source lineage erasure, rev
 - Project context is attached to local production plans and available to the injected model planner. Stale plan context cannot be approved or exported. Source deletion revokes linked decision history and inherited descendants.
 - Added asynchronous version-bound semantic index adapter with test vectors, plus three plan-only candidate functions. No new active skills or provider calls.
 - Extracted project controller and interface; 106 tests and browser fixture verified.
+
+## Increment 12
+- Simplified primary navigation; consolidated project-scoped media reviews and content library, contextual chat cards and explicit transcript playback locators.
+- Added validated synthetic multipart coordinator with exact simulated progress, bounded retry, cancellation and restored receipt state; no network uploads or bytes persisted.
+- Added scoped review metadata revisions, profile-aware approval, local sample playback and persisted synthetic review history.
+- 117 passing tests; current and nine prior increment-specific browser fixtures, separate loopback storage HTTP. Native browser HTTP blocked; real API contracts, generated artifacts and actual uploads remain deferred.

@@ -17,11 +17,11 @@ try:
  template=(root/'index.html').read_text().replace('<link rel="stylesheet" href="/brand/tokens/theme.css">','<style>'+(root/'brand/tokens/theme.css').read_text()+'</style>').replace('<script type="module" src="/dist/app/main.js"></script>','<script>const mem={};Object.defineProperty(window,"localStorage",{value:{getItem:k=>mem[k]??null,setItem:(k,v)=>mem[k]=v,removeItem:k=>delete mem[k]}});if(!crypto.randomUUID)Object.defineProperty(crypto,"randomUUID",{value:()=>"fixture-"+Math.random().toString(36).slice(2)});</script><script type="importmap">'+json.dumps({'imports':imports})+'</script><script type="module">import "wai/app/main.js";</script>')
  with sync_playwright() as p:
   b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);mode='native HTTP';page=b.new_page(viewport={'width':1440,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-  try:page.goto(base,timeout=5000);page.get_by_role('button',name='Episodes',exact=True).wait_for(timeout=4000)
+  try:page.goto(base,timeout=5000);page.get_by_role('button',name='Projects',exact=True).wait_for(timeout=4000)
   except Exception as e:
-   print('Native HTTP browser blocked:',str(e).splitlines()[0]);mode='compiled module fixture';page=b.new_page(viewport={'width':1440,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_content(template);page.get_by_role('button',name='Episodes',exact=True).wait_for(timeout=7000)
+   print('Native HTTP browser blocked:',str(e).splitlines()[0]);mode='compiled module fixture';page=b.new_page(viewport={'width':1440,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_content(template);page.get_by_role('button',name='Projects',exact=True).wait_for(timeout=7000)
   def click(name):page.get_by_role('button',name=name,exact=True).click()
-  click('Episodes')
+  click('Projects')
   def create(title):
    page.get_by_label('Episode title',exact=True).fill(title);click('Create episode')
   create('Prior synthetic episode');create('Current synthetic episode')
@@ -30,7 +30,7 @@ try:
   c=episode('Current synthetic episode');c.get_by_text('Production intelligence',exact=True).click();c.get_by_label('Previous episode for Current synthetic episode').select_option(label='Prior synthetic episode');c.get_by_role('button',name='Save continuity link').click();c.get_by_text('Production intelligence',exact=True).click();c.get_by_role('button',name='Inherit approved previous profile').click();c.get_by_text('Production intelligence',exact=True).click();c.get_by_role('button',name='Approve production decision').click();c.get_by_text('Production intelligence',exact=True).click();assert 'Inherited from Prior synthetic episode v1' in c.inner_text();assert c.get_by_label('Preferred clip seconds').input_value()=='45'
   print('PASS explicit continuity, inherited draft, independent approval and persisted profile')
   c.get_by_role('button',name='Start episode chat',exact=True).click()
-  page.locator('#prompt').fill('Edit my podcast like last time');click('Send ↑');page.get_by_text('Project production context',exact=True).click();assert '45s clips' in page.locator('#planning-jobs').inner_text();assert 'Previous episode: Prior synthetic episode' in page.locator('#planning-jobs').inner_text();click('Start local planning');click('Prepare plan for review');click('Approve plan only');click('Episodes');c=episode('Current synthetic episode');c.get_by_text('Production intelligence',exact=True).click();assert 'Plan revision 1 · local reference only' in c.inner_text();assert not errors,errors
+  page.locator('#prompt').fill('Edit my podcast like last time');click('Send ↑');page.get_by_text('Project production context',exact=True).click();assert '45s clips' in page.locator('#planning-jobs').inner_text();assert 'Previous episode: Prior synthetic episode' in page.locator('#planning-jobs').inner_text();click('Start local planning');click('Prepare plan for review');click('Approve plan only');click('Projects');c=episode('Current synthetic episode');c.get_by_text('Production intelligence',exact=True).click();assert 'Plan revision 1 · local reference only' in c.inner_text();assert not errors,errors
   page.screenshot(path=str(root/'handoffs/increment11/desktop.png'))
   mobile=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=2)
   if mode=='native HTTP':mobile.goto(base)
