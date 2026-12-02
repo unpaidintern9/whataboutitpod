@@ -1,3 +1,4 @@
+import {node,actionButton,field,selectField} from '../components/ui/dom.js';
 import {behaviorReport} from '../engine/evaluations/behavior.js';
 import {reviewMemory} from '../engine/memory/review.js';
 import {ConflictReview,compareSource} from '../engine/rag/review.js';
@@ -36,10 +37,7 @@ const uid=()=>crypto.randomUUID();const owner='demo-user';const retrievalSetting
 let streamController:AbortController|undefined;let reuseBranchPrompt=false;
 let chat=studio.snapshot().conversations.at(-1)?.id??studio.createChat(),attachment:string|undefined,selectedFiles:AttachmentDescriptor[]=[],generation=0,current='Assistant';
 const prompt=$<HTMLTextAreaElement>('prompt'),messages=$('messages'),status=$('status'),form=$<HTMLFormElement>('composer'),settings=$('settings'),welcome=$('welcome'),sidebar=$('sidebar'),nav=$('nav'),send=$<HTMLButtonElement>('send');
-function node<K extends keyof HTMLElementTagNameMap>(tag:K,text=''){const el=document.createElement(tag);el.textContent=text;return el;}
-function button(text:string,fn:()=>void){const b=node('button',text);b.type='button';b.onclick=()=>{try{fn()}catch(e){status.textContent=String(e)}};return b;}
-function field(label:string,type='text',value=''){const wrap=node('label',label),input=node('input');input.type=type;input.value=value;input.setAttribute('aria-label',label);wrap.append(input);return {wrap,input};}
-function selectField(label:string,options:[string,string][]){const wrap=node('label',label),input=node('select');input.setAttribute('aria-label',label);for(const [value,text] of options){const o=node('option',text);o.value=value;input.append(o);}wrap.append(input);return {wrap,input};}
+const button=(text:string,fn:()=>void)=>actionButton(text,fn,e=>{status.textContent=String(e)});
 function panel(title:string){const p=node('section');p.className='studio-panel';p.append(node('h3',title));settings.append(p);return p;}
 function drawer(open:boolean){sidebar.classList.toggle('open',open);$('menu').setAttribute('aria-controls','sidebar');$('menu').setAttribute('aria-expanded',String(open));if(open)sidebar.querySelector('button')?.focus();}document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sidebar.classList.contains('open')){drawer(false);$('menu').focus();}});$('menu').onclick=()=>drawer(!sidebar.classList.contains('open'));
 function event(kind:Parameters<FeedbackLog['record']>[0]['kind'],original:string,correction=''){const e={id:uid(),owner,kind,original,correction,createdAt:new Date().toISOString()};feedback.record(e);persist();return e;}

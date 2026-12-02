@@ -68,3 +68,7 @@ Twenty actionable IDs: T12, T13, T15, T23–T39 inclusive. They are attempted at
 ## Increment 06 direction
 
 Keep the web application conversational; do not build a full manual editing suite or duplicate the existing Cloudflare processing engine. Prioritize intent, scoped context, skill planning, capability gating, attachment selection, job and artifact review, revisions, memory, application and development intelligence, typed API contracts, and verification. The live API remains deferred. See `handoffs/increment06/TASK_LEDGER.md`.
+
+## Intelligence-first sequencing amendment (Increment 10)
+
+The current delivery sequence and revised acceptance criteria are in `docs/INTELLIGENCE_ROADMAP.md`. Preserve all original task IDs and partial states. Defer authentication/deployment to Increment 15; focus on real integration readiness, project context and specialized behavior rather than expanding generic simulated functionality. Candidate skills require distinct validated contracts and evaluations before registration.

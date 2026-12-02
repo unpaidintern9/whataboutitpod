@@ -40,3 +40,10 @@ Added synthetic authenticated encrypted storage API, source lineage erasure, rev
 - Bind development proposals to committed evidence and audit engineering skill coverage.
 - Integrate local transport, subscriptions and current artifact validation.
 - 87 passing tests; production integration remains deferred.
+
+## Increment 10 — intelligence-first architecture
+
+- Derive registry and specialized instructions from actual skill source files at build time.
+- Add validated asynchronous model proposal boundary, semantic embedding response port and multipart sizing/resume preparation.
+- Extract reusable DOM controls; preserve lightweight frontend.
+- Preserve revised roadmap through Increment 15; defer authentication/deployment and candidate skill activation.
