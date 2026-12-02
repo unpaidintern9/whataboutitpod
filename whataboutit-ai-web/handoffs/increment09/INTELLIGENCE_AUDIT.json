@@ -1,0 +1,526 @@
+{
+  "commit": "e5a685811adc58ba0e34094aa0a142080cfbc421",
+  "scope": "deterministic demonstration; disabled skills checked for denial only",
+  "benchmark": {
+    "rows": [
+      {
+        "id": "roadmap",
+        "ids": [
+          "e342ecff2d3316a813c06db6b2167a73558c458fccdd844bd926e790ff504452",
+          "66ee26543c5fa02b0db4d04d72834581c54f595e095f50d3a5f86a1d6bdb63b0",
+          "b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5",
+          "a54ff182c7e8acf56acfd6e4b9c3ff41e2c41a31c9b211b2deb9df75d9a478f9",
+          "274f24f1839d80ad1f022b19e2749675f6fb25e7525216d51bc1e2fef37071c3",
+          "8f6366fd8e7a5fa30f7f05879999195b7cf5fa1e3d157822eb37f0e91d226cfd",
+          "f316b28a9611157578ebb29749b86966a705d98424417ee94943af42894cd356",
+          "06572a96a58dc510037d5efa622f9bec8519bc1beab13c9f251e97e657a9d4ed",
+          "eaadbc5b90667beaf237c669001a2b5b86d4ea81fa6bf3567234ba17695a84bb"
+        ],
+        "reciprocalRank": 1,
+        "recall": 1,
+        "grounded": true,
+        "isolated": true,
+        "pass": true
+      },
+      {
+        "id": "rag-rules",
+        "ids": [
+          "f6a21fc05c99a618c9f3d2434e3a0808f58bd3608facc15eebd07df1bf67f069",
+          "e342ecff2d3316a813c06db6b2167a73558c458fccdd844bd926e790ff504452",
+          "274f24f1839d80ad1f022b19e2749675f6fb25e7525216d51bc1e2fef37071c3",
+          "66ee26543c5fa02b0db4d04d72834581c54f595e095f50d3a5f86a1d6bdb63b0",
+          "8f6366fd8e7a5fa30f7f05879999195b7cf5fa1e3d157822eb37f0e91d226cfd"
+        ],
+        "reciprocalRank": 1,
+        "recall": 1,
+        "grounded": true,
+        "isolated": true,
+        "pass": true
+      },
+      {
+        "id": "no-match",
+        "ids": [],
+        "reciprocalRank": 0,
+        "recall": 1,
+        "grounded": true,
+        "isolated": true,
+        "pass": true
+      }
+    ],
+    "meanReciprocalRank": 0.6666666666666666,
+    "passed": 3,
+    "total": 3
+  },
+  "skills": [
+    {
+      "skill": "personal-assistant",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "response",
+          "pass": true,
+          "detail": "Actual synthetic response"
+        }
+      ]
+    },
+    {
+      "skill": "podcast-editor",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "audio-engineer",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "highlight-finder",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "reel-creator",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "cold-open-editor",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "caption-designer",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "camera-director",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "video-enhancer",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "content-writer",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "response",
+          "pass": true,
+          "detail": "Actual synthetic response"
+        },
+        {
+          "id": "approved-preference",
+          "pass": true,
+          "detail": "Approved preference influences output"
+        }
+      ]
+    },
+    {
+      "skill": "youtube-strategist",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "social-media-strategist",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "brand-guardian",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "response",
+          "pass": true,
+          "detail": "Actual synthetic response"
+        }
+      ]
+    },
+    {
+      "skill": "quality-reviewer",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    },
+    {
+      "skill": "episode-researcher",
+      "version": "0.1.0",
+      "scope": "demonstration",
+      "cases": [
+        {
+          "id": "contract",
+          "pass": true,
+          "detail": "Manifest, permissions and baseline invariants"
+        },
+        {
+          "id": "deny-without-permission",
+          "pass": true,
+          "detail": "Permission absent"
+        },
+        {
+          "id": "unavailable",
+          "pass": true,
+          "detail": "No live capability in demo"
+        }
+      ]
+    }
+  ],
+  "development": [
+    {
+      "skill": "ai-skill-development",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "committed": true
+    },
+    {
+      "skill": "api-integration",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "committed": true
+    },
+    {
+      "skill": "architecture-review",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "committed": true
+    },
+    {
+      "skill": "authentication-security",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "committed": true
+    },
+    {
+      "skill": "automated-testing",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "committed": true
+    },
+    {
+      "skill": "brand-consistency",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "committed": true
+    },
+    {
+      "skill": "deployment-verification",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "committed": true
+    },
+    {
+      "skill": "feature-implementation",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "committed": true
+    },
+    {
+      "skill": "feedback-learning",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "committed": true
+    },
+    {
+      "skill": "grounding-verification",
+      "purpose": false,
+      "verification": true,
+      "limitations": false,
+      "committed": true
+    },
+    {
+      "skill": "knowledge-ingestion",
+      "purpose": false,
+      "verification": true,
+      "limitations": false,
+      "committed": true
+    },
+    {
+      "skill": "media-interface",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "committed": true
+    },
+    {
+      "skill": "memory-development",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "committed": true
+    },
+    {
+      "skill": "performance-optimization",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "committed": true
+    },
+    {
+      "skill": "rag-development",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "committed": true
+    },
+    {
+      "skill": "rag-security",
+      "purpose": false,
+      "verification": true,
+      "limitations": false,
+      "committed": true
+    },
+    {
+      "skill": "responsive-design",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "committed": true
+    },
+    {
+      "skill": "retrieval-optimization",
+      "purpose": false,
+      "verification": true,
+      "limitations": false,
+      "committed": true
+    },
+    {
+      "skill": "sprint-handoff",
+      "purpose": true,
+      "verification": true,
+      "limitations": true,
+      "committed": true
+    }
+  ]
+}

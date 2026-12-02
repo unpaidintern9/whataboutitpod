@@ -33,3 +33,10 @@ Added synthetic authenticated encrypted storage API, source lineage erasure, rev
 - Explicit terminology and session ranking integrated into retrieval; scoped profile and conflict review.
 - Bounded user-only history, selected revisions, local attachment handles, job event and revision history, retry limits and versioned discovery.
 - Development evidence verification and committed source provenance; 75 passing tests. Live API and real reviewer activation remain deferred.
+
+## Increment 09
+- Add deterministic behavioral evaluation, reviewed writing behavior and memory evidence review.
+- Add source-level retrieval benchmarks, revision comparison, conflict acknowledgement and diversified evidence.
+- Bind development proposals to committed evidence and audit engineering skill coverage.
+- Integrate local transport, subscriptions and current artifact validation.
+- 87 passing tests; production integration remains deferred.

@@ -1,13 +1,13 @@
 # WhatAboutIt AI — master task ledger
 
-Status applies to Increment 08. Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md. PASS_DEMO is synthetic-only; local browser persistence is not private authenticated storage. PARTIAL tasks are not complete. Live API is deliberately deferred.
+Status applies to Increment 09. Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md. PASS_DEMO is synthetic-only; local browser persistence is not private authenticated storage. PARTIAL tasks are not complete. Live API is deliberately deferred.
 
 | ID | Task | Status | Acceptance / remaining evidence |
 |---|---|---|---|
 | T01 | Architecture and modular folder boundaries | PASS | Scoped code, typed models and build; static engine/contract import regression; full dependency analysis pending |
 | T02 | Root and scoped engineering rules | PASS | Existing AGENTS.md and scoped rules retained; new learning policy documented |
 | T03 | Reusable development skills | PARTIAL | 19 development skills; actual evaluated snapshot validation proposal; deepen examples and approved skill promotion |
-| T04 | Development intelligence | PARTIAL | Revision CLI evaluates actual named regression output; snapshot-validation proposal evaluated, independent review and reviewed Git promotion pending |
+| T04 | Development intelligence | PARTIAL | Revision CLI evaluates actual named regression output; snapshot-validation proposal evaluated, content-addressed evidence tooling and independent reviewed Git promotion pending |
 | T05 | Branded responsive assistant interface | PARTIAL | Desktop/mobile fixture passed; exact website assets and actual HTTP browser pending |
 | T06 | Application AI skill registry and orchestration | PARTIAL | 15 registered definitions; multi-intent plan, capability gating, ordered dependencies and scoped preferences tested; live execution and runtime promotion pending |
 | T07 | Personal, brand, workflow and project memory | PARTIAL | Validated synthetic browser snapshot, approval and scope precedence; private authenticated storage pending |
@@ -21,7 +21,7 @@ Status applies to Increment 08. Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md.
 | T15 | Video/audio contextual previews | PASS_DEMO | Browser decoded synthetic WAV and WebM; local blob cleanup; remote artifacts deferred |
 | T16 | Mobile/desktop responsiveness and installation | PARTIAL | Desktop/mobile fixture, Escape and overflow; manifest and icons served; install/device validation pending |
 | T17 | Unified API adapter | PASS_DEMO | Typed asynchronous adapter used in UI; only synthetic capability |
-| T18 | Automated verification and evaluation | PARTIAL | 75 unit tests, real loopback storage HTTP tests and compiled browser fixtures; actual HTTP browser, full accessibility/security and skill evaluations pending |
+| T18 | Automated verification and evaluation | PARTIAL | 87 unit tests, real loopback storage HTTP tests and compiled browser fixtures; actual HTTP browser, full accessibility/security and skill evaluations pending |
 | T19 | Authentication and private persistence | PARTIAL | Synthetic localStorage UI; separate bearer-authenticated AES-GCM loopback storage API with CAS, expiry and deletion verified; production auth/UI connection and cross-device sync pending |
 | T20 | Backend API integration, job monitoring, artifacts | DEFERRED | User directed API later; no live calls or changes |
 | T21 | Git delivery | PASS | GitHub feature branch source snapshot committed and tree hash verified; main unchanged; see handoffs/increment07/GITHUB_RECEIPT.md |
@@ -42,7 +42,7 @@ Status applies to Increment 08. Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md.
 | T36 | Development RAG | PASS_DEMO | Allowlisted committed docs, increment handoffs and development skills indexed from Git at query time |
 | T37 | Episode indexing | PASS_DEMO | Automatic index on transcript save, update and empty transcript removal |
 | T38 | Knowledge lifecycle | PASS_DEMO | Source revision and removal survive synthetic restore; cited-message, feedback and linked-preference erasure implemented; unlinked copies, backup and retention lifecycle pending |
-| T39 | RAG evaluations | PARTIAL | Expanded deterministic relevance and scope fixtures; true semantic/adversarial production benchmarks pending |
+| T39 | RAG evaluations | PARTIAL | Source-level retrieval metrics, expanded deterministic relevance and scope fixtures; true semantic/adversarial production benchmarks pending |
 | T40 | Production RAG | DEFERRED | No live embeddings, Vectorize or Cloudflare provisioning until API integration |
 
 Increment 04 exact 20-objective acceptance matrix: `handoffs/increment04/HANDOFF.md`.
@@ -54,3 +54,5 @@ Increment 06 exact 20-objective acceptance matrix: `handoffs/increment06/HANDOFF
 Increment 07 exact 20-objective acceptance matrix: `handoffs/increment07/HANDOFF.md`. 66 automated tests; simulated streaming and branch UI, memory relevance, bounded evidence, feedback patterns, deletion lineage, contract boundary checks and nested development RAG indexing. Production integration remains deferred; remote delivery verified; see handoffs/increment07/GITHUB_RECEIPT.md.
 
 Increment 08 exact 20-objective acceptance matrix: `handoffs/increment08/HANDOFF.md`. 75 tests; terminology-aware retrieval, controlled session ranking, selected skill revisions, extractive history, attachment handles, job event/retry history, capability discovery and scoped profiles. Live API deferred. GitHub implementation commit verified; see `handoffs/increment08/GITHUB_RECEIPT.md`.
+
+Increment 09 exact 20-objective acceptance matrix: `handoffs/increment09/HANDOFF.md`. 87 tests; 15 skill fixtures (46 checks), memory evidence, revision-aware conflicts, source diversity, content-addressed engineering evidence, local transport and event-driven plan review. Four development skill metadata gaps identified; no unauthorized promotions. Live API deferred; remote delivery receipt separate.

@@ -1,0 +1,2 @@
+Native HTTP browser blocked: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:4189/
+PASS compiled module fixture : memory evidence, explicit conflict review and revision, event-driven progress, artifact approval, mobile navigation/overflow

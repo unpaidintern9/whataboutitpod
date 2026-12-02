@@ -14,6 +14,7 @@ export class RetrievalSettings{
  remove(term:string){delete this.aliases[term.toLowerCase()];}
  expand(query:string){return expandQuery(query.slice(0,2000),this.aliases);}
  boost(){return this.ranking.boost();}
+ history(){return this.ranking.history();}
  evaluate(p:RankingProposal,store:KnowledgeStore,cases:{query:string;expected:string;project?:string}[],denied:{query:string;source:string;project?:string}[]){if(!cases.length||!denied.length||p.author!==this.owner)throw Error('Owner and isolation fixtures required');const safe=denied.every(c=>!store.search(c.query,c.project,10,{[p.collection]:p.boost}).some(x=>x.sourceId===c.source));return evaluateRetrieval(p,store,cases,safe);}
  activate(p:RankingProposal,reviewer:string){if(p.author!==this.owner)throw Error('Owner mismatch');this.ranking.activate(p,reviewer);}
  rollback(){this.ranking.rollback();}

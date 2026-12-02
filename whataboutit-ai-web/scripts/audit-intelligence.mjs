@@ -1,0 +1,10 @@
+import {readdirSync,readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {registry} from '../dist/engine/skills/registry.js';
+import {behaviorReport} from '../dist/engine/evaluations/behavior.js';
+import {retrievalBenchmark} from '../dist/engine/rag/benchmark.js';
+import {loadDevelopmentKnowledge} from './development-knowledge.mjs';
+const {store,head,files}=loadDevelopmentKnowledge();const id=p=>createHash('sha256').update(p).digest('hex');
+const cases=[{id:'roadmap',query:'MASTER IMPLEMENTATION PLAN',expected:[id('docs/MASTER_IMPLEMENTATION_PLAN.md')]},{id:'rag-rules',query:'RAG development feature-hash vectors lexical',expected:[id('.agents/skills/rag-development/SKILL.md')]},{id:'no-match',query:'xylophoneneutrinozzq',expected:[]}];
+const benchmark=retrievalBenchmark(store,cases);const skills=registry.map(s=>behaviorReport(s));const development=readdirSync('.agents/skills',{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>{const text=readFileSync(`.agents/skills/${d.name}/SKILL.md`,'utf8');return {skill:d.name,purpose:/purpose/i.test(text),verification:/verif|test/i.test(text),limitations:/limit/i.test(text),committed:files.includes(`.agents/skills/${d.name}/SKILL.md`)};});
+console.log(JSON.stringify({commit:head,scope:'deterministic demonstration; disabled skills checked for denial only',benchmark,skills,development},null,2));if(benchmark.passed!==benchmark.total||skills.some(s=>s.cases.some(c=>!c.pass))||development.some(s=>!s.purpose||!s.verification||!s.limitations||!s.committed))process.exitCode=1;
