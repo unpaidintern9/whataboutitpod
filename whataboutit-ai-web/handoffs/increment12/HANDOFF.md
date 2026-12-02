@@ -23,7 +23,7 @@ Baseline local `2a70c6e2b7eb4c874ca8746b1d06b6aadf7e5390`, GitHub `77b3108612a65
 | 17 | Conversational production revision requests | PARTIAL | Revision card in chat supports local revision, and discussion opens project chat with contextual draft; model-driven revision planning/actual rerender pending |
 | 18 | Persistent synthetic artifact metadata | PASS_DEMO | Owner/version/scope/reference validation, restore into separate injected-storage fixture, clip deletion and clear data |
 | 19 | Integrated desktop and mobile verification | PASS_DEMO | Actual compiled module fixture, decoded synthetic samples, navigation, restore, progress and no overflow; native HTTP browser blocked |
-| 20 | Full regression and GitHub delivery | PENDING_REMOTE | 117/117 automated tests, ten increment-specific browser scripts and loopback HTTP passed locally; remote readback pending |
+| 20 | Full regression and GitHub delivery | PASS | 117/117 automated tests, ten increment-specific browser scripts and loopback HTTP passed locally; 26 changed blobs matched remotely; 317 unrelated files preserved; main unchanged. See GITHUB_RECEIPT.md |
 
 ## Evidence
 - `npm test`: 106 existing + 11 new tests, 117 passing. See TEST_RESULTS.txt.
@@ -34,3 +34,30 @@ Baseline local `2a70c6e2b7eb4c874ca8746b1d06b6aadf7e5390`, GitHub `77b3108612a65
 
 ## Remaining / next increment
 Increment 13: focus on specialized learning effectiveness, evaluated behavior across supported skills, evidence-linked application/development improvement, reviewed candidate activation, preference outcome tracking, RAG relevance and meaningful quality checks. Preserve the 15 active manifest definitions until evaluated and approved. Do not expand manual editing functionality. Actual Qwen, semantic embeddings, verified Sprint 07 OpenAPI/Sprint 08 framing, real upload/processing and private storage remain deferred to integration milestones.
+
+Final acceptance: 15 synthetic scoped passes, 1 engineering delivery pass, 4 partial.
+
+## Increment 13 proposed 20 objectives
+
+1. Skill-specific behavioral evaluation coverage audit.
+2. Grounded assistant and writing behavior datasets.
+3. Camera/framing decision evaluation fixtures.
+4. Audio production preference evaluation fixtures.
+5. Highlight and reel source/timestamp evaluation fixtures.
+6. Caption and brand compliance evaluation fixtures.
+7. Production-director candidate evaluation and review readiness.
+8. Continuity-manager candidate evaluation and review readiness.
+9. Context-manager candidate evaluation and review readiness.
+10. Evidence-linked creative style analysis candidate.
+11. Approved production decision feedback linkage.
+12. Track preference application and measured synthetic output outcomes.
+13. Detect contradictory preferences and regression risks.
+14. Feedback-to-behavioral evaluation case generation.
+15. Versioned skill candidate comparison and approval boundaries.
+16. Project-aware retrieval benchmark expansion.
+17. Retrieval precision, relevance and source diversity evaluation.
+18. Address four engineering skill documentation gaps with reviewed proposals.
+19. Development skill evidence/review automation and coverage verification.
+20. Full regression, task ledger and verified GitHub delivery.
+
+No simulated test can certify model quality or actual media output. Real model/provider evaluation is required in Increment 14.
