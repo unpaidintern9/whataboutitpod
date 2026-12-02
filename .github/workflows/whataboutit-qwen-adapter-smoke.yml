@@ -1,0 +1,35 @@
+name: WhatAboutIt managed Qwen adapter smoke
+on:
+  push:
+    branches: [feature/private-ai-web]
+    paths:
+      - '.github/workflows/whataboutit-qwen-adapter-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: whataboutit-qwen-adapter-smoke
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'unpaidintern9/whataboutitpod' && github.ref == 'refs/heads/feature/private-ai-web'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Retrieve exact tested source
+        run: |
+          git init src
+          cd src
+          git remote add origin https://github.com/unpaidintern9/whataboutitpod.git
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Compile and run regression tests without credentials
+        working-directory: src/whataboutit-ai-web
+        run: npx --yes --package typescript@5.8.3 -c 'npm test'
+      - name: Run two bounded synthetic managed-model checks
+        working-directory: src/whataboutit-ai-web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/qwen-live-smoke.mjs
