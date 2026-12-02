@@ -23,6 +23,6 @@ Scope: synthetic application only. No Cloudflare calls, public website main chan
 | 17 | Architecture and dependency boundaries | PASS: static engine/contract import regression; existing server dependency removed |
 | 18 | Simulated streaming and job contracts | PARTIAL: streaming wired, monotonic job event validator tested; real job transport and UI event subscription pending |
 | 19 | Failure, timeout, retry, cancellation | DEMO PASS: bounded retries before output only; stale output rejected; timeout and stop tests |
-| 20 | Regression and GitHub delivery | Local verification PASS; remote receipt to be verified separately |
+| 20 | Regression and GitHub delivery | PASS: local verification and remote tree readback; see GITHUB_RECEIPT.md |
 
 Verification: 66/66 automated tests, including 11 new. Real loopback HTTP storage checks passed. Compiled module browser fixtures passed: Increment 06 plan workflow and Increment 07 streaming, cancel, regeneration, edit branch, mobile navigation and overflow. Native HTTP Chromium navigation still blocked by administrator. No physical device or actual backend verified.

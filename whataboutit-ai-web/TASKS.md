@@ -1,10 +1,10 @@
 # WhatAboutIt AI — master task ledger
 
-Status applies to Increment 05. Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md. PASS_DEMO is synthetic-only; local browser persistence is not private authenticated storage. PARTIAL tasks are not complete. Live API is deliberately deferred.
+Status applies to Increment 07. Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md. PASS_DEMO is synthetic-only; local browser persistence is not private authenticated storage. PARTIAL tasks are not complete. Live API is deliberately deferred.
 
 | ID | Task | Status | Acceptance / remaining evidence |
 |---|---|---|---|
-| T01 | Architecture and modular folder boundaries | PASS | Scoped code, typed models and build; no full dependency enforcement yet |
+| T01 | Architecture and modular folder boundaries | PASS | Scoped code, typed models and build; static engine/contract import regression; full dependency analysis pending |
 | T02 | Root and scoped engineering rules | PASS | Existing AGENTS.md and scoped rules retained; new learning policy documented |
 | T03 | Reusable development skills | PARTIAL | 19 development skills; actual evaluated snapshot validation proposal; deepen examples and approved skill promotion |
 | T04 | Development intelligence | PARTIAL | Revision CLI evaluates actual named regression output; snapshot-validation proposal evaluated, independent review and reviewed Git promotion pending |
@@ -13,7 +13,7 @@ Status applies to Increment 05. Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md.
 | T07 | Personal, brand, workflow and project memory | PARTIAL | Validated synthetic browser snapshot, approval and scope precedence; private authenticated storage pending |
 | T08 | Application intelligence and feedback learning | PARTIAL | Structured repeated correction detection and candidate creation; writing adaptation and persisted review-only proposals tested; independent promotion pending |
 | T09 | Episode and project management | PASS_DEMO | Episode creation, transcript and project chat; validated browser snapshot fixture |
-| T10 | Conversation history | PASS_DEMO | Create/open/delete conversations and snapshot restore; native reload not independently verified |
+| T10 | Conversation history | PASS_DEMO | Create/open/delete, streaming, cancellation, branching, edit and regenerate; native reload not independently verified |
 | T11 | Clip and reel management | PASS_DEMO | Bounded clip planning, live timeline percentages, local decoded audio interval preview and plan export; rendered media deferred |
 | T12 | Transcript editing | PASS_DEMO | Timestamped transcript editing, segment-specific editing and WebVTT subset import, validation and automatic indexing; browser fixture pass |
 | T13 | Caption presets | PASS_DEMO | Validated presets and live visual preview; rendered video captions deferred |
@@ -21,10 +21,10 @@ Status applies to Increment 05. Master plan: docs/MASTER_IMPLEMENTATION_PLAN.md.
 | T15 | Video/audio contextual previews | PASS_DEMO | Browser decoded synthetic WAV and WebM; local blob cleanup; remote artifacts deferred |
 | T16 | Mobile/desktop responsiveness and installation | PARTIAL | Desktop/mobile fixture, Escape and overflow; manifest and icons served; install/device validation pending |
 | T17 | Unified API adapter | PASS_DEMO | Typed asynchronous adapter used in UI; only synthetic capability |
-| T18 | Automated verification and evaluation | PARTIAL | 55 unit tests, real loopback storage HTTP tests and compiled browser fixtures; actual HTTP browser, full accessibility/security and skill evaluations pending |
+| T18 | Automated verification and evaluation | PARTIAL | 66 unit tests, real loopback storage HTTP tests and compiled browser fixtures; actual HTTP browser, full accessibility/security and skill evaluations pending |
 | T19 | Authentication and private persistence | PARTIAL | Synthetic localStorage UI; separate bearer-authenticated AES-GCM loopback storage API with CAS, expiry and deletion verified; production auth/UI connection and cross-device sync pending |
 | T20 | Backend API integration, job monitoring, artifacts | DEFERRED | User directed API later; no live calls or changes |
-| T21 | Git delivery | PASS | GitHub feature branch source snapshot committed and tree hash verified; main unchanged; see increment06/GITHUB_RECEIPT.md |
+| T21 | Git delivery | PASS | GitHub feature branch source snapshot committed and tree hash verified; main unchanged; see handoffs/increment07/GITHUB_RECEIPT.md |
 | T22 | Security, packaging and handoff | PASS_DEMO | No credentials or real media; source-only feature branch authorized; verification archive |
 | T23 | RAG architecture and rules | PASS | Typed contracts, isolated engine modules and scoped rules |
 | T24 | Knowledge library | PASS_DEMO | Text/file import UI, source list, search and index removal; browser exercised text flow |
@@ -51,4 +51,4 @@ Increment 05 exact 20-objective acceptance matrix: `handoffs/increment05/HANDOFF
 
 Increment 06 exact 20-objective acceptance matrix: `handoffs/increment06/HANDOFF.md`.
 
-Increment 07 exact 20-objective acceptance matrix: `handoffs/increment07/HANDOFF.md`. 66 automated tests; simulated streaming and branch UI, memory relevance, bounded evidence, feedback patterns, deletion lineage, contract boundary checks and nested development RAG indexing. Production integration remains deferred; verify remote delivery receipt separately.
+Increment 07 exact 20-objective acceptance matrix: `handoffs/increment07/HANDOFF.md`. 66 automated tests; simulated streaming and branch UI, memory relevance, bounded evidence, feedback patterns, deletion lineage, contract boundary checks and nested development RAG indexing. Production integration remains deferred; remote delivery verified; see handoffs/increment07/GITHUB_RECEIPT.md.
