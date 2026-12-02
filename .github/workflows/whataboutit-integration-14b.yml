@@ -4,6 +4,7 @@ on:
     branches: [feature/private-ai-web]
     paths:
       - '.github/workflows/whataboutit-integration-14b.yml'
+      - 'whataboutit-ai-web/scripts/increment14b-live-smoke.mjs'
   workflow_dispatch:
 permissions:
   contents: read
