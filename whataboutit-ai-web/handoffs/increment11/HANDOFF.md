@@ -23,8 +23,10 @@ Baseline: local `07762946284461fd68b35b888b2720989a5b3488`; GitHub `1be7d77bbd19
 | 17 | Continuity-manager candidate | PARTIAL | Comparison and warnings, used in project UI; no manifest registration |
 | 18 | Context-manager candidate | PARTIAL | Citation identity summary, pure function and tests; no manifest registration |
 | 19 | Further frontend controller decomposition | PARTIAL | Project UI and controller extracted; other main.ts responsibilities remain |
-| 20 | Full regression and GitHub delivery | PARTIAL | 106/106 local tests, loopback and browser fixture passed; remote verification to be recorded separately |
+| 20 | Full regression and GitHub delivery | PASS | 106/106 local tests, loopback and browser fixture passed; 21 changed files verified against GitHub, main unchanged; see GITHUB_RECEIPT.md |
 
 Tests: `npm test` (94 baseline + 12 new = 106), `python tests/private_http.py`, `python tests/browser_increment11.py`. Native browser HTTP is blocked by administrator policy; compiled module browser fixture verified project profile creation, continuity, inheritance, independent approval, chat plan context, approved local artifact reference and mobile nav/overflow. Browser storage is injected; true restart and authenticated persistence not verified. The semantic index uses explicitly injected synthetic vectors. No OpenAPI/framing contract was located or asserted. A previous episode is advisory evidence; only explicitly approved current profile is active. A model cannot grant permissions. Existing assistant defaults remain deterministic. No production media operation performed.
 
 Local desktop/mobile screenshots excluded from source publication; generated evidence available locally. Existing untracked Increment 09 screenshots left untouched.
+
+Final acceptance: 14 synthetic scoped passes, 1 engineering pass, 5 partial. The 20 objectives were addressed, not all completed.
