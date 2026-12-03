@@ -108,7 +108,7 @@ export class Gateway{
  abortUpload(u,signal){return this.request('/v1/media/uploads/'+id(u,'uuid')+'/abort',{method:'POST',body:{},signal});}
 }
 export const terminal=s=>['succeeded','partial','failed','cancelled','paused'].includes(s);
-export async function poll(read,{signal,onUpdate=()=>{},interval=2500,limit=120}={}){
- for(let n=0;n<limit;n++){signal?.throwIfAborted();const v=await read(signal);onUpdate(v);if(terminal(v.status))return v;if(n===limit-1)break;await new Promise((resolve,reject)=>{const done=()=>{signal?.removeEventListener('abort',stop);resolve();};const timer=setTimeout(done,interval);function stop(){clearTimeout(timer);signal?.removeEventListener('abort',stop);reject(signal.reason??new DOMException('Aborted','AbortError'));}if(signal?.aborted)stop();else signal?.addEventListener('abort',stop,{once:true});});}
+export async function poll(read,{signal,onUpdate=()=>{},interval=2500,limit=120,wait=waitFor}={}){
+ let failures=0;for(let n=0;n<limit;n++){signal?.throwIfAborted();let v;try{v=await read(signal);failures=0;}catch(e){if(e.name==='AbortError'||signal?.aborted)throw e;if(!([429,502,503,504].includes(e.status)||e.name==='TypeError')||++failures>2||n===limit-1)throw e;const delay=e.status===429?retryDelay(e,Date.now()):Math.max(interval,1000*failures);if(delay>120000)throw e;await wait(delay,signal);continue;}onUpdate(v);if(terminal(v.status))return v;if(n===limit-1)break;await wait(interval,signal);}
  throw Error('Monitoring paused. Reopen the job to check its current status.');
 }
