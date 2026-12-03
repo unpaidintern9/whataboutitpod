@@ -1,2 +1,2 @@
-import {mkdir,copyFile} from 'node:fs/promises';
-for(const file of ['app/bootstrap','app/live','features/live/gateway']){const target='dist/'+file+'.js';await mkdir(target.slice(0,target.lastIndexOf('/')),{recursive:true});await copyFile(file+'.mjs',target);}
+import {mkdir,copyFile,readFile,writeFile} from 'node:fs/promises';
+for(const file of ['app/bootstrap','app/live','features/live/gateway','features/live/file-sha256']){const target='dist/'+file+'.js';await mkdir(target.slice(0,target.lastIndexOf('/')),{recursive:true});if(file.endsWith('/gateway')){await writeFile(target,(await readFile(file+'.mjs','utf8')).replace("'./file-sha256.mjs'","'./file-sha256.js'"));}else await copyFile(file+'.mjs',target);}
