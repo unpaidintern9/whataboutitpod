@@ -72,3 +72,11 @@ Increment 14 continuation: `handoffs/increment14-resume/HANDOFF.md`. GitHub Acti
 Increment 14B: `handoffs/increment14b/HANDOFF.md`. 148/148 local tests; live preview uses isolated synthetic knowledge and server-only Qwen/embedding ports; Studio metadata allowlist and revision indexing; no original media, real jobs or deployment. Live CI run 46968837046 passed (148/148, live embeddings, Qwen + hybrid retrieval + verified citation, 38 Studio episode-index entries, one metadata manifest). 6 scoped passes, 9 partial, 5 blocked; main merge receipt separate.
 
 Current integration evidence: `handoffs/increment14b/HANDOFF.md`. Actual managed Qwen/BGE are verified with synthetic inputs; no real-media access, custom Worker auth, job execution, or production browser deployment. Preserve this boundary.
+
+
+## Live gateway integration — 2026-12-02 Eastern
+See [consolidated handoff](handoffs/live-gateway/HANDOFF.md) for objectives 11–20, exact tested source `c1eb097ea4ec6e1d84ff21d7ff6e8e557f694c88`, 159/159 regressions, five independent live gateway checks and desktop/mobile fixture evidence. Hosted live transport is implemented on feature/private-ai-web; valid-code acceptance, actual owned media processing and production deployment remain pending. The historical T01–T40 table above describes the prior increment and is not proof of live functionality.
+
+
+## Studio and persistent intelligence increment
+See [20-objective implementation handoff](handoffs/studio-intelligence/HANDOFF.md). Tested source `d4672097ba452f42094fc7c4ae1916593fc1de50`: 167/167 regression tests, desktop/mobile browser fixtures, 5 live public gateway checks. Actual authenticated production acceptance and deployment are outstanding. No processing jobs or infrastructure changes were initiated.
