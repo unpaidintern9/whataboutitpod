@@ -22,8 +22,8 @@ export class Gateway{
  }
  async login(code){if(typeof code!=='string'||!code.trim()||code.length>256)throw Error('Enter your access code.');this.#clear();const g=this.#generation;const v=await this.#call('/auth/session',{method:'POST',body:{access_code:code.trim()},auth:false});if(g!==this.#generation)throw Error('Sign-in cancelled');this.#set(v);return v;}
  async refresh(){if(!this.#refresh){const g=this.#generation;this.#refresh=this.#call('/auth/refresh',{method:'POST',body:{}}).then(v=>{if(g!==this.#generation)throw Error('Session ended');this.#set(v);return v;}).finally(()=>{this.#refresh=null;});}return this.#refresh;}
- async restore(){try{await this.refresh();return await this.request('/auth/me');}catch{this.#clear();return null;}}
- async logout(){try{return await this.#call('/auth/logout',{method:'POST',body:{}});}finally{this.#clear();}}
+ async restore(){const g=this.#generation;try{await this.refresh();if(g!==this.#generation)return null;return await this.request('/auth/me');}catch{if(g===this.#generation)this.#clear();return null;}}
+ async logout(){const request=this.#call('/auth/logout',{method:'POST',body:{}});this.#clear();return request;}
  async request(path,options={}){if(this.#expires-this.now()<60000)await this.refresh();try{return await this.#call(path,options);}catch(e){if(e.status===401){this.#clear();}throw e;}}
  capabilities(signal){return this.request('/v1/capabilities',{signal});}
  startTurn(message,context={},conversation,previous,idem=key(),signal){if(typeof message!=='string'||!message.trim()||message.length>4000)throw Error('Enter a message of up to 4,000 characters.');const path=conversation?'/v1/conversations/'+id(conversation)+'/turns':'/v1/conversations';return this.request(path,{method:'POST',body:{message,context,idempotency_key:idem,...(previous?{previous_turn_id:id(previous)}:{})},signal});}
@@ -34,6 +34,9 @@ export class Gateway{
  execution(e,signal){return this.request('/v1/executions/'+id(e),{signal});}
  control(e,action,signal){if(!['cancel','resume'].includes(action))throw Error('Invalid action');return this.request('/v1/executions/'+id(e)+'/'+action,{method:'POST',body:{},signal});}
  job(j,signal){return this.request('/v1/jobs/'+id(j,'uuid'),{signal});}
+ estimateEpisode(spec,signal){return this.request('/v1/episodes/estimate',{method:'POST',body:spec,signal});}
+ createEpisode(spec,idem=key(),signal){return this.request('/v1/episodes',{method:'POST',body:{...spec,idempotency_key:idem},signal});}
+ episodeControl(e,action,signal){if(!['cancel','resume'].includes(action))throw Error('Invalid episode action');return this.request('/v1/episodes/'+id(e)+'/'+action,{method:'POST',body:{},signal});}
  episode(e,signal){return this.request('/v1/episodes/'+id(e),{signal});}
  manifest(e,signal){return this.request('/v1/episodes/'+id(e)+'/manifest',{signal});}
  transcript(e,cursor=0,signal){if(!Number.isSafeInteger(cursor)||cursor<0)throw Error('Invalid cursor');return this.request('/v1/episodes/'+id(e)+'/transcript?cursor='+cursor+'&limit=4',{signal});}
