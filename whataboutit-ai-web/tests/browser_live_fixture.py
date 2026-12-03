@@ -1,5 +1,5 @@
 """Credential-free browser acceptance fixture, NOT live inference or real gateway playback."""
-import json, os, sys, io, wave, math, struct, threading, time, hashlib
+import json, os, sys, io, wave, math, struct, threading, time, hashlib, subprocess
 from pathlib import Path
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -24,22 +24,28 @@ with wave.open(buf,"wb") as w:
     w.writeframes(b"".join(struct.pack("<h",int(1000*math.sin(i/20))) for i in range(32000)))
 wav=buf.getvalue()
 sha=hashlib.sha256(wav).hexdigest()
+webm=subprocess.check_output(['ffmpeg','-v','error','-f','lavfi','-i','color=c=magenta:s=160x90:r=10','-t','1','-c:v','libvpx','-pix_fmt','yuv420p','-f','webm','pipe:1'])
+video_sha=hashlib.sha256(webm).hexdigest()
 
 STUDIO="2026-11-24-fixture-studio"
 ASSET="fixture-track"
 SOURCE="1"*32
 MEM="2"*32
 KNOW="3"*32
+CAM="5"*32
+REVIEW="6"*32
+DIRECT="77777777-7777-7777-7777-777777777777"
+EPISODE="8"*32
 
 def verify(browser,mobile):
     context=browser.new_context(viewport={"width":390,"height":844} if mobile else {"width":1440,"height":960},is_mobile=mobile,has_touch=mobile,device_scale_factor=1)
     page=context.new_page()
-    requests=[]; errors=[]; authenticated=False; executed=False; ticket_count=0; uploaded=False; admission_open=False; put_attempts=0; memories=[]; selected_studio=False
+    requests=[]; errors=[]; authenticated=False; executed=False; ticket_count=0; uploaded=False; admission_open=False; put_attempts=0; memories=[]; selected_studio=False; tickets={}; engineering=False; episode_spec=None
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.on("dialog",lambda d:d.accept())
-    cors={"access-control-allow-origin":ORIGIN,"access-control-allow-credentials":"true","access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"authorization, content-type, range","cache-control":"no-store"}
+    cors={"access-control-allow-origin":ORIGIN,"access-control-allow-credentials":"true","access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"authorization, content-type, range, idempotency-key","cache-control":"no-store"}
     def handle(route):
-        nonlocal authenticated,executed,ticket_count,selected_studio,memories
+        nonlocal authenticated,executed,ticket_count,selected_studio,memories,episode_spec
         req=route.request
         path=req.url[len(GATEWAY):].split("?")[0]; method=req.method
         if method=="OPTIONS":
@@ -58,24 +64,48 @@ def verify(browser,mobile):
             authenticated=False;respond({"logged_out":True})
         elif path=="/gateway/playback":
             assert "ticket=fixture" in req.url
+            path_for_ticket=tickets[req.url.split("ticket=")[1]]
+            payload=webm if path_for_ticket==f"/v1/studio/sources/{REVIEW}/media" else wav
+            mime="video/webm" if payload is webm else "audio/wav"
             header=req.headers.get("range","")
             if header.startswith("bytes="):
-                start=int(header[6:].split("-")[0] or 0);endstr=header.split("-")[1];end=min(int(endstr) if endstr else len(wav)-1,len(wav)-1)
-                route.fulfill(status=206,headers={**cors,"content-type":"audio/wav","accept-ranges":"bytes","content-range":f"bytes {start}-{end}/{len(wav)}"},body=wav[start:end+1])
-            else:route.fulfill(status=200,headers={**cors,"content-type":"audio/wav","accept-ranges":"bytes"},body=wav)
+                start=int(header[6:].split("-")[0] or 0);endstr=header.split("-")[1];end=min(int(endstr) if endstr else len(payload)-1,len(payload)-1)
+                route.fulfill(status=206,headers={**cors,"content-type":mime,"accept-ranges":"bytes","content-range":f"bytes {start}-{end}/{len(payload)}"},body=payload[start:end+1])
+            else:route.fulfill(status=200,headers={**cors,"content-type":mime,"accept-ranges":"bytes"},body=payload)
         elif not authenticated or req.headers.get("authorization")!="Bearer fixture-token":
             respond({"error":{"code":"SESSION_REQUIRED","message":"Sign in"}},401)
         elif path=="/auth/me":respond({"project_id":"fixture-project"})
-        elif path=="/v1/capabilities":respond({"processing_window_open":admission_open,"tool_contract":{"tools":[{"tool_id":"whataboutit.audio-enhancement","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.highlight-selection","enabled":False}]}})
+        elif path=="/v1/capabilities":respond({"processing_window_open":admission_open,"studio_recordings":{"inline_audio_max_seconds":10},"episode_processing":{"active_segment_execution_budget":720,"full_length_benchmark_verified":False},"tool_contract":{"tools":[{"tool_id":"whataboutit.transcription","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.audio-enhancement","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.highlight-selection","enabled":False}]}})
         elif path=="/v1/operating-policy":
-            respond({"engineering_available":False,"owner_trial":{"state":"approved","expires_at":"2026-12-09T23:55:00Z","limits":{"aggregate_usd":5,"per_job_usd":.25,"requests_per_day":200,"media_jobs_per_day":20,"max_media_seconds":120,"concurrency":1,"operations":["planning","knowledge"]},"spent_estimate_usd":.08,"reserved_estimate_usd":0}})
+            respond({"engineering_available":engineering,"owner_trial":{"state":"approved","expires_at":"2099-12-09T23:55:00Z","limits":{"aggregate_usd":5,"per_job_usd":.25,"requests_per_day":200,"media_jobs_per_day":20,"max_media_seconds":120,"concurrency":1,"operations":["planning","knowledge","transcription"]},"spent_estimate_usd":.08,"reserved_estimate_usd":0}})
         elif path in ["/v1/studio/episodes","/v1/studio/resolve",f"/v1/studio/episodes/{STUDIO}/manifest"]:
-            row={"studio_episode_id":STUDIO,"title":"Fixture studio episode","recording_date":"2026-11-24","availability":{"original_tracks":1,"available_original_tracks":1,"review_tracks":0},"tracks":[{"asset_id":ASSET,"relative_path":"Audio/fixture.wav","kind":"audio","mime":"audio/wav","bytes":len(wav),"sha256":sha,"revision":"archive-revision","present":True}]}
+            row={"studio_episode_id":STUDIO,"title":"Fixture studio episode","recording_date":"2026-11-24","availability":{"original_tracks":2,"available_original_tracks":2,"review_tracks":1},"tracks":[{"asset_id":ASSET,"relative_path":"Audio/fixture.wav","kind":"audio","mime":"audio/wav","bytes":len(wav),"sha256":sha,"revision":"archive-revision","present":True},{"asset_id":"camera-fixture","relative_path":"Cameras/camera.webm","kind":"video","mime":"video/webm","bytes":len(webm),"sha256":video_sha,"revision":"camera-revision","present":True},{"asset_id":"review-fixture","relative_path":"Session/Proxies/program-review.webm","kind":"review","mime":"video/webm","bytes":len(webm),"sha256":video_sha,"revision":"review-revision","present":True}]}
             if path=="/v1/studio/episodes":respond({"episodes":[row],"next_cursor":None,"authorized_episode_count":1})
             else:respond(row)
         elif path==f"/v1/studio/episodes/{STUDIO}/sources":
-            assert body=={"asset_id":ASSET,"verify":False}
-            respond({"studio_source_id":SOURCE,"studio_episode_id":STUDIO,"asset_id":ASSET,"revision":"archive-revision","sha256":sha,"bytes":len(wav),"integrity":"sha256_readback_verified"})
+            assert body["verify"] is False
+            assets={ASSET:(SOURCE,sha,len(wav),"archive-revision"),"camera-fixture":(CAM,video_sha,len(webm),"camera-revision"),"review-fixture":(REVIEW,video_sha,len(webm),"review-revision")}
+            sid,digest,size,revision=assets[body["asset_id"]]
+            respond({"studio_source_id":sid,"studio_episode_id":STUDIO,"asset_id":body["asset_id"],"revision":revision,"sha256":digest,"bytes":size,"integrity":"sha256_readback_verified"})
+        elif path=="/v1/transcriptions":
+            assert body=={"studio_source_id":SOURCE,"start_ticks":45000,"duration_ticks":90000}
+            assert req.headers.get("idempotency-key")
+            respond({"id":DIRECT,"status":"queued"},202)
+        elif path==f"/v1/jobs/{DIRECT}":
+            respond({"id":DIRECT,"status":"succeeded","operation":"transcription"})
+        elif path==f"/v1/jobs/{DIRECT}/artifacts/result":
+            respond({"result":{"text":"Fixture exact-track transcript"}})
+        elif path=="/v1/episodes/estimate":
+            assert body["tracks"][0]["source"]["binding"]=="studio" and body["tracks"][1]["source"]["key"]==CAM
+            assert body["duration_ticks"]==90000
+            respond({"estimate":{"estimated_processing_usd":.05},"execution":False})
+        elif path=="/v1/episodes":
+            assert engineering and body["tracks"][0]["source"]["key"]==SOURCE and body["tracks"][1]["source"]["key"]==CAM
+            episode_spec=body;respond({"id":EPISODE,"status":"queued"},202)
+        elif path==f"/v1/episodes/{EPISODE}":
+            respond({"id":EPISODE,"status":"queued"})
+        elif path==f"/v1/episodes/{EPISODE}/manifest":
+            respond({"plan":{"tracks":episode_spec["tracks"]}})
         elif path=="/v1/memories":
             if method=="GET":respond({"memories":memories,"active":[m for m in memories if m["approved"]]})
             else:
@@ -123,8 +153,8 @@ def verify(browser,mobile):
         elif path==f"/v1/jobs/{JID}":respond({"id":JID,"status":"succeeded","operation":"audio-enhancement"})
         elif path==f"/v1/jobs/{JID}/artifacts/result":respond({"summary":"Fixture audio"})
         elif path=="/gateway/playback-ticket":
-            assert body["path"] in [f"/v1/jobs/{JID}/artifacts/media",f"/v1/studio/sources/{SOURCE}/media"]
-            ticket_count+=1;respond({"url":GATEWAY+"/gateway/playback?ticket=fixture"+str(ticket_count),"expires_at":int(time.time())+120,"range_supported":True})
+            assert body["path"] in [f"/v1/jobs/{JID}/artifacts/media",f"/v1/studio/sources/{SOURCE}/media",f"/v1/studio/sources/{REVIEW}/media"]
+            ticket_count+=1;ticket="fixture"+str(ticket_count);tickets[ticket]=body["path"];respond({"url":GATEWAY+"/gateway/playback?ticket="+ticket,"expires_at":int(time.time())+120,"range_supported":True})
         else:respond({"error":{"code":"NOT_FOUND","message":"Fixture route not found"}},404)
     def handle_part(route):
         nonlocal uploaded,put_attempts
@@ -223,10 +253,37 @@ def verify(browser,mobile):
     expect(page.get_by_text("Fixture studio episode",exact=True)).to_be_visible()
     page.get_by_role("button",name="Open latest episode").click()
     expect(page.get_by_role("button",name="Use this episode in chat")).to_be_visible()
-    page.get_by_role("button",name="Open original playback").click()
-    page.get_by_role("button",name="Play / refresh playback").click()
+    page.get_by_role("button",name="Load review thumbnail").click()
+    expect(page.locator(".studio-thumbnail")).to_be_visible(timeout=25000)
+    assert page.locator(".studio-thumbnail").evaluate("(c)=>c.getContext('2d').getImageData(10,10,1,1).data[0]")>100
+    mic=page.locator(".studio-track").filter(has=page.get_by_text("fixture.wav",exact=True)).first
+    mic.get_by_role("button",name="Open original playback").click()
+    mic.get_by_role("button",name="Play / refresh playback").click()
     page.wait_for_function("document.querySelector('#settings audio')?.readyState >= 1")
-    expect(page.get_by_text("Full SHA-256 readback verified")).to_be_visible()
+    expect(mic.get_by_text("Full SHA-256 readback verified")).to_be_visible()
+    mic.get_by_text("Process this exact microphone").click()
+    mic.get_by_label("Start time (seconds)").fill("0.5")
+    mic.get_by_label("Preview duration (seconds)").fill("1")
+    mic.get_by_role("button",name="Approve and process preview").click()
+    expect(mic.get_by_text("Job status: succeeded")).to_be_visible()
+    episode_card=page.locator("section.job-card").filter(has=page.get_by_role("heading",name="Full episode production",exact=True)).last
+    episode_card.get_by_label("Confirmed common duration (seconds)").fill("1")
+    episode_card.get_by_label("I confirmed the common duration, synchronization and track offsets.").check()
+    episode_card.get_by_role("button",name="Estimate full episode").click()
+    expect(episode_card.get_by_text("Current operating grant does not authorize episode processing.",exact=False)).to_be_visible()
+    expect(episode_card.get_by_role("button",name="Verify sources and approve episode")).not_to_be_visible()
+    assert not any(p=="/v1/episodes" and m=="POST" for m,p,_ in requests)
+    engineering=True
+    # refresh policy from the signed-in view before estimating again
+    mic.get_by_role("button",name="Approve and process preview").click()
+    expect(mic.get_by_text("Job status: succeeded")).to_be_visible()
+    episode_card.get_by_role("button",name="Estimate full episode").click()
+    expect(episode_card.get_by_role("button",name="Verify sources and approve episode")).to_be_visible()
+    episode_card.get_by_role("button",name="Verify sources and approve episode").click()
+    expect(episode_card.get_by_text("Episode submitted. Original media remains unchanged.")).to_be_visible()
+    assert episode_spec and len(episode_spec["tracks"])==2
+    assert sum(p=="/v1/transcriptions" for _,p,_ in requests)==1
+    page.screenshot(path=str(OUT/("mobile" if mobile else "desktop"))+"-studio-production-fixture.png",full_page=True)
     page.get_by_role("button",name="Use this episode in chat").click()
     expect(page.locator("#chat-context")).to_contain_text("Fixture studio episode")
     if mobile:page.locator("#menu").click()
@@ -252,7 +309,7 @@ def verify(browser,mobile):
     assert not page.locator("audio").count()
     assert any(p=="/auth/logout" for _,p,_ in requests)
     context.close()
-    print(("Mobile" if mobile else "Desktop")+" layout, mock auth, Enter/Shift+Enter, draft retention, drag/drop or file picker, upload recovery, attachment isolation, approval, audio decoding, ticket refresh, Studio playback, preference approval, knowledge search, feedback, logout: PASS (fixture only)")
+    print(("Mobile" if mobile else "Desktop")+" layout, mock auth, Enter/Shift+Enter, draft retention, drag/drop or file picker, upload recovery, attachment isolation, approval, audio decoding, ticket refresh, Studio playback, decoded video thumbnail, exact-track preview, trial-gated episode estimate/submit, preference approval, knowledge search, feedback, logout: PASS (fixture only)")
 
 try:
     with sync_playwright() as p:
