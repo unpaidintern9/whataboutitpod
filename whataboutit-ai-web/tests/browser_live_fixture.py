@@ -187,10 +187,15 @@ def verify(browser,mobile):
     assert not any(p=="/v1/conversations" for _,p,_ in requests)
     admission_open=True
     page.get_by_role("button",name="Refresh availability").click()
-    expect(page.get_by_text("Connected to your studio.",exact=True)).to_be_visible()
+    expect(page.locator(".pill")).to_have_text("Live studio")
+    expect(page.locator("#status")).not_to_be_visible()
     page.locator("#prompt").fill("")
     expect(page.get_by_role("button",name="Stop waiting")).not_to_be_visible()
     expect(page.get_by_role("button",name="Retry / reopen turn")).not_to_be_visible()
+    # The dock must use its own layout row, not cover the last message.
+    assert page.evaluate("""() => { const dock=document.querySelector('.composer-dock').getBoundingClientRect(), thread=document.querySelector('#conversation-scroll').getBoundingClientRect(), form=document.querySelector('#composer').getBoundingClientRect(); return thread.bottom <= dock.top+1 && form.height <= 115 && dock.bottom <= innerHeight+1 && getComputedStyle(document.querySelector('#composer')).position !== 'sticky'; }""")
+    page.locator("#prompt").focus()
+    assert page.locator("#prompt").evaluate("(e)=>getComputedStyle(e).outlineStyle==='none'")
     page.screenshot(path=str(OUT/("mobile" if mobile else "desktop"))+"-assistant-fixture.png",full_page=True)
     # Unsupported files never allocate a backend upload.
     page.locator("#file").set_input_files({"name":"unsupported.pdf","mimeType":"application/pdf","buffer":b"not media"})
@@ -219,12 +224,25 @@ def verify(browser,mobile):
     assert not any(p=="/v1/conversations" for _,p,_ in requests)
     page.locator("#prompt").press("Enter")
     expect(page.get_by_role("button",name="Approve & start")).to_be_visible()
+    assert page.locator("#messages .assistant .inline-plan").count()==1
+    assert page.locator("#conversation-scroll #status").count()==1
+    expect(page.locator("#status")).not_to_be_visible()
+    # Stress the layout with a long synthetic chat, preserving the actual backend-backed messages.
+    page.evaluate("""() => { const thread=document.querySelector('#messages'); for(let i=0;i<12;i++){const p=document.createElement('article');p.className='message assistant fixture-scroll';p.textContent='Earlier conversation '+i+' — '+'A readable response. '.repeat(18);thread.prepend(p);} }""")
+    page.locator("#conversation-scroll").evaluate("(e)=>e.scrollTop=0")
+    expect(page.get_by_role("button",name="↓ Latest")).to_be_visible()
+    page.get_by_role("button",name="↓ Latest").click()
+    page.wait_for_function("(() => {const e=document.querySelector('#conversation-scroll');return e.scrollHeight-e.scrollTop-e.clientHeight < 4;})()")
+    assert page.evaluate("document.scrollingElement.scrollTop===0")
+    page.screenshot(path=str(OUT/("mobile" if mobile else "desktop"))+"-long-chat-fixture.png",full_page=True)
+    page.evaluate("document.querySelectorAll('.fixture-scroll').forEach(e=>e.remove())")
     page.locator(".result-feedback summary").first.click()
     page.get_by_label("What should the assistant improve?").fill("Fixture feedback")
     page.get_by_role("button",name="Send feedback").click()
     expect(page.get_by_text("Feedback saved. No preferences changed automatically.")).to_be_visible()
     page.get_by_role("button",name="Approve & start").click()
     expect(page.get_by_text("Fixture execution receipt")).to_be_visible()
+    assert page.locator("#messages .assistant").filter(has_text="Fixture execution receipt").get_by_role("heading",name="Finished").count()==1
     page.get_by_role("button",name="Play / refresh playback").click()
     page.wait_for_function("document.querySelector('audio')?.readyState >= 1",timeout=15000)
     assert page.locator("audio").evaluate("(a) => a.duration")>1
