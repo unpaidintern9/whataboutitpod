@@ -24,3 +24,19 @@ test('same-size replacement recording rejected before any delegated part request
 test('completed upload recovery requires original digest and verified readback',async()=>{
  const id='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',file=new Blob(['original']),sha=createHash('sha256').update('original').digest('hex');const {api,calls}=fixture(()=>j({id,status:'complete',bytes:file.size,parts:[],object_key:'ingest/fixture/original',revision:'revision',integrity:{expected_sha256:sha,sha256:sha,verified_at:'fixture'}}));await api.login('fixture');const v=await api.upload(file,id);assert.equal(v.sha256,sha);assert.equal(calls.filter(x=>x.opts.method==='PUT').length,0);
 });
+
+test('upload retries rate-limited ticket and expired part permission, without losing session or sending duplicate completed parts',async()=>{
+ const uid='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',file=new Blob(['recording']),sha=createHash('sha256').update('recording').digest('hex'),waits=[],notes=[];let tickets=0,puts=0;
+ const api=new Gateway(async(url,opts)=>{if(url.endsWith('/auth/session'))return j(token);if(url.endsWith('/upload-ticket')){tickets++;if(tickets===1)return Response.json({error:{code:'RATE_LIMITED',message:'Limit'}},{status:429,headers:{'retry-after':'1'}});return j({url:BACKEND+'/v1/media/uploads/'+uid+'/parts/1',method:'PUT',authorization:'Bearer part-'+tickets,expected_bytes:file.size});}if(url.startsWith(BACKEND)){puts++;return puts===1?j({},401):j({etag:'part'});}if(url.endsWith('/complete'))return j({id:uid,bytes:file.size,key:'ingest/fixture',revision:'rev',sha256:sha,readback_verified:true});if(url.endsWith('/auth/me'))return j({project_id:'fixture'});return j({status:'uploading',bytes:file.size,parts:[],integrity:{expected_sha256:sha}});},()=>now,async ms=>{waits.push(ms);});
+ await api.login('fixture');const v=await api.upload(file,uid,{expectedSha256:sha,onWait:n=>notes.push(n)});assert.equal(v.sha256,sha);assert.equal(tickets,3);assert.equal(puts,2);assert.deepEqual(waits,[1000,2000]);assert.equal(notes.length,2);assert.deepEqual(await api.request('/auth/me'),{project_id:'fixture'});
+});
+test('persistent delegated part denial is recoverable without invalidating the gateway session',async()=>{
+ const uid='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',file=new Blob(['recording']),sha=createHash('sha256').update('recording').digest('hex');let puts=0;
+ const api=new Gateway(async url=>{if(url.endsWith('/auth/session'))return j(token);if(url.endsWith('/upload-ticket'))return j({url:BACKEND+'/v1/media/uploads/'+uid+'/parts/1',method:'PUT',authorization:'Bearer delegated',expected_bytes:file.size});if(url.startsWith(BACKEND)){puts++;return j({},401);}if(url.endsWith('/auth/me'))return j({project_id:'fixture'});return j({status:'uploading',bytes:file.size,parts:[],integrity:{expected_sha256:sha}});},()=>now,async()=>{});
+ await api.login('fixture');await assert.rejects(api.upload(file,uid,{expectedSha256:sha}),e=>e.code==='PART_FAILED'&&e.status===502);assert.equal(puts,3);assert.deepEqual(await api.request('/auth/me'),{project_id:'fixture'});
+});
+test('rate limit retry is bounded and cancellation preserves server-side upload',async()=>{
+ const uid='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',file=new Blob(['recording']),sha=createHash('sha256').update('recording').digest('hex'),controller=new AbortController();let tickets=0;
+ const api=new Gateway(async url=>{if(url.endsWith('/auth/session'))return j(token);if(url.endsWith('/upload-ticket')){tickets++;return j({error:{code:'RATE_LIMITED',message:'Limit'}},429);}return j({status:'uploading',bytes:file.size,parts:[],integrity:{expected_sha256:sha}});},()=>now,async(_ms,signal)=>{controller.abort();signal.throwIfAborted();});
+ await api.login('fixture');await assert.rejects(api.upload(file,uid,{expectedSha256:sha,signal:controller.signal}),{name:'AbortError'});assert.equal(tickets,1);
+});
