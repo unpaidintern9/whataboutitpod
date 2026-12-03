@@ -76,13 +76,20 @@ def verify(browser,mobile):
         elif not authenticated or req.headers.get("authorization")!="Bearer fixture-token":
             respond({"error":{"code":"SESSION_REQUIRED","message":"Sign in"}},401)
         elif path=="/auth/me":respond({"project_id":"fixture-project"})
-        elif path=="/v1/capabilities":respond({"processing_window_open":admission_open,"studio_recordings":{"inline_audio_max_seconds":10},"episode_processing":{"active_segment_execution_budget":720,"full_length_benchmark_verified":False},"tool_contract":{"tools":[{"tool_id":"whataboutit.transcription","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.audio-enhancement","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.highlight-selection","enabled":False}]}})
+        elif path=="/v1/capabilities":respond({"processing_window_open":admission_open,"production_presets":{"social-reels":{"label":"Social Reels","profile":"vertical-social","width":1080,"height":1920,"fps":30}},"studio_recordings":{"inline_audio_max_seconds":10},"episode_processing":{"active_segment_execution_budget":720,"full_length_benchmark_verified":False},"tool_contract":{"tools":[{"tool_id":"whataboutit.transcription","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.audio-enhancement","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.highlight-selection","enabled":False}]}})
+        elif path==f"/v1/conversations/{CID}":respond({"id":CID,"turns":[{"id":TID,"status":"succeeded"}]})
         elif path=="/v1/operating-policy":
             respond({"engineering_available":engineering,"owner_trial":{"state":"approved","expires_at":"2099-12-09T23:55:00Z","limits":{"aggregate_usd":5,"per_job_usd":.25,"requests_per_day":200,"media_jobs_per_day":20,"max_media_seconds":120,"concurrency":1,"operations":["planning","knowledge","transcription"]},"spent_estimate_usd":.08,"reserved_estimate_usd":0}})
         elif path in ["/v1/studio/episodes","/v1/studio/resolve",f"/v1/studio/episodes/{STUDIO}/manifest"]:
-            row={"studio_episode_id":STUDIO,"title":"Fixture studio episode","recording_date":"2026-11-24","availability":{"original_tracks":2,"available_original_tracks":2,"review_tracks":1},"tracks":[{"asset_id":ASSET,"relative_path":"Audio/fixture.wav","kind":"audio","mime":"audio/wav","bytes":len(wav),"sha256":sha,"revision":"archive-revision","present":True},{"asset_id":"camera-fixture","relative_path":"Cameras/camera.webm","kind":"video","mime":"video/webm","bytes":len(webm),"sha256":video_sha,"revision":"camera-revision","present":True},{"asset_id":"review-fixture","relative_path":"Session/Proxies/program-review.webm","kind":"review","mime":"video/webm","bytes":len(webm),"sha256":video_sha,"revision":"review-revision","present":True}]}
+            row={"studio_episode_id":STUDIO,"title":"Fixture studio episode","published_revision":"fixture-revision","recording_date":"2026-11-24","availability":{"original_tracks":2,"available_original_tracks":2,"review_tracks":1},"tracks":[{"asset_id":ASSET,"relative_path":"Audio/fixture.wav","kind":"audio","mime":"audio/wav","bytes":len(wav),"sha256":sha,"revision":"archive-revision","present":True},{"asset_id":"camera-fixture","relative_path":"Cameras/camera.webm","kind":"video","mime":"video/webm","bytes":len(webm),"sha256":video_sha,"revision":"camera-revision","present":True},{"asset_id":"review-fixture","relative_path":"Session/Proxies/program-review.webm","kind":"review","mime":"video/webm","bytes":len(webm),"sha256":video_sha,"revision":"review-revision","present":True}]}
             if path=="/v1/studio/episodes":respond({"episodes":[row],"next_cursor":None,"authorized_episode_count":1})
             else:respond(row)
+        elif path==f"/v1/studio/episodes/{STUDIO}/analysis":
+            respond({"studio_episode_id":STUDIO,"published_revision":"fixture-revision","duration_ticks":9000000,"transcript_coverage":[{"start_ticks":0,"end_ticks":4500000}],"editorial_coverage":[{"start_ticks":0,"end_ticks":2700000}],"originals":[],"segments":[],"generated_clips":[],"parents":[]})
+        elif path==f"/v1/studio/episodes/{STUDIO}/highlights":
+            respond({"candidates":[{"id":JID+"-candidate-1","editorial_job_id":JID,"episode_id":EPISODE,"title":"Fixture highlight","exact_excerpt":"This is a grounded excerpt.","source_start_ticks":90000,"source_end_ticks":1440000,"start_ticks":90000,"end_ticks":1440000,"duration_seconds":15,"source_tracks":[{"kind":"audio","source":{"binding":"studio","key":SOURCE,"revision":"archive-revision"}}]}]})
+        elif path==f"/v1/studio/episodes/{STUDIO}/production-admission":
+            respond({"admissions":[]})
         elif path==f"/v1/studio/episodes/{STUDIO}/sources":
             assert body["verify"] is False
             assets={ASSET:(SOURCE,sha,len(wav),"archive-revision"),"camera-fixture":(CAM,video_sha,len(webm),"camera-revision"),"review-fixture":(REVIEW,video_sha,len(webm),"review-revision")}
@@ -229,7 +236,9 @@ def verify(browser,mobile):
     expect(page.locator("#status")).not_to_be_visible()
     # Stress the layout with a long synthetic chat, preserving the actual backend-backed messages.
     page.evaluate("""() => { const thread=document.querySelector('#messages'); for(let i=0;i<12;i++){const p=document.createElement('article');p.className='message assistant fixture-scroll';p.textContent='Earlier conversation '+i+' — '+'A readable response. '.repeat(18);thread.prepend(p);} }""")
-    page.locator("#conversation-scroll").evaluate("(e)=>e.scrollTop=0")
+    page.locator("#conversation-scroll").evaluate("(e)=>e.scrollTop=e.scrollHeight")
+    page.wait_for_function("(() => {const e=document.querySelector('#conversation-scroll');return e.scrollTop>0;})()")
+    page.locator("#conversation-scroll").evaluate("(e)=>{e.scrollTop=0;e.dispatchEvent(new Event('scroll'));}")
     expect(page.get_by_role("button",name="↓ Latest")).to_be_visible()
     page.get_by_role("button",name="↓ Latest").click()
     page.wait_for_function("(() => {const e=document.querySelector('#conversation-scroll');return e.scrollHeight-e.scrollTop-e.clientHeight < 4;})()")
@@ -272,6 +281,9 @@ def verify(browser,mobile):
     expect(page.get_by_text("Fixture studio episode",exact=True)).to_be_visible()
     page.get_by_role("button",name="Open latest episode").click()
     expect(page.get_by_role("button",name="Use this episode in chat")).to_be_visible()
+    expect(page.get_by_text("Fixture highlight",exact=True)).to_be_visible()
+    expect(page.get_by_label("Transcript coverage")).to_have_attribute("value","50")
+    expect(page.get_by_text("Best moments are limited to analyzed intervals.")).to_be_visible()
     page.get_by_role("button",name="Load review thumbnail").click()
     expect(page.locator(".studio-thumbnail")).to_be_visible(timeout=25000)
     assert page.locator(".studio-thumbnail").evaluate("(c)=>c.getContext('2d').getImageData(10,10,1,1).data[0]")>100
@@ -285,6 +297,7 @@ def verify(browser,mobile):
     mic.get_by_label("Preview duration (seconds)").fill("1")
     mic.get_by_role("button",name="Approve and process preview").click()
     expect(mic.get_by_text("Job status: succeeded")).to_be_visible()
+    page.get_by_text("Advanced episode setup",exact=True).click()
     episode_card=page.locator("section.job-card").filter(has=page.get_by_role("heading",name="Full episode production",exact=True)).last
     episode_card.get_by_label("Confirmed common duration (seconds)").fill("1")
     episode_card.get_by_label("I confirmed the common duration, synchronization and track offsets.").check()
@@ -309,6 +322,10 @@ def verify(browser,mobile):
     page.get_by_role("button",name="Settings",exact=True).click()
     expect(page.get_by_text("$4.92 remaining of $5.00")).to_be_visible()
     expect(page.get_by_text("No saved preferences yet.")).to_be_visible()
+    page.get_by_label("Remember references on this device").check()
+    assert page.evaluate("localStorage.length===1 && !JSON.stringify(localStorage).includes('Clean up my audio')")
+    page.get_by_label("Remember references on this device").uncheck()
+    assert page.evaluate("localStorage.length===0")
     page.get_by_role("button",name="Save preference draft").click()
     expect(page.get_by_text("Draft saved. Approve it below to make it active.")).to_be_visible()
     page.get_by_role("button",name="Approve preference").click()
