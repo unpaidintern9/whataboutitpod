@@ -1,3 +1,4 @@
+import {hashFile} from './file-sha256.mjs';
 // Browser-only transport; no credentials, owner IDs or access codes persisted.
 export const GATEWAY='https://whataboutit-ai-gateway.whataboutit-collab.workers.dev';
 export const BACKEND='https://whataboutit-ai.whataboutit-collab.workers.dev';
@@ -43,9 +44,10 @@ export class Gateway{
  result(j,signal){return this.request('/v1/jobs/'+id(j,'uuid')+'/artifacts/result',{signal});}
  async playback(path,signal){if(!artifactPath(path))throw Error('Invalid artifact reference');const v=await this.request('/gateway/playback-ticket',{method:'POST',body:{path},signal});const u=new URL(v.url);if(u.origin!==GATEWAY||u.pathname!=='/gateway/playback'||!u.searchParams.get('ticket')||u.username||u.password||u.hash||v.range_supported!==true)throw Error('Invalid playback ticket');return {url:u.href,expires_at:v.expires_at};}
  uploadStatus(uploadId,signal){return this.request('/v1/media/uploads/'+id(uploadId,'uuid'),{signal});}
- beginUpload(file,signal){if(!Number.isSafeInteger(file.size)||file.size<1)throw Error('Choose a nonempty file');return this.request('/v1/media/uploads',{method:'POST',body:{bytes:file.size},signal});}
- async upload(file,uploadId,{signal,onProgress=()=>{}}={}){
+ async beginUpload(file,signal,onHashProgress){if(!Number.isSafeInteger(file.size)||file.size<1)throw Error('Choose a nonempty file');const sha256=await hashFile(file,{signal,onProgress:onHashProgress});const v=await this.request('/v1/media/uploads',{method:'POST',body:{bytes:file.size,sha256},signal});return {...v,expected_sha256:sha256};}
+ async upload(file,uploadId,{signal,onProgress=()=>{},onHashProgress=()=>{},expectedSha256}={}){
   const u=await this.uploadStatus(uploadId,signal);if(u.bytes!==file.size||u.status!=='uploading'||!Array.isArray(u.parts))throw Error('Upload is not resumable for this file size.');
+  const sha256=expectedSha256??await hashFile(file,{signal,onProgress:onHashProgress});if(!/^[a-f0-9]{64}$/.test(sha256)||u.integrity?.expected_sha256!==sha256)throw Error('Recording digest does not match the original upload. Select the identical file.');
   const count=Math.ceil(file.size/partSize),done=new Map();for(const p of u.parts){if(!Number.isInteger(p.partNumber)||p.partNumber<1||p.partNumber>count||p.bytes!==Math.min(partSize,file.size-(p.partNumber-1)*partSize))throw Error('Unexpected stored part');done.set(p.partNumber,p.bytes);}
   let sent=[...done.values()].reduce((a,b)=>a+b,0);onProgress(sent,file.size);
   for(let n=1;n<=count;n++){signal?.throwIfAborted();if(done.has(n))continue;const blob=file.slice((n-1)*partSize,Math.min(n*partSize,file.size));
@@ -54,7 +56,7 @@ export class Gateway{
    const r=await this.fetcher(url,{method:'PUT',headers:{authorization:ticket.authorization,'content-type':'application/octet-stream'},body:blob,credentials:'omit',redirect:'error',signal});if(!r.ok)throw new GatewayError(r.status,'PART_FAILED','Upload paused; retry this file to resume.');await r.body?.cancel();sent+=blob.size;onProgress(sent,file.size);
   }
   const v=await this.request('/v1/media/uploads/'+uploadId+'/complete',{method:'POST',body:{},signal});
-  const sha=v.sha256??v.integrity?.sha256;if(v.id!==uploadId||v.bytes!==file.size||!v.revision||!v.key||!(/^[a-f0-9]{64}$/.test(sha))||!(v.readback_verified===true||v.integrity?.verified_at))throw Error('Backend integrity receipt missing');return {...v,sha256:sha};
+  const sha=v.sha256??v.integrity?.sha256;if(v.id!==uploadId||v.bytes!==file.size||!v.revision||!v.key||sha!==sha256||!(v.readback_verified===true||v.integrity?.verified_at))throw Error('Backend integrity receipt missing');return {...v,sha256:sha};
  }
  abortUpload(u,signal){return this.request('/v1/media/uploads/'+id(u,'uuid')+'/abort',{method:'POST',body:{},signal});}
 }
