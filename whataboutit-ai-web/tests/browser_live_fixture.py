@@ -37,6 +37,8 @@ CAM="5"*32
 REVIEW="6"*32
 DIRECT="77777777-7777-7777-7777-777777777777"
 EPISODE="8"*32
+ANALYSIS_PARENT="9"*32
+TRANSCRIPT_SHA="a"*64
 
 def verify(browser,mobile):
     context=browser.new_context(viewport={"width":390,"height":844} if mobile else {"width":1440,"height":960},is_mobile=mobile,has_touch=mobile,device_scale_factor=1)
@@ -85,9 +87,11 @@ def verify(browser,mobile):
             if path=="/v1/studio/episodes":respond({"episodes":[row],"next_cursor":None,"authorized_episode_count":1})
             else:respond(row)
         elif path==f"/v1/studio/episodes/{STUDIO}/analysis":
-            respond({"studio_episode_id":STUDIO,"published_revision":"fixture-revision","duration_ticks":9000000,"transcript_coverage":[{"start_ticks":0,"end_ticks":4500000}],"editorial_coverage":[{"start_ticks":0,"end_ticks":2700000}],"originals":[],"segments":[],"generated_clips":[],"parents":[]})
+            respond({"studio_episode_id":STUDIO,"published_revision":"fixture-revision","duration_ticks":9000000,"transcript_coverage":[{"start_ticks":0,"end_ticks":4500000}],"editorial_coverage":[{"start_ticks":0,"end_ticks":2700000}],"originals":[],"segments":[{"episode_id":ANALYSIS_PARENT,"index":0,"start_ticks":900000,"end_ticks":3600000,"transcript":{"receipt":{"sha256":TRANSCRIPT_SHA,"bytes":100}}}],"generated_clips":[],"parents":[{"episode_id":ANALYSIS_PARENT,"status":"succeeded","source_start_ticks":900000,"duration_ticks":2700000,"analysis_only":True,"clock_mappings":[{"track_id":"mic","offset_ticks":-900000,"clock_mode":"linear"}]}]})
         elif path==f"/v1/studio/episodes/{STUDIO}/highlights":
             respond({"candidates":[{"id":JID+"-candidate-1","editorial_job_id":JID,"episode_id":EPISODE,"title":"Fixture highlight","exact_excerpt":"This is a grounded excerpt.","source_start_ticks":90000,"source_end_ticks":1440000,"start_ticks":90000,"end_ticks":1440000,"duration_seconds":15,"source_tracks":[{"kind":"audio","source":{"binding":"studio","key":SOURCE,"revision":"archive-revision"}}]}]})
+        elif path==f"/v1/episodes/{ANALYSIS_PARENT}/transcript":
+            respond({"episode_id":ANALYSIS_PARENT,"next_cursor":None,"pages":[{"segment_index":0,"track_id":"mic","receipt":{"sha256":TRANSCRIPT_SHA,"bytes":100},"transcript":{"source_mapping":{"index":0,"scale":1,"clock":{"numerator":1,"denominator":1,"offset_ticks":-900000},"master_start_ticks":0,"master_end_ticks":2700000},"intervals":[{"id":"t0","start_ticks":90000,"end_ticks":270000,"text":"A meaningful opening"},{"id":"t1","start_ticks":270000,"end_ticks":450000,"text":"and a complete thought."}]}}]})
         elif path==f"/v1/studio/episodes/{STUDIO}/production-admission":
             respond({"admissions":[]})
         elif path==f"/v1/studio/episodes/{STUDIO}/sources":
@@ -304,6 +308,22 @@ def verify(browser,mobile):
     expect(page.get_by_role("button",name="Use this episode in chat")).to_be_visible()
     expect(page.get_by_role("heading",name="Fixture highlight",exact=True)).to_be_visible()
     expect(page.get_by_role("button",name="Create a reel",exact=True)).to_be_visible()
+    assert not any(p==f"/v1/episodes/{ANALYSIS_PARENT}/transcript" for _,p,_ in requests)
+    page.get_by_text("Edit transcript",exact=True).click()
+    expect(page.locator(".transcript-passage")).to_have_count(1)
+    page.locator(".transcript-passage").first.click()
+    expect(page.locator(".selected-passage")).to_contain_text("4.00 sec")
+    expect(page.get_by_role("button",name="Prepare selected passage")).to_be_visible()
+    assert not page.get_by_role("button",name="Render selected passage").is_visible()
+    page.get_by_role("button",name="Undo selection").click()
+    assert not page.get_by_role("button",name="Prepare selected passage").is_visible()
+    page.get_by_role("button",name="Redo selection").click()
+    expect(page.get_by_role("button",name="Prepare selected passage")).to_be_visible()
+    page.get_by_label("Search project transcript").fill("missing phrase")
+    expect(page.get_by_text("No matching text in loaded pages.")).to_be_visible()
+    page.get_by_label("Search project transcript").fill("")
+    page.get_by_text("Edit transcript",exact=True).click()
+    assert not any(p.endswith("/production") and method=="POST" for method,p,_ in requests)
     assert not page.get_by_role("button",name="Prepare clip",exact=True).is_visible()
     page.get_by_text("Use this highlight",exact=True).click()
     expect(page.get_by_role("button",name="Prepare clip",exact=True)).to_be_visible()
