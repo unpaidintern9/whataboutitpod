@@ -17,9 +17,9 @@ export class Gateway{
  constructor(fetcher=(...args)=>globalThis.fetch(...args),now=()=>Date.now(),wait=waitFor){this.fetcher=fetcher;this.now=now;this.wait=wait;}
  #clear(){this.#generation++;this.#token=null;this.#expires=0;}
  #set(v){if(typeof v.access_token!=='string'||v.access_token.length>4096||!Number.isFinite(v.token_expires_at)||v.token_expires_at*1000<=this.now())throw Error('Invalid session response');this.#token=v.access_token;this.#expires=v.token_expires_at*1000;}
- async #call(path,{method='GET',body,signal,auth=true}={}){
+ async #call(path,{method='GET',body,signal,auth=true,idempotencyKey}={}){
   if(typeof path!=='string'||!/^\/(?:auth\/|v1\/|gateway\/)/.test(path)||path.split('?')[0].includes('..')||path.split('?')[0].includes('\\'))throw Error('Invalid gateway route');
-  const headers={accept:'application/json'};if(body!==undefined)headers['content-type']='application/json';if(auth&&this.#token&&this.#expires>this.now())headers.authorization='Bearer '+this.#token;
+  const headers={accept:'application/json'};if(idempotencyKey!==undefined){if(typeof idempotencyKey!=='string'||! /^[A-Za-z0-9_-]{1,120}$/.test(idempotencyKey))throw Error('Invalid idempotency key');headers['idempotency-key']=idempotencyKey;}if(body!==undefined)headers['content-type']='application/json';if(auth&&this.#token&&this.#expires>this.now())headers.authorization='Bearer '+this.#token;
   const response=await this.fetcher(GATEWAY+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),credentials:'include',redirect:'error',cache:'no-store',signal});
   let value;try{value=await response.json();}catch{throw new GatewayError(response.status,'INVALID_RESPONSE','The studio returned an unreadable response.');}
   if(!response.ok)throw new GatewayError(response.status,value?.error?.code||'HTTP_ERROR',value?.error?.message||'Studio request failed.',response.headers.get('retry-after'));return value;
@@ -58,6 +58,8 @@ export class Gateway{
  execution(e,signal){return this.request('/v1/executions/'+id(e),{signal});}
  control(e,action,signal){if(!['cancel','resume'].includes(action))throw Error('Invalid action');return this.request('/v1/executions/'+id(e)+'/'+action,{method:'POST',body:{},signal});}
  job(j,signal){return this.request('/v1/jobs/'+id(j,'uuid'),{signal});}
+ jobControl(j,action,signal){if(!['cancel','resume'].includes(action))throw Error('Invalid job action');return this.request('/v1/jobs/'+id(j,'uuid')+'/'+action,{method:'POST',body:{},signal});}
+ studioAudioJob(operation,source,start,duration,idem=key(),signal){const routes={'transcription':'/v1/transcriptions','audio-enhancement':'/v1/audio/enhancements'};if(!Object.hasOwn(routes,operation)||!Number.isSafeInteger(start)||start<0||!Number.isSafeInteger(duration)||duration<1||duration>900000||!Number.isSafeInteger(start+duration))throw Error('Select a valid audio preview of up to 10 seconds');return this.request(routes[operation],{method:'POST',body:{studio_source_id:id(source),start_ticks:start,duration_ticks:duration},idempotencyKey:idem,signal});}
  estimateEpisode(spec,signal){return this.request('/v1/episodes/estimate',{method:'POST',body:spec,signal});}
  createEpisode(spec,idem=key(),signal){return this.request('/v1/episodes',{method:'POST',body:{...spec,idempotency_key:idem},signal});}
  episodeControl(e,action,signal){if(!['cancel','resume'].includes(action))throw Error('Invalid episode action');return this.request('/v1/episodes/'+id(e)+'/'+action,{method:'POST',body:{},signal});}
