@@ -4,12 +4,13 @@ export const GATEWAY='https://whataboutit-ai-gateway.whataboutit-collab.workers.
 export const BACKEND='https://whataboutit-ai.whataboutit-collab.workers.dev';
 const hex=/^[a-f0-9]{32}$/,uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 const partSize=8388608;
+const studioId=s=>{if(typeof s!=='string'||! /^[A-Za-z0-9_-]{1,180}$/.test(s))throw Error('Invalid Studio episode');return s;};
 export const key=()=>crypto.randomUUID();
 export class GatewayError extends Error{constructor(status,code,message,retryAfter=null){super(message);this.status=status;this.code=code;this.retryAfter=retryAfter;}}
 const id=(s,kind='hex')=>{if(typeof s!=='string'||!(kind==='hex'?hex:uuid).test(s))throw Error('Invalid reference');return s;};
 export function waitFor(ms,signal){return new Promise((resolve,reject)=>{const finish=()=>{signal?.removeEventListener('abort',abort);resolve();};const timer=setTimeout(finish,ms);function abort(){clearTimeout(timer);signal?.removeEventListener('abort',abort);reject(signal.reason??new DOMException('Aborted','AbortError'));}if(signal?.aborted)abort();else signal?.addEventListener('abort',abort,{once:true});});}
 const retryDelay=(e,now)=>{const h=e.retryAfter;if(h===null||h===undefined||h==='')return 61000;const seconds=Number(h),ms=Number.isFinite(seconds)?seconds*1000:Date.parse(h)-now;return Number.isFinite(ms)?Math.max(1000,ms):61000;};
-const artifactPattern=/^\/v1\/(?:jobs\/[a-f0-9-]{36}\/artifacts\/(?:result|media|files\/[A-Za-z0-9_.-]{1,80})|episodes\/[a-f0-9]{32}\/(?:preview|export|artifacts\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/\d+))$/;
+const artifactPattern=/^\/v1\/(?:jobs\/[a-f0-9-]{36}\/artifacts\/(?:result|media|files\/[A-Za-z0-9_.-]{1,80})|episodes\/[a-f0-9]{32}\/(?:preview|export|artifacts\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/\d+)|studio\/sources\/[a-f0-9]{32}\/media)$/;
 export const artifactPath=p=>typeof p==='string'&&artifactPattern.test(p)&&!p.includes('..');
 export class Gateway{
  #token=null;#expires=0;#refresh=null;#generation=0;
@@ -17,7 +18,7 @@ export class Gateway{
  #clear(){this.#generation++;this.#token=null;this.#expires=0;}
  #set(v){if(typeof v.access_token!=='string'||v.access_token.length>4096||!Number.isFinite(v.token_expires_at)||v.token_expires_at*1000<=this.now())throw Error('Invalid session response');this.#token=v.access_token;this.#expires=v.token_expires_at*1000;}
  async #call(path,{method='GET',body,signal,auth=true}={}){
-  if(typeof path!=='string'||!/^\/(?:auth\/|v1\/|gateway\/)/.test(path)||path.includes('..')||path.includes('\\'))throw Error('Invalid gateway route');
+  if(typeof path!=='string'||!/^\/(?:auth\/|v1\/|gateway\/)/.test(path)||path.split('?')[0].includes('..')||path.split('?')[0].includes('\\'))throw Error('Invalid gateway route');
   const headers={accept:'application/json'};if(body!==undefined)headers['content-type']='application/json';if(auth&&this.#token&&this.#expires>this.now())headers.authorization='Bearer '+this.#token;
   const response=await this.fetcher(GATEWAY+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),credentials:'include',redirect:'error',cache:'no-store',signal});
   let value;try{value=await response.json();}catch{throw new GatewayError(response.status,'INVALID_RESPONSE','The studio returned an unreadable response.');}
@@ -30,6 +31,25 @@ export class Gateway{
  forget(){this.#clear();}
  async request(path,options={}){const g=this.#generation;const fence=()=>{if(g!==this.#generation)throw new DOMException('Session ended','AbortError');};try{if(this.#expires-this.now()<60000)await this.refresh();fence();const value=await this.#call(path,options);fence();return value;}catch(e){fence();if(e.status===401)this.#clear();throw e;}}
  capabilities(signal){return this.request('/v1/capabilities',{signal});}
+ operatingPolicy(signal){return this.request('/v1/operating-policy',{signal});}
+ studioList({q='',date='',cursor='',limit=20}={},signal){if(typeof q!=='string'||q.length>200||date&&!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isInteger(limit)||limit<1||limit>50)throw Error('Invalid episode search');const p=new URLSearchParams({limit:String(limit)});if(q.trim())p.set('q',q.trim());if(date)p.set('date',date);if(cursor)p.set('cursor',studioId(cursor));return this.request('/v1/studio/episodes?'+p,{signal});}
+ studioResolve({query='',date='',latest=false}={},signal){if(typeof query!=='string'||query.length>2000||date&&!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Invalid episode lookup');const p=new URLSearchParams({query,latest:String(latest===true)});if(date)p.set('date',date);return this.request('/v1/studio/resolve?'+p,{signal});}
+ studioEpisode(e,signal){return this.request('/v1/studio/episodes/'+studioId(e)+'/manifest',{signal});}
+ studioRegister(e,asset,verify=false,signal){if(typeof asset!=='string'||!asset||asset.length>300)throw Error('Select a recording');return this.request('/v1/studio/episodes/'+studioId(e)+'/sources',{method:'POST',body:{asset_id:asset,verify:verify===true},signal});}
+ studioSource(s,signal){return this.request('/v1/studio/sources/'+id(s),{signal});}
+ studioVerify(s,signal){return this.request('/v1/studio/sources/'+id(s)+'/verify',{method:'POST',body:{},signal});}
+ memories(project,signal){return this.request('/v1/memories'+(project?'?project='+id(project):''),{signal});}
+ memoryHistory(m,signal){return this.request('/v1/memories/'+id(m)+'/history',{signal});}
+ memoryCreate(value,idem=key(),signal){return this.request('/v1/memories',{method:'POST',body:{...value,idempotency_key:idem},signal});}
+ memoryChange(m,action,revision,value={},signal){if(!['approve','revise','restore','delete'].includes(action)||!Number.isInteger(revision)||revision<1)throw Error('Invalid preference revision');return this.request('/v1/memories/'+id(m)+'/'+action,{method:'POST',body:{...value,expected_revision:revision},signal});}
+ knowledgeSources(signal){return this.request('/v1/knowledge/sources',{signal});}
+ knowledgeSource(s,signal){return this.request('/v1/knowledge/sources/'+id(s),{signal});}
+ knowledgeSave(value,idem=key(),signal){return this.request('/v1/knowledge/sources',{method:'POST',body:{...value,realm:'application',idempotency_key:idem},signal});}
+ knowledgeDelete(s,revision,signal){if(!Number.isInteger(revision)||revision<1)throw Error('Invalid source revision');return this.request('/v1/knowledge/sources/'+id(s)+'/delete',{method:'POST',body:{expected_revision:revision},signal});}
+ knowledgeQuery(query,{project=null,mode='hybrid',limit=4,idem=key()}={},signal){if(typeof query!=='string'||!query.trim()||query.length>400||new TextEncoder().encode(query).length>480||!['lexical','semantic','hybrid'].includes(mode)||!Number.isInteger(limit)||limit<1||limit>4)throw Error('Enter a shorter search');return this.request('/v1/knowledge/query',{method:'POST',body:{query:query.trim(),project:project?id(project):null,mode,limit,idempotency_key:idem},signal});}
+ feedback(value,idem=key(),signal){return this.request('/v1/feedback',{method:'POST',body:{...value,idempotency_key:idem},signal});}
+ feedbackList(signal){return this.request('/v1/feedback',{signal});}
+
  startTurn(message,context={},conversation,previous,idem=key(),signal){if(typeof message!=='string'||!message.trim()||message.length>4000)throw Error('Enter a message of up to 4,000 characters.');const path=conversation?'/v1/conversations/'+id(conversation)+'/turns':'/v1/conversations';return this.request(path,{method:'POST',body:{message,context,idempotency_key:idem,...(previous?{previous_turn_id:id(previous)}:{})},signal});}
  turn(c,t,signal){return this.request('/v1/conversations/'+id(c)+'/turns/'+id(t),{signal});}
  conversation(c,signal){return this.request('/v1/conversations/'+id(c),{signal});}
