@@ -43,6 +43,9 @@ jobs:
           node --check dist/app/live.js
           node --check dist/features/live/gateway.js
           test -f dist/app/bootstrap.js
+      - name: Public live gateway preflight (one invalid-code attempt; no jobs)
+        working-directory: src/whataboutit-ai-web
+        run: node scripts/gateway-public-preflight.mjs
       - name: Verify desktop and mobile browser fixtures (mock gateway, not live)
         working-directory: src/whataboutit-ai-web
         env:
