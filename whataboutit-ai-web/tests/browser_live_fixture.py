@@ -28,7 +28,7 @@ sha=hashlib.sha256(wav).hexdigest()
 def verify(browser,mobile):
     context=browser.new_context(viewport={"width":390,"height":844} if mobile else {"width":1440,"height":960},is_mobile=mobile,has_touch=mobile,device_scale_factor=1)
     page=context.new_page()
-    requests=[]; errors=[]; authenticated=False; executed=False; ticket_count=0; uploaded=False
+    requests=[]; errors=[]; authenticated=False; executed=False; ticket_count=0; uploaded=False; admission_open=False; put_attempts=0
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.on("dialog",lambda d:d.accept())
     cors={"access-control-allow-origin":ORIGIN,"access-control-allow-credentials":"true","access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"authorization, content-type, range","cache-control":"no-store"}
@@ -60,7 +60,7 @@ def verify(browser,mobile):
         elif not authenticated or req.headers.get("authorization")!="Bearer fixture-token":
             respond({"error":{"code":"SESSION_REQUIRED","message":"Sign in"}},401)
         elif path=="/auth/me":respond({"project_id":"fixture-project"})
-        elif path=="/v1/capabilities":respond({"processing_window_open":True,"tool_contract":{"tools":[{"tool_id":"whataboutit.audio-enhancement","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.highlight-selection","enabled":False}]}})
+        elif path=="/v1/capabilities":respond({"processing_window_open":admission_open,"tool_contract":{"tools":[{"tool_id":"whataboutit.audio-enhancement","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.highlight-selection","enabled":False}]}})
         elif path=="/v1/media/uploads":
             assert body=={"bytes":len(wav),"sha256":sha}
             respond({"id":UPLOAD,"part_bytes":8388608,"status":"uploading"},201)
@@ -91,13 +91,16 @@ def verify(browser,mobile):
             ticket_count+=1;respond({"url":GATEWAY+"/gateway/playback?ticket=fixture"+str(ticket_count),"expires_at":int(time.time())+120,"range_supported":True})
         else:respond({"error":{"code":"NOT_FOUND","message":"Fixture route not found"}},404)
     def handle_part(route):
-        nonlocal uploaded
+        nonlocal uploaded,put_attempts
         req=route.request
         headers={**cors,"access-control-allow-methods":"PUT, OPTIONS"}
         if req.method=="OPTIONS":route.fulfill(status=204,headers=headers);return
         assert req.url==BACKEND+f"/v1/media/uploads/{UPLOAD}/parts/1" and req.method=="PUT"
         assert req.headers.get("authorization")=="Bearer fixture-delegation"
         assert req.post_data_buffer==wav
+        put_attempts+=1
+        if put_attempts==1:
+            route.fulfill(status=503,headers={**headers,"content-type":"application/json"},body=json.dumps({"error":{"code":"TEMPORARY_FAILURE"}}));return
         uploaded=True
         route.fulfill(status=200,headers={**headers,"content-type":"application/json"},body=json.dumps({"etag":"fixture"}))
     page.route(GATEWAY+"/**",handle)
@@ -109,15 +112,45 @@ def verify(browser,mobile):
     expect(page.get_by_role("alert")).to_contain_text("invalid, expired or revoked")
     page.get_by_label("Access code").fill("browser-fixture")
     page.get_by_role("button",name="Enter studio").click()
-    expect(page.get_by_text("Connected to your studio.")).to_be_visible()
+    expect(page.get_by_text("Connected. Processing admission is closed; existing results remain available.")).to_be_visible()
     expect(page.locator("#composer")).to_be_visible()
+    page.locator("#prompt").fill("Draft survives closed admission")
+    page.locator("#prompt").press("Enter")
+    assert page.locator("#prompt").input_value()=="Draft survives closed admission"
+    assert not any(p=="/v1/conversations" for _,p,_ in requests)
+    admission_open=True
+    page.get_by_role("button",name="Refresh availability").click()
+    expect(page.get_by_text("Connected to your studio.",exact=True)).to_be_visible()
+    page.locator("#prompt").fill("")
+    expect(page.get_by_role("button",name="Stop waiting")).not_to_be_visible()
+    expect(page.get_by_role("button",name="Retry / reopen turn")).not_to_be_visible()
     page.screenshot(path=str(OUT/("mobile" if mobile else "desktop"))+"-assistant-fixture.png",full_page=True)
-    page.locator("#file").set_input_files({"name":"fixture.wav","mimeType":"audio/wav","buffer":wav})
-    page.get_by_role("button",name="Upload recording").click()
-    expect(page.get_by_text("Recording verified by backend.")).to_be_visible(timeout=15000)
-    assert uploaded
+    # Unsupported files never allocate a backend upload.
+    page.locator("#file").set_input_files({"name":"unsupported.pdf","mimeType":"application/pdf","buffer":b"not media"})
+    expect(page.get_by_text("Unsupported or empty files:",exact=False)).to_be_visible()
+    assert not any(p=="/v1/media/uploads" for _,p,_ in requests)
+    if mobile:
+        page.locator("#file").set_input_files({"name":"fixture.wav","mimeType":"audio/wav","buffer":wav})
+    else:
+        # Real browser DataTransfer File object and drag/drop event path.
+        page.evaluate("""bytes => {
+          const dt=new DataTransfer();dt.items.add(new File([new Uint8Array(bytes)],'fixture.wav',{type:'audio/wav'}));
+          const composer=document.querySelector('#composer');
+          composer.dispatchEvent(new DragEvent('dragenter',{dataTransfer:dt,bubbles:true,cancelable:true}));
+          if(!composer.classList.contains('drop-active'))throw new Error('Drop target not highlighted');
+          composer.dispatchEvent(new DragEvent('drop',{dataTransfer:dt,bubbles:true,cancelable:true}));
+        }""",list(wav))
     page.locator("#prompt").fill("Clean up my audio")
-    page.locator("#send").click()
+    expect(page.locator("#send")).to_be_disabled()
+    # First PUT returns 503; upload retry should be recoverable and automatic.
+    expect(page.get_by_text("Transfer interrupted — retrying this part",exact=True)).to_be_visible(timeout=10000)
+    expect(page.get_by_text("Ready · verified recording",exact=True)).to_be_visible(timeout=15000)
+    assert uploaded and put_attempts==2
+    expect(page.locator("#send")).to_be_enabled()
+    page.locator("#prompt").press("Shift+Enter")
+    assert page.locator("#prompt").input_value()=="Clean up my audio\n"
+    assert not any(p=="/v1/conversations" for _,p,_ in requests)
+    page.locator("#prompt").press("Enter")
     expect(page.get_by_role("button",name="Approve & start")).to_be_visible()
     page.get_by_role("button",name="Approve & start").click()
     expect(page.get_by_text("Fixture execution receipt")).to_be_visible()
@@ -131,6 +164,16 @@ def verify(browser,mobile):
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     assert not errors,errors
     page.screenshot(path=str(OUT/("mobile" if mobile else "desktop"))+"-playback-fixture.png",full_page=True)
+    # New chat must not silently reuse selected attachments; verified files remain reattachable.
+    if mobile:page.locator("#menu").click()
+    page.get_by_role("button",name="New chat",exact=False).click()
+    expect(page.locator("#attachment .upload-card")).to_have_count(0)
+    if mobile:page.locator("#menu").click()
+    page.get_by_role("button",name="My content",exact=True).click()
+    expect(page.get_by_text("fixture.wav",exact=True)).to_be_visible()
+    page.get_by_role("button",name="Attach to current chat").click()
+    expect(page.get_by_text("Ready · verified recording",exact=True)).to_be_visible()
+    assert sum(p=="/v1/media/uploads" for _,p,_ in requests)==1
     if mobile:page.locator("#menu").click()
     page.get_by_role("button",name="Log out").click()
     expect(page.get_by_label("Access code")).to_be_visible()
@@ -138,7 +181,7 @@ def verify(browser,mobile):
     assert not page.locator("audio").count()
     assert any(p=="/auth/logout" for _,p,_ in requests)
     context.close()
-    print(("Mobile" if mobile else "Desktop")+" layout, mock auth, multipart upload, approval, audio decoding, ticket refresh, logout: PASS (fixture only)")
+    print(("Mobile" if mobile else "Desktop")+" layout, mock auth, Enter/Shift+Enter, draft retention, drag/drop or file picker, upload recovery, attachment isolation, approval, audio decoding, ticket refresh, logout: PASS (fixture only)")
 
 try:
     with sync_playwright() as p:
