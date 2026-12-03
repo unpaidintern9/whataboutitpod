@@ -1,0 +1,41 @@
+name: WhatAboutIt live frontend contract checks
+on:
+  push:
+    branches: [feature/private-ai-web]
+    paths:
+      - 'whataboutit-ai-web/**'
+      - '.github/workflows/whataboutit-live-frontend-checks.yml'
+permissions:
+  contents: read
+concurrency:
+  group: whataboutit-live-frontend-checks
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.repository == 'unpaidintern9/whataboutitpod' && github.ref == 'refs/heads/feature/private-ai-web'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Fetch exact public source
+        run: |
+          git init src
+          cd src
+          git remote add origin https://github.com/unpaidintern9/whataboutitpod.git
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Prepare PDF fixture dependency
+        run: |
+          python3 -m venv "$RUNNER_TEMP/wai-tests"
+          "$RUNNER_TEMP/wai-tests/bin/python" -m pip install --disable-pip-version-check 'PyMuPDF==1.26.7'
+          echo "$RUNNER_TEMP/wai-tests/bin" >> "$GITHUB_PATH"
+      - name: Run regression tests and compile production entry
+        working-directory: src/whataboutit-ai-web
+        run: |
+          node --version
+          node --check app/live.mjs
+          node --check features/live/gateway.mjs
+          npx --yes --package typescript@5.8.3 -c 'npm test'
+          node --check dist/app/live.js
+          node --check dist/features/live/gateway.js
+          test -f dist/app/bootstrap.js
