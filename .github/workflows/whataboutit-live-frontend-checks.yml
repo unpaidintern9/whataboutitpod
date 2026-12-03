@@ -13,7 +13,7 @@ concurrency:
 jobs:
   verify:
     if: github.repository == 'unpaidintern9/whataboutitpod' && github.ref == 'refs/heads/feature/private-ai-web'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - name: Fetch exact public source
@@ -29,10 +29,6 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/wai-tests"
           "$RUNNER_TEMP/wai-tests/bin/python" -m pip install --disable-pip-version-check 'PyMuPDF==1.26.7'
           echo "$RUNNER_TEMP/wai-tests/bin" >> "$GITHUB_PATH"
-      - name: Prepare Chromium fixture runner
-        run: |
-          "$RUNNER_TEMP/wai-tests/bin/python" -m pip install --disable-pip-version-check 'playwright==1.56.0'
-          "$RUNNER_TEMP/wai-tests/bin/python" -m playwright install --with-deps chromium
       - name: Run regression tests and compile production entry
         working-directory: src/whataboutit-ai-web
         run: |
@@ -46,6 +42,10 @@ jobs:
       - name: Public live gateway preflight (one invalid-code attempt; no jobs)
         working-directory: src/whataboutit-ai-web
         run: node scripts/gateway-public-preflight.mjs
+      - name: Prepare Chromium fixture runner
+        run: |
+          "$RUNNER_TEMP/wai-tests/bin/python" -m pip install --disable-pip-version-check 'playwright==1.56.0'
+          "$RUNNER_TEMP/wai-tests/bin/python" -m playwright install --with-deps chromium
       - name: Verify desktop and mobile browser fixtures (mock gateway, not live)
         working-directory: src/whataboutit-ai-web
         env:
