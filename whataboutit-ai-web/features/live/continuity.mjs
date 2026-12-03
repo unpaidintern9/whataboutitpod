@@ -9,3 +9,16 @@ export function safeRecovery(error){const c=error?.code??'';if(c==='PLAN_REGISTR
 export function recoverProjectContext(inherited,explicit){return inherited?{}:explicit;}
 export function continuationRef(v){const c=v?.continuation;if(!c||!Number.isInteger(c.http)||c.http<200||c.http>=300||!/^[a-f0-9]{32}$/.test(c.id??'')||!/^[a-f0-9]{32}$/.test(v.conversation_id??''))return null;return {id:c.id,cid:v.conversation_id};}
 export function sameSourceWindow(parent,candidate){const start=candidate?.source_start_ticks,end=candidate?.source_end_ticks;return parent?.status==='succeeded'&&parent.analysis_only===false&&Number.isSafeInteger(start)&&Number.isSafeInteger(end)&&end>start&&parent.source_start_ticks===start&&parent.duration_ticks===Math.ceil((end-start)/3000)*3000;}
+
+export function recentChatHistory(turns,previous){
+ const rows=(turns??[]).filter(t=>t&&typeof t.id==='string'&&typeof t.user==='string'&&t.user.trim()&&typeof t.assistant==='string'&&t.assistant.trim());
+ const unique=[...new Map(rows.map(t=>[t.id,t])).values()];
+ if(!previous)return [];
+ const at=unique.findIndex(t=>t.id===previous);if(at<0)return [];
+ const prior=unique.slice(0,at+1);
+ // The server adds the last pair itself. For three or more pairs, sending the newest three
+ // removes the server-prepended duplicate via its six-entry cap. With two pairs, send only
+ // the older pair (server ordering limitation); no extra history for the first follow-up.
+ const selected=prior.length>=3?prior.slice(-3):prior.slice(0,-1);
+ return selected.flatMap(t=>[{role:'user',content:t.user.slice(0,2000)},{role:'assistant',content:t.assistant.slice(0,2000)}]);
+}
