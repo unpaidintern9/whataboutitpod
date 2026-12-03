@@ -125,3 +125,5 @@ body.live-ui{height:100dvh;min-height:0;overflow:hidden;background:#1b101b}
  .live-ui .job-card button,.live-ui .message button{min-height:40px}
 }
 @media(prefers-reduced-motion:reduce){.live-ui #status.status-working::before{animation:none}}
+
+.live-ui main>.top{grid-row:1}.live-ui main>.chat-context{grid-row:2}.live-ui main>.live-thread{grid-row:3}.live-ui main>.composer-dock{grid-row:4}.live-ui .composer-menu[hidden],.live-ui .composer-extras:not([open])>.composer-menu{display:none}.live-ui .composer-menu .resume-upload[open]{max-height:min(220px,40dvh);overflow:auto}.live-ui .message .job-card .job-card{background:#221622}.live-ui .job-card .source-output{font-size:12px}.live-ui .message .media-card button{margin-right:6px}
