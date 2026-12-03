@@ -39,6 +39,8 @@ DIRECT="77777777-7777-7777-7777-777777777777"
 EPISODE="8"*32
 ANALYSIS_PARENT="9"*32
 TRANSCRIPT_SHA="a"*64
+PREPARED_CLIP="4"*32
+RENDERED_CLIP="aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
 
 def verify(browser,mobile):
     context=browser.new_context(viewport={"width":390,"height":844} if mobile else {"width":1440,"height":960},is_mobile=mobile,has_touch=mobile,device_scale_factor=1)
@@ -68,7 +70,7 @@ def verify(browser,mobile):
         elif path=="/gateway/playback":
             assert "ticket=fixture" in req.url
             path_for_ticket=tickets[req.url.split("ticket=")[1]]
-            payload=webm if path_for_ticket==f"/v1/studio/sources/{REVIEW}/media" else wav
+            payload=webm if path_for_ticket in [f"/v1/studio/sources/{REVIEW}/media",f"/v1/jobs/{RENDERED_CLIP}/artifacts/media"] else wav
             mime="video/webm" if payload is webm else "audio/wav"
             header=req.headers.get("range","")
             if header.startswith("bytes="):
@@ -92,6 +94,18 @@ def verify(browser,mobile):
             respond({"candidates":[{"id":JID+"-candidate-1","editorial_job_id":JID,"episode_id":EPISODE,"title":"Fixture highlight","exact_excerpt":"This is a grounded excerpt.","source_start_ticks":90000,"source_end_ticks":1440000,"start_ticks":90000,"end_ticks":1440000,"duration_seconds":15,"source_tracks":[{"kind":"audio","source":{"binding":"studio","key":SOURCE,"revision":"archive-revision"}}]}]})
         elif path==f"/v1/episodes/{ANALYSIS_PARENT}/transcript":
             respond({"episode_id":ANALYSIS_PARENT,"next_cursor":None,"pages":[{"segment_index":0,"track_id":"mic","receipt":{"sha256":TRANSCRIPT_SHA,"bytes":100},"transcript":{"source_mapping":{"index":0,"scale":1,"clock":{"numerator":1,"denominator":1,"offset_ticks":-900000},"master_start_ticks":0,"master_end_ticks":2700000},"intervals":[{"id":"t0","start_ticks":90000,"end_ticks":270000,"text":"A meaningful opening"},{"id":"t1","start_ticks":270000,"end_ticks":450000,"text":"and a complete thought."}]}}]})
+        elif path==f"/v1/studio/episodes/{STUDIO}/production" and method=="POST":
+            assert engineering and body["published_revision"]=="fixture-revision" and body["start_ticks"]==990000 and body["duration_ticks"]==360000 and body["max_usd"]==.25 and body["idempotency_key"]
+            respond({"id":PREPARED_CLIP,"status":"queued","source_metadata":{"studio_episode_id":STUDIO,"published_revision":"fixture-revision","source_start_ticks":990000,"source_end_ticks":1350000,"unique_cameras":3,"microphones":2}},202)
+        elif path==f"/v1/episodes/{PREPARED_CLIP}":respond({"id":PREPARED_CLIP,"status":"succeeded"})
+        elif path==f"/v1/episodes/{PREPARED_CLIP}/manifest":
+            respond({"plan":{"duration_ticks":360000,"segment_count":1,"production":{"profile":"standard-podcast"},"tracks":[{"id":str(i),"kind":"audio" if i<2 else "video","offset_ticks":-990000,"source":{"binding":"studio","key":str(i+1)*32,"revision":"fixture-revision"}} for i in range(5)]}})
+        elif path=="/v1/production-exports":
+            assert engineering and body["episode_id"]==PREPARED_CLIP and body["production"]["preset"]=="social-reels" and body["idempotency_key"] and "window_start_ticks" not in body
+            respond({"id":RENDERED_CLIP,"status":"queued"},202)
+        elif path==f"/v1/jobs/{RENDERED_CLIP}":respond({"id":RENDERED_CLIP,"status":"succeeded","operation":"production-export"})
+        elif path==f"/v1/jobs/{RENDERED_CLIP}/artifacts/result":
+            respond({"result":{"requested_duration_seconds":4,"production":{"width":1080,"height":1920},"media":{"url":f"/v1/jobs/{RENDERED_CLIP}/artifacts/media","content_type":"video/webm","readback_verified":True}}})
         elif path==f"/v1/studio/episodes/{STUDIO}/production-admission":
             respond({"admissions":[]})
         elif path==f"/v1/studio/episodes/{STUDIO}/sources":
@@ -169,7 +183,7 @@ def verify(browser,mobile):
         elif path==f"/v1/jobs/{JID}":respond({"id":JID,"status":"succeeded","operation":"audio-enhancement"})
         elif path==f"/v1/jobs/{JID}/artifacts/result":respond({"summary":"Fixture audio"})
         elif path=="/gateway/playback-ticket":
-            assert body["path"] in [f"/v1/jobs/{JID}/artifacts/media",f"/v1/studio/sources/{SOURCE}/media",f"/v1/studio/sources/{REVIEW}/media"]
+            assert body["path"] in [f"/v1/jobs/{JID}/artifacts/media",f"/v1/studio/sources/{SOURCE}/media",f"/v1/studio/sources/{REVIEW}/media",f"/v1/jobs/{RENDERED_CLIP}/artifacts/media"]
             ticket_count+=1;ticket="fixture"+str(ticket_count);tickets[ticket]=body["path"];respond({"url":GATEWAY+"/gateway/playback?ticket="+ticket,"expires_at":int(time.time())+120,"range_supported":True})
         else:respond({"error":{"code":"NOT_FOUND","message":"Fixture route not found"}},404)
     def handle_part(route):
@@ -371,6 +385,22 @@ def verify(browser,mobile):
     expect(episode_card.get_by_text("Episode submitted. Original media remains unchanged.")).to_be_visible()
     assert episode_spec and len(episode_spec["tracks"])==2
     assert sum(p=="/v1/transcriptions" for _,p,_ in requests)==1
+    # Approved synthetic transcript edit: exact preparation, separate render, read-only reopening.
+    page.get_by_text("Edit transcript",exact=True).click()
+    editor=page.locator(".transcript-editor")
+    expect(editor.locator(".transcript-passage")).to_have_count(1)
+    editor.locator(".transcript-passage").first.click()
+    editor.get_by_role("button",name="Prepare selected passage").click()
+    expect(editor.get_by_role("button",name="Render selected passage")).to_be_visible()
+    assert sum(p.endswith("/production") and method=="POST" for method,p,_ in requests)==1
+    assert not any(p=="/v1/production-exports" for _,p,_ in requests)
+    editor.get_by_role("button",name="Render selected passage").click()
+    expect(editor.get_by_role("heading",name="Your video")).to_be_visible()
+    editor.get_by_role("button",name="Open rendered passage").click()
+    expect(editor.get_by_role("heading",name="Your video")).to_be_visible()
+    assert sum(p=="/v1/production-exports" and method=="POST" for method,p,_ in requests)==1
+    assert not editor.get_by_text("Mark as liked").is_visible()
+    page.get_by_text("Edit transcript",exact=True).click()
     page.screenshot(path=str(OUT/("mobile" if mobile else "desktop"))+"-studio-production-fixture.png",full_page=True)
     page.get_by_role("button",name="Use this episode in chat").click()
     expect(page.locator("#chat-context")).to_contain_text("Fixture studio episode")

@@ -24,3 +24,5 @@ Baseline 37d1607ee695291586ae90750a1e13a65ec13859; backend version 376929ea-8702
 
 ## Boundaries
 A timestamped interval may be word- or phrase-level. Transcript edit selects a continuous window only, not an arbitrary multi-cut timeline or rewritten speech. No automatic caption rewriting, filler-word removal, durable edit-version lineage, brand asset changes, or owner publishing approval. Those need additional backend work. Do not claim real authenticated production acceptance from fixtures. No paid production was initiated by this development session. Browser history still reference-only. 
+
+Added synthetic browser fixture for separate exact-window source preparation and render submissions; a repeated open must not submit another render. Live acceptance is still required. The preparation receipt is checked for the source revision, exact interval and expected unique camera/microphone set before a new render can be requested.
