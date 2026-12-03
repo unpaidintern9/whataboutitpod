@@ -131,6 +131,7 @@ def verify(browser,mobile):
             respond({"noMatch":False,"evidence":[{"source_id":KNOW,"title":"Fixture brand guidance","revision":1,"content":"Use pink captions.","citation":f"[{KNOW}:{KNOW}-0@1]"}]})
         elif path==f"/v1/knowledge/sources/{KNOW}":
             respond({"revision":1,"source":{"text":"Use pink captions."}})
+        elif path=="/v1/feedback" and method=="GET":respond({"feedback":[]})
         elif path=="/v1/feedback":
             assert body["source"]["kind"]=="turn" and body["source"]["id"]==TID
             respond({"id":"4"*32,"applied":False,"proposal_memory_id":None})
@@ -148,6 +149,9 @@ def verify(browser,mobile):
             assert set(body)=={"message","context","idempotency_key"}
             assert body["context"]["project"]["audio_upload_ids"]==[UPLOAD]
             assert body["context"]["project"]["studio_episode_id"] is None
+            respond({"id":TID,"conversation_id":CID,"status":"queued"},202)
+        elif path==f"/v1/conversations/{CID}/turns":
+            assert body["previous_turn_id"]==TID and body["context"]["project"]=={}
             respond({"id":TID,"conversation_id":CID,"status":"queued"},202)
         elif path==f"/v1/conversations/{CID}/turns/{TID}":respond({"id":TID,"status":"succeeded","message":"Fixture production plan — no live model inference.","plan_hash":HASH,"plan":{"summary":"Improve audio","actions":[{"tool_id":"whataboutit.audio-enhancement","estimated_usd":.01}],"missing_inputs":[],"estimated_usd":.01}})
         elif path.endswith("/approve"):
@@ -262,6 +266,15 @@ def verify(browser,mobile):
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     assert not errors,errors
     page.screenshot(path=str(OUT/("mobile" if mobile else "desktop"))+"-playback-fixture.png",full_page=True)
+    # Reopen a known chat, inherit the last successful server context, and do not approve anything automatically.
+    if mobile:page.locator("#menu").click()
+    page.locator(".history-sidebar").get_by_role("button",name="Clean up my audio",exact=True).click()
+    expect(page.locator("#chat-context")).to_have_text("Continuing previous project")
+    expect(page.locator("#messages .user")).to_contain_text("Clean up my audio")
+    page.locator("#prompt").fill("Continue this project")
+    page.locator("#prompt").press("Enter")
+    expect(page.get_by_role("button",name="Approve & start")).to_be_visible()
+    assert sum(p.endswith("/approve") for _,p,_ in requests)==1
     # New chat must not silently reuse selected attachments; verified files remain reattachable.
     if mobile:page.locator("#menu").click()
     page.get_by_role("button",name="New chat",exact=False).click()

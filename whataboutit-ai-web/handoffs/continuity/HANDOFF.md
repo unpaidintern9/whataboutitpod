@@ -9,9 +9,9 @@ Based on 33f151b0dd91415159736e20392a84298e6308d4. The latest deployed backend v
 - Keep execution cards in place; deduplicate child results; recover one failed retrieval without hiding other results.
 - Read-only execution recovery from My Content; do not mix unrelated chat state.
 - Video-first completed result with actual or explicitly requested metadata; optional supporting artifacts.
-- Exact matching previously prepared source window reuse, scoped to current published Studio analysis.
+- Read-only discovery of matching previously prepared source windows; backend planner remains responsible for exact validated reuse.
 - Compare two cached grounded candidates with no inference.
-- Readable timestamped transcript navigation; seek only within same available episode export.
+- Search loaded transcript pages; timestamp navigation and seek only within the same available episode export.
 - Restore accepted/rejected owner feedback from existing bounded feedback listing, not automatic publication approval.
 - Compact operating usage; bounded transient read retry; accessible history options and reduced clutter.
 
