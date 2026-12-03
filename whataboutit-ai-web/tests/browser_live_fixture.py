@@ -25,15 +25,21 @@ with wave.open(buf,"wb") as w:
 wav=buf.getvalue()
 sha=hashlib.sha256(wav).hexdigest()
 
+STUDIO="2026-11-24-fixture-studio"
+ASSET="fixture-track"
+SOURCE="1"*32
+MEM="2"*32
+KNOW="3"*32
+
 def verify(browser,mobile):
     context=browser.new_context(viewport={"width":390,"height":844} if mobile else {"width":1440,"height":960},is_mobile=mobile,has_touch=mobile,device_scale_factor=1)
     page=context.new_page()
-    requests=[]; errors=[]; authenticated=False; executed=False; ticket_count=0; uploaded=False; admission_open=False; put_attempts=0
+    requests=[]; errors=[]; authenticated=False; executed=False; ticket_count=0; uploaded=False; admission_open=False; put_attempts=0; memories=[]; selected_studio=False
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.on("dialog",lambda d:d.accept())
     cors={"access-control-allow-origin":ORIGIN,"access-control-allow-credentials":"true","access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"authorization, content-type, range","cache-control":"no-store"}
     def handle(route):
-        nonlocal authenticated,executed,ticket_count
+        nonlocal authenticated,executed,ticket_count,selected_studio,memories
         req=route.request
         path=req.url[len(GATEWAY):].split("?")[0]; method=req.method
         if method=="OPTIONS":
@@ -61,6 +67,35 @@ def verify(browser,mobile):
             respond({"error":{"code":"SESSION_REQUIRED","message":"Sign in"}},401)
         elif path=="/auth/me":respond({"project_id":"fixture-project"})
         elif path=="/v1/capabilities":respond({"processing_window_open":admission_open,"tool_contract":{"tools":[{"tool_id":"whataboutit.audio-enhancement","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.highlight-selection","enabled":False}]}})
+        elif path=="/v1/operating-policy":
+            respond({"engineering_available":False,"owner_trial":{"state":"approved","expires_at":"2026-12-09T23:55:00Z","limits":{"aggregate_usd":5,"per_job_usd":.25,"requests_per_day":200,"media_jobs_per_day":20,"max_media_seconds":120,"concurrency":1,"operations":["planning","knowledge"]},"spent_estimate_usd":.08,"reserved_estimate_usd":0}})
+        elif path in ["/v1/studio/episodes","/v1/studio/resolve",f"/v1/studio/episodes/{STUDIO}/manifest"]:
+            row={"studio_episode_id":STUDIO,"title":"Fixture studio episode","recording_date":"2026-11-24","availability":{"original_tracks":1,"available_original_tracks":1,"review_tracks":0},"tracks":[{"asset_id":ASSET,"relative_path":"Audio/fixture.wav","kind":"audio","mime":"audio/wav","bytes":len(wav),"sha256":sha,"revision":"archive-revision","present":True}]}
+            if path=="/v1/studio/episodes":respond({"episodes":[row],"next_cursor":None,"authorized_episode_count":1})
+            else:respond(row)
+        elif path==f"/v1/studio/episodes/{STUDIO}/sources":
+            assert body=={"asset_id":ASSET,"verify":False}
+            respond({"studio_source_id":SOURCE,"studio_episode_id":STUDIO,"asset_id":ASSET,"revision":"archive-revision","sha256":sha,"bytes":len(wav),"integrity":"sha256_readback_verified"})
+        elif path=="/v1/memories":
+            if method=="GET":respond({"memories":memories,"active":[m for m in memories if m["approved"]]})
+            else:
+                assert body["scope"]=="personal" and body["category"]=="writing-style"
+                memories=[{"id":MEM,"scope":"personal","category":body["category"],"value":body["value"],"approved":False,"revision":1}]
+                respond(memories[0],201)
+        elif path==f"/v1/memories/{MEM}/approve":
+            assert body=={"expected_revision":1}
+            memories[0]["approved"]=True;memories[0]["revision"]=2
+            respond(memories[0])
+        elif path=="/v1/knowledge/sources":
+            respond({"sources":[{"id":KNOW,"title":"Fixture brand guidance","collection":"brand","revision":1}]})
+        elif path=="/v1/knowledge/query":
+            assert body["idempotency_key"] and body["query"]=="pink captions"
+            respond({"noMatch":False,"evidence":[{"source_id":KNOW,"title":"Fixture brand guidance","revision":1,"content":"Use pink captions.","citation":f"[{KNOW}:{KNOW}-0@1]"}]})
+        elif path==f"/v1/knowledge/sources/{KNOW}":
+            respond({"revision":1,"source":{"text":"Use pink captions."}})
+        elif path=="/v1/feedback":
+            assert body["source"]["kind"]=="turn" and body["source"]["id"]==TID
+            respond({"id":"4"*32,"applied":False,"proposal_memory_id":None})
         elif path=="/v1/media/uploads":
             assert body=={"bytes":len(wav),"sha256":sha}
             respond({"id":UPLOAD,"part_bytes":8388608,"status":"uploading"},201)
@@ -74,6 +109,7 @@ def verify(browser,mobile):
         elif path=="/v1/conversations":
             assert set(body)=={"message","context","idempotency_key"}
             assert body["context"]["project"]["audio_upload_ids"]==[UPLOAD]
+            assert body["context"]["project"]["studio_episode_id"] is None
             respond({"id":TID,"conversation_id":CID,"status":"queued"},202)
         elif path==f"/v1/conversations/{CID}/turns/{TID}":respond({"id":TID,"status":"succeeded","message":"Fixture production plan — no live model inference.","plan_hash":HASH,"plan":{"summary":"Improve audio","actions":[{"tool_id":"whataboutit.audio-enhancement","estimated_usd":.01}],"missing_inputs":[],"estimated_usd":.01}})
         elif path.endswith("/approve"):
@@ -87,7 +123,7 @@ def verify(browser,mobile):
         elif path==f"/v1/jobs/{JID}":respond({"id":JID,"status":"succeeded","operation":"audio-enhancement"})
         elif path==f"/v1/jobs/{JID}/artifacts/result":respond({"summary":"Fixture audio"})
         elif path=="/gateway/playback-ticket":
-            assert body=={"path":f"/v1/jobs/{JID}/artifacts/media"}
+            assert body["path"] in [f"/v1/jobs/{JID}/artifacts/media",f"/v1/studio/sources/{SOURCE}/media"]
             ticket_count+=1;respond({"url":GATEWAY+"/gateway/playback?ticket=fixture"+str(ticket_count),"expires_at":int(time.time())+120,"range_supported":True})
         else:respond({"error":{"code":"NOT_FOUND","message":"Fixture route not found"}},404)
     def handle_part(route):
@@ -152,6 +188,10 @@ def verify(browser,mobile):
     assert not any(p=="/v1/conversations" for _,p,_ in requests)
     page.locator("#prompt").press("Enter")
     expect(page.get_by_role("button",name="Approve & start")).to_be_visible()
+    page.locator(".result-feedback summary").first.click()
+    page.get_by_label("What should the assistant improve?").fill("Fixture feedback")
+    page.get_by_role("button",name="Send feedback").click()
+    expect(page.get_by_text("Feedback saved. No preferences changed automatically.")).to_be_visible()
     page.get_by_role("button",name="Approve & start").click()
     expect(page.get_by_text("Fixture execution receipt")).to_be_visible()
     page.get_by_role("button",name="Play / refresh playback").click()
@@ -174,6 +214,37 @@ def verify(browser,mobile):
     page.get_by_role("button",name="Attach to current chat").click()
     expect(page.locator("#attachment").get_by_text("Ready · verified recording",exact=True)).to_be_visible()
     assert sum(p=="/v1/media/uploads" for _,p,_ in requests)==1
+    # New Studio/intelligence views use authoritative gateway routes, never an invented upload ID.
+    if mobile:page.locator("#menu").click()
+    page.get_by_role("button",name="Projects",exact=True).click()
+    expect(page.get_by_text("Fixture studio episode",exact=True)).to_be_visible()
+    page.get_by_label("Search episodes").fill("Fixture")
+    page.get_by_role("button",name="Search",exact=True).click()
+    expect(page.get_by_text("Fixture studio episode",exact=True)).to_be_visible()
+    page.get_by_role("button",name="Open latest episode").click()
+    expect(page.get_by_role("button",name="Use this episode in chat")).to_be_visible()
+    page.get_by_role("button",name="Open original playback").click()
+    page.get_by_role("button",name="Play / refresh playback").click()
+    page.wait_for_function("document.querySelector('#settings audio')?.readyState >= 1")
+    expect(page.get_by_text("Full SHA-256 readback verified")).to_be_visible()
+    page.get_by_role("button",name="Use this episode in chat").click()
+    expect(page.locator("#chat-context")).to_contain_text("Fixture studio episode")
+    if mobile:page.locator("#menu").click()
+    page.get_by_role("button",name="Settings",exact=True).click()
+    expect(page.get_by_text("$4.92 remaining of $5.00")).to_be_visible()
+    expect(page.get_by_text("No saved preferences yet.")).to_be_visible()
+    page.get_by_role("button",name="Save preference draft").click()
+    expect(page.get_by_text("Draft saved. Approve it below to make it active.")).to_be_visible()
+    page.get_by_role("button",name="Approve preference").click()
+    expect(page.get_by_text("1 active preferences",exact=True)).to_be_visible()
+    if mobile:page.locator("#menu").click()
+    page.get_by_role("button",name="Knowledge",exact=True).click()
+    expect(page.get_by_text("Fixture brand guidance",exact=True)).to_be_visible()
+    page.get_by_label("Search your knowledge").fill("pink captions")
+    page.get_by_role("button",name="Search knowledge").click()
+    expect(page.get_by_text("Use pink captions.",exact=True)).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    page.screenshot(path=str(OUT/("mobile" if mobile else "desktop"))+"-knowledge-fixture.png",full_page=True)
     if mobile:page.locator("#menu").click()
     page.get_by_role("button",name="Log out").click()
     expect(page.get_by_label("Access code")).to_be_visible()
@@ -181,7 +252,7 @@ def verify(browser,mobile):
     assert not page.locator("audio").count()
     assert any(p=="/auth/logout" for _,p,_ in requests)
     context.close()
-    print(("Mobile" if mobile else "Desktop")+" layout, mock auth, Enter/Shift+Enter, draft retention, drag/drop or file picker, upload recovery, attachment isolation, approval, audio decoding, ticket refresh, logout: PASS (fixture only)")
+    print(("Mobile" if mobile else "Desktop")+" layout, mock auth, Enter/Shift+Enter, draft retention, drag/drop or file picker, upload recovery, attachment isolation, approval, audio decoding, ticket refresh, Studio playback, preference approval, knowledge search, feedback, logout: PASS (fixture only)")
 
 try:
     with sync_playwright() as p:
