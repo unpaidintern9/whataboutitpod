@@ -11,7 +11,7 @@ const artifactPattern=/^\/v1\/(?:jobs\/[a-f0-9-]{36}\/artifacts\/(?:result|media
 export const artifactPath=p=>typeof p==='string'&&artifactPattern.test(p)&&!p.includes('..');
 export class Gateway{
  #token=null;#expires=0;#refresh=null;#generation=0;
- constructor(fetcher=fetch,now=()=>Date.now()){this.fetcher=fetcher;this.now=now;}
+ constructor(fetcher=(...args)=>globalThis.fetch(...args),now=()=>Date.now()){this.fetcher=fetcher;this.now=now;}
  #clear(){this.#generation++;this.#token=null;this.#expires=0;}
  #set(v){if(typeof v.access_token!=='string'||v.access_token.length>4096||!Number.isFinite(v.token_expires_at)||v.token_expires_at*1000<=this.now())throw Error('Invalid session response');this.#token=v.access_token;this.#expires=v.token_expires_at*1000;}
  async #call(path,{method='GET',body,signal,auth=true}={}){
