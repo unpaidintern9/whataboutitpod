@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/generate-skill-registry.mjs && tsc -p tsconfig.json",
+    "build": "node scripts/generate-skill-registry.mjs && tsc -p tsconfig.json && node scripts/stage-hosted-demo.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",
     "start": "node server/demo.mjs",
     "search:development": "node scripts/search-development-knowledge.mjs"
