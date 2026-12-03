@@ -144,7 +144,7 @@ def verify(browser,mobile):
     expect(page.locator("#send")).to_be_disabled()
     # First PUT returns 503; upload retry should be recoverable and automatic.
     expect(page.get_by_text("Transfer interrupted — retrying this part",exact=True)).to_be_visible(timeout=10000)
-    expect(page.get_by_text("Ready · verified recording",exact=True)).to_be_visible(timeout=15000)
+    expect(page.locator("#attachment").get_by_text("Ready · verified recording",exact=True)).to_be_visible(timeout=15000)
     assert uploaded and put_attempts==2
     expect(page.locator("#send")).to_be_enabled()
     page.locator("#prompt").press("Shift+Enter")
@@ -172,7 +172,7 @@ def verify(browser,mobile):
     page.get_by_role("button",name="My content",exact=True).click()
     expect(page.get_by_text("fixture.wav",exact=True)).to_be_visible()
     page.get_by_role("button",name="Attach to current chat").click()
-    expect(page.get_by_text("Ready · verified recording",exact=True)).to_be_visible()
+    expect(page.locator("#attachment").get_by_text("Ready · verified recording",exact=True)).to_be_visible()
     assert sum(p=="/v1/media/uploads" for _,p,_ in requests)==1
     if mobile:page.locator("#menu").click()
     page.get_by_role("button",name="Log out").click()
