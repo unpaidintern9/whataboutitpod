@@ -46,8 +46,9 @@ export class Gateway{
  uploadStatus(uploadId,signal){return this.request('/v1/media/uploads/'+id(uploadId,'uuid'),{signal});}
  async beginUpload(file,signal,onHashProgress){if(!Number.isSafeInteger(file.size)||file.size<1)throw Error('Choose a nonempty file');const sha256=await hashFile(file,{signal,onProgress:onHashProgress});const v=await this.request('/v1/media/uploads',{method:'POST',body:{bytes:file.size,sha256},signal});return {...v,expected_sha256:sha256};}
  async upload(file,uploadId,{signal,onProgress=()=>{},onHashProgress=()=>{},expectedSha256}={}){
-  const u=await this.uploadStatus(uploadId,signal);if(u.bytes!==file.size||u.status!=='uploading'||!Array.isArray(u.parts))throw Error('Upload is not resumable for this file size.');
+  const u=await this.uploadStatus(uploadId,signal);if(u.bytes!==file.size||!['uploading','complete'].includes(u.status)||!Array.isArray(u.parts))throw Error('Upload is not resumable for this file size.');
   const sha256=expectedSha256??await hashFile(file,{signal,onProgress:onHashProgress});if(!/^[a-f0-9]{64}$/.test(sha256)||u.integrity?.expected_sha256!==sha256)throw Error('Recording digest does not match the original upload. Select the identical file.');
+  if(u.status==='complete'){if(u.id!==uploadId||!u.revision||!u.object_key||u.integrity?.sha256!==sha256||!u.integrity?.verified_at)throw Error('Backend integrity receipt missing');onProgress(file.size,file.size);return {id:u.id,bytes:u.bytes,key:u.object_key,revision:u.revision,sha256};}
   const count=Math.ceil(file.size/partSize),done=new Map();for(const p of u.parts){if(!Number.isInteger(p.partNumber)||p.partNumber<1||p.partNumber>count||p.bytes!==Math.min(partSize,file.size-(p.partNumber-1)*partSize))throw Error('Unexpected stored part');done.set(p.partNumber,p.bytes);}
   let sent=[...done.values()].reduce((a,b)=>a+b,0);onProgress(sent,file.size);
   for(let n=1;n<=count;n++){signal?.throwIfAborted();if(done.has(n))continue;const blob=file.slice((n-1)*partSize,Math.min(n*partSize,file.size));
