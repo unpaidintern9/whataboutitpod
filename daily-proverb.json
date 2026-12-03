@@ -1,28 +1,28 @@
 {
-  "dateKey": "2026-12-01",
-  "chapter": 1,
-  "verse": 7,
-  "reference": "Proverbs 1:7",
+  "dateKey": "2026-12-03",
+  "chapter": 3,
+  "verse": 5,
+  "reference": "Proverbs 3:5",
   "version": "NLT",
-  "text": "Fear of the Lord is the foundation of true knowledge, but fools despise wisdom and discipline.",
+  "text": "Trust in the Lord with all your heart; do not depend on your own understanding.",
   "source": "https://api.nlt.to/",
   "upcoming": [
     {
-      "dateKey": "2026-12-02",
-      "chapter": 2,
-      "verse": 6,
-      "reference": "Proverbs 2:6",
+      "dateKey": "2026-12-04",
+      "chapter": 4,
+      "verse": 23,
+      "reference": "Proverbs 4:23",
       "version": "NLT",
-      "text": "For the Lord grants wisdom! From his mouth come knowledge and understanding.",
+      "text": "Guard your heart above all else, for it determines the course of your life.",
       "source": "https://api.nlt.to/"
     },
     {
-      "dateKey": "2026-12-03",
-      "chapter": 3,
-      "verse": 5,
-      "reference": "Proverbs 3:5",
+      "dateKey": "2026-12-05",
+      "chapter": 5,
+      "verse": 21,
+      "reference": "Proverbs 5:21",
       "version": "NLT",
-      "text": "Trust in the Lord with all your heart; do not depend on your own understanding.",
+      "text": "For the Lord sees clearly what a man does, examining every path he takes.",
       "source": "https://api.nlt.to/"
     }
   ]
