@@ -1,0 +1,119 @@
+"""Credential-free browser acceptance fixture, NOT live inference or real gateway playback."""
+import json, os, sys, io, wave, math, struct, threading, time
+from pathlib import Path
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from playwright.sync_api import sync_playwright, expect
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=Path(os.environ.get("WAI_BROWSER_ARTIFACTS", ROOT/"browser-evidence"))
+OUT.mkdir(parents=True,exist_ok=True)
+server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+ORIGIN=f"http://127.0.0.1:{server.server_port}"
+GATEWAY="https://whataboutit-ai-gateway.whataboutit-collab.workers.dev"
+CID,TID,EID="a"*32,"b"*32,"c"*32
+JID="dddddddd-dddd-dddd-dddd-dddddddddddd"
+HASH="e"*64
+now=int(time.time())
+buf=io.BytesIO()
+with wave.open(buf,"wb") as w:
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000)
+    w.writeframes(b"".join(struct.pack("<h",int(1000*math.sin(i/20))) for i in range(32000)))
+wav=buf.getvalue()
+
+def verify(browser,mobile):
+    context=browser.new_context(viewport={"width":390,"height":844} if mobile else {"width":1440,"height":960},is_mobile=mobile,has_touch=mobile,device_scale_factor=1)
+    page=context.new_page()
+    requests=[]; errors=[]; authenticated=False; executed=False; ticket_count=0
+    page.on("pageerror",lambda e:errors.append(str(e)))
+    page.on("dialog",lambda d:d.accept())
+    cors={"access-control-allow-origin":ORIGIN,"access-control-allow-credentials":"true","access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"authorization, content-type, range","cache-control":"no-store"}
+    def handle(route):
+        nonlocal authenticated,executed,ticket_count
+        req=route.request
+        path=req.url[len(GATEWAY):].split("?")[0]; method=req.method
+        if method=="OPTIONS":
+            route.fulfill(status=204,headers=cors);return
+        body=req.post_data_json if method=="POST" and req.post_data else None
+        requests.append((method,path,body))
+        def respond(v,status=200):route.fulfill(status=status,headers={**cors,"content-type":"application/json"},body=json.dumps(v))
+        if path=="/auth/refresh":
+            if not authenticated:respond({"error":{"code":"SESSION_REQUIRED","message":"Sign in"}},401)
+            else:respond({"access_token":"fixture-token","token_expires_at":now+900})
+        elif path=="/auth/session":
+            if body=={"access_code":"browser-fixture"}:
+                authenticated=True;respond({"access_token":"fixture-token","token_expires_at":now+900})
+            else:respond({"error":{"code":"INVALID_ACCESS","message":"Invalid"}},401)
+        elif path=="/auth/logout":
+            authenticated=False;respond({"logged_out":True})
+        elif path=="/gateway/playback":
+            assert "ticket=fixture" in req.url
+            header=req.headers.get("range","")
+            if header.startswith("bytes="):
+                start=int(header[6:].split("-")[0] or 0);endstr=header.split("-")[1];end=min(int(endstr) if endstr else len(wav)-1,len(wav)-1)
+                route.fulfill(status=206,headers={**cors,"content-type":"audio/wav","accept-ranges":"bytes","content-range":f"bytes {start}-{end}/{len(wav)}"},body=wav[start:end+1])
+            else:route.fulfill(status=200,headers={**cors,"content-type":"audio/wav","accept-ranges":"bytes"},body=wav)
+        elif not authenticated or req.headers.get("authorization")!="Bearer fixture-token":
+            respond({"error":{"code":"SESSION_REQUIRED","message":"Sign in"}},401)
+        elif path=="/auth/me":respond({"project_id":"fixture-project"})
+        elif path=="/v1/capabilities":respond({"processing_window_open":True,"tool_contract":{"tools":[{"tool_id":"whataboutit.audio-enhancement","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.highlight-selection","enabled":False}]}})
+        elif path=="/v1/conversations":
+            assert set(body)=={"message","context","idempotency_key"}
+            respond({"id":TID,"conversation_id":CID,"status":"queued"},202)
+        elif path==f"/v1/conversations/{CID}/turns/{TID}":respond({"id":TID,"status":"succeeded","message":"Fixture production plan — no live model inference.","plan_hash":HASH,"plan":{"summary":"Improve audio","actions":[{"tool_id":"whataboutit.audio-enhancement","estimated_usd":.01}],"missing_inputs":[],"estimated_usd":.01}})
+        elif path.endswith("/approve"):
+            assert body["plan_hash"]==HASH and body["max_usd"]==.01
+            respond({"id":EID,"status":"approved"},201)
+        elif path.endswith("/execute"):
+            assert body=={"execution_id":EID};executed=True;respond({"id":EID,"status":"queued"},202)
+        elif path==f"/v1/executions/{EID}":
+            if not executed:respond({"id":EID,"status":"approved"})
+            else:respond({"id":EID,"status":"succeeded","message":"Fixture execution receipt","progress":{"completed_actions":1,"total_actions":1},"actions":[{"child_kind":"job","child_id":JID,"status":"succeeded"}]})
+        elif path==f"/v1/jobs/{JID}":respond({"id":JID,"status":"succeeded","operation":"audio-enhancement"})
+        elif path==f"/v1/jobs/{JID}/artifacts/result":respond({"summary":"Fixture audio"})
+        elif path=="/gateway/playback-ticket":
+            assert body=={"path":f"/v1/jobs/{JID}/artifacts/media"}
+            ticket_count+=1;respond({"url":GATEWAY+"/gateway/playback?ticket=fixture"+str(ticket_count),"expires_at":int(time.time())+120,"range_supported":True})
+        else:respond({"error":{"code":"NOT_FOUND","message":"Fixture route not found"}},404)
+    page.route(GATEWAY+"/**",handle)
+    page.goto(ORIGIN+"/?live")
+    expect(page.get_by_label("Access code")).to_be_visible()
+    page.get_by_label("Access code").fill("wrong")
+    page.get_by_role("button",name="Enter studio").click()
+    expect(page.get_by_role("alert")).to_contain_text("invalid, expired or revoked")
+    page.get_by_label("Access code").fill("browser-fixture")
+    page.get_by_role("button",name="Enter studio").click()
+    expect(page.get_by_text("Connected to your studio.")).to_be_visible()
+    expect(page.locator("#composer")).to_be_visible()
+    page.screenshot(path=str(OUT/("mobile" if mobile else "desktop"))+"-assistant-fixture.png",full_page=True)
+    page.locator("#prompt").fill("Clean up my audio")
+    page.locator("#send").click()
+    expect(page.get_by_role("button",name="Approve & start")).to_be_visible()
+    page.get_by_role("button",name="Approve & start").click()
+    expect(page.get_by_text("Fixture execution receipt")).to_be_visible()
+    page.get_by_role("button",name="Play / refresh playback").click()
+    page.wait_for_function("document.querySelector('audio')?.readyState >= 1",timeout=15000)
+    assert page.locator("audio").evaluate("(a) => a.duration")>1
+    page.get_by_role("button",name="Play / refresh playback").click()
+    page.wait_for_function("document.querySelector('audio')?.src.includes('fixture2')")
+    page.get_by_role("button",name="Open download").click()
+    expect(page.get_by_role("link",name="Open authorized download (expires shortly)")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    assert not errors,errors
+    page.screenshot(path=str(OUT/("mobile" if mobile else "desktop"))+"-playback-fixture.png",full_page=True)
+    if mobile:page.locator("#menu").click()
+    page.get_by_role("button",name="Log out").click()
+    expect(page.get_by_label("Access code")).to_be_visible()
+    assert page.evaluate("localStorage.length===0 && sessionStorage.length===0")
+    assert not page.locator("audio").count()
+    assert any(p=="/auth/logout" for _,p,_ in requests)
+    context.close()
+    print(("Mobile" if mobile else "Desktop")+" layout, mock auth, approval, audio decoding, ticket refresh, logout: PASS (fixture only)")
+
+try:
+    with sync_playwright() as p:
+        browser=p.chromium.launch(headless=True)
+        verify(browser,False);verify(browser,True)
+        browser.close()
+finally:server.shutdown()
