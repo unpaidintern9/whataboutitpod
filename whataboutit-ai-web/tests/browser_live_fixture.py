@@ -1,5 +1,5 @@
 """Credential-free browser acceptance fixture, NOT live inference or real gateway playback."""
-import json, os, sys, io, wave, math, struct, threading, time
+import json, os, sys, io, wave, math, struct, threading, time, hashlib
 from pathlib import Path
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -12,6 +12,8 @@ server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,dire
 threading.Thread(target=server.serve_forever,daemon=True).start()
 ORIGIN=f"http://127.0.0.1:{server.server_port}"
 GATEWAY="https://whataboutit-ai-gateway.whataboutit-collab.workers.dev"
+BACKEND="https://whataboutit-ai.whataboutit-collab.workers.dev"
+UPLOAD="ffffffff-ffff-ffff-ffff-ffffffffffff"
 CID,TID,EID="a"*32,"b"*32,"c"*32
 JID="dddddddd-dddd-dddd-dddd-dddddddddddd"
 HASH="e"*64
@@ -21,11 +23,12 @@ with wave.open(buf,"wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000)
     w.writeframes(b"".join(struct.pack("<h",int(1000*math.sin(i/20))) for i in range(32000)))
 wav=buf.getvalue()
+sha=hashlib.sha256(wav).hexdigest()
 
 def verify(browser,mobile):
     context=browser.new_context(viewport={"width":390,"height":844} if mobile else {"width":1440,"height":960},is_mobile=mobile,has_touch=mobile,device_scale_factor=1)
     page=context.new_page()
-    requests=[]; errors=[]; authenticated=False; executed=False; ticket_count=0
+    requests=[]; errors=[]; authenticated=False; executed=False; ticket_count=0; uploaded=False
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.on("dialog",lambda d:d.accept())
     cors={"access-control-allow-origin":ORIGIN,"access-control-allow-credentials":"true","access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"authorization, content-type, range","cache-control":"no-store"}
@@ -58,8 +61,19 @@ def verify(browser,mobile):
             respond({"error":{"code":"SESSION_REQUIRED","message":"Sign in"}},401)
         elif path=="/auth/me":respond({"project_id":"fixture-project"})
         elif path=="/v1/capabilities":respond({"processing_window_open":True,"tool_contract":{"tools":[{"tool_id":"whataboutit.audio-enhancement","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.highlight-selection","enabled":False}]}})
+        elif path=="/v1/media/uploads":
+            assert body=={"bytes":len(wav),"sha256":sha}
+            respond({"id":UPLOAD,"part_bytes":8388608,"status":"uploading"},201)
+        elif path==f"/v1/media/uploads/{UPLOAD}":respond({"id":UPLOAD,"bytes":len(wav),"status":"uploading","parts":[],"integrity":{"expected_sha256":sha}})
+        elif path=="/gateway/upload-ticket":
+            assert body=={"upload_id":UPLOAD,"part_number":1}
+            respond({"url":BACKEND+f"/v1/media/uploads/{UPLOAD}/parts/1","method":"PUT","authorization":"Bearer fixture-delegation","expected_bytes":len(wav)})
+        elif path==f"/v1/media/uploads/{UPLOAD}/complete":
+            assert uploaded
+            respond({"id":UPLOAD,"bytes":len(wav),"key":"ingest/fixture/original","revision":"fixture-revision","sha256":sha,"readback_verified":True})
         elif path=="/v1/conversations":
             assert set(body)=={"message","context","idempotency_key"}
+            assert body["context"]["project"]["audio_upload_ids"]==[UPLOAD]
             respond({"id":TID,"conversation_id":CID,"status":"queued"},202)
         elif path==f"/v1/conversations/{CID}/turns/{TID}":respond({"id":TID,"status":"succeeded","message":"Fixture production plan — no live model inference.","plan_hash":HASH,"plan":{"summary":"Improve audio","actions":[{"tool_id":"whataboutit.audio-enhancement","estimated_usd":.01}],"missing_inputs":[],"estimated_usd":.01}})
         elif path.endswith("/approve"):
@@ -76,7 +90,18 @@ def verify(browser,mobile):
             assert body=={"path":f"/v1/jobs/{JID}/artifacts/media"}
             ticket_count+=1;respond({"url":GATEWAY+"/gateway/playback?ticket=fixture"+str(ticket_count),"expires_at":int(time.time())+120,"range_supported":True})
         else:respond({"error":{"code":"NOT_FOUND","message":"Fixture route not found"}},404)
+    def handle_part(route):
+        nonlocal uploaded
+        req=route.request
+        headers={**cors,"access-control-allow-methods":"PUT, OPTIONS"}
+        if req.method=="OPTIONS":route.fulfill(status=204,headers=headers);return
+        assert req.url==BACKEND+f"/v1/media/uploads/{UPLOAD}/parts/1" and req.method=="PUT"
+        assert req.headers.get("authorization")=="Bearer fixture-delegation"
+        assert req.post_data_buffer==wav
+        uploaded=True
+        route.fulfill(status=200,headers={**headers,"content-type":"application/json"},body=json.dumps({"etag":"fixture"}))
     page.route(GATEWAY+"/**",handle)
+    page.route(BACKEND+"/**",handle_part)
     page.goto(ORIGIN+"/?live")
     expect(page.get_by_label("Access code")).to_be_visible()
     page.get_by_label("Access code").fill("wrong")
@@ -87,6 +112,10 @@ def verify(browser,mobile):
     expect(page.get_by_text("Connected to your studio.")).to_be_visible()
     expect(page.locator("#composer")).to_be_visible()
     page.screenshot(path=str(OUT/("mobile" if mobile else "desktop"))+"-assistant-fixture.png",full_page=True)
+    page.locator("#file").set_input_files({"name":"fixture.wav","mimeType":"audio/wav","buffer":wav})
+    page.get_by_role("button",name="Upload recording").click()
+    expect(page.get_by_text("Recording verified by backend.")).to_be_visible(timeout=15000)
+    assert uploaded
     page.locator("#prompt").fill("Clean up my audio")
     page.locator("#send").click()
     expect(page.get_by_role("button",name="Approve & start")).to_be_visible()
@@ -109,7 +138,7 @@ def verify(browser,mobile):
     assert not page.locator("audio").count()
     assert any(p=="/auth/logout" for _,p,_ in requests)
     context.close()
-    print(("Mobile" if mobile else "Desktop")+" layout, mock auth, approval, audio decoding, ticket refresh, logout: PASS (fixture only)")
+    print(("Mobile" if mobile else "Desktop")+" layout, mock auth, multipart upload, approval, audio decoding, ticket refresh, logout: PASS (fixture only)")
 
 try:
     with sync_playwright() as p:
