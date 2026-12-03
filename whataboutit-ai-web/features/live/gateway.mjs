@@ -25,7 +25,8 @@ export class Gateway{
  async refresh(){if(!this.#refresh){const g=this.#generation;this.#refresh=this.#call('/auth/refresh',{method:'POST',body:{}}).then(v=>{if(g!==this.#generation)throw Error('Session ended');this.#set(v);return v;}).finally(()=>{this.#refresh=null;});}return this.#refresh;}
  async restore(){const g=this.#generation;try{await this.refresh();if(g!==this.#generation)return null;return await this.request('/auth/me');}catch{if(g===this.#generation)this.#clear();return null;}}
  async logout(){const request=this.#call('/auth/logout',{method:'POST',body:{}});this.#clear();return request;}
- async request(path,options={}){if(this.#expires-this.now()<60000)await this.refresh();try{return await this.#call(path,options);}catch(e){if(e.status===401){this.#clear();}throw e;}}
+ forget(){this.#clear();}
+ async request(path,options={}){const g=this.#generation;const fence=()=>{if(g!==this.#generation)throw new DOMException('Session ended','AbortError');};try{if(this.#expires-this.now()<60000)await this.refresh();fence();const value=await this.#call(path,options);fence();return value;}catch(e){fence();if(e.status===401)this.#clear();throw e;}}
  capabilities(signal){return this.request('/v1/capabilities',{signal});}
  startTurn(message,context={},conversation,previous,idem=key(),signal){if(typeof message!=='string'||!message.trim()||message.length>4000)throw Error('Enter a message of up to 4,000 characters.');const path=conversation?'/v1/conversations/'+id(conversation)+'/turns':'/v1/conversations';return this.request(path,{method:'POST',body:{message,context,idempotency_key:idem,...(previous?{previous_turn_id:id(previous)}:{})},signal});}
  turn(c,t,signal){return this.request('/v1/conversations/'+id(c)+'/turns/'+id(t),{signal});}
