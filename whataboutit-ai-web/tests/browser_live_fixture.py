@@ -45,12 +45,13 @@ RENDERED_CLIP="aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
 def verify(browser,mobile):
     context=browser.new_context(viewport={"width":390,"height":844} if mobile else {"width":1440,"height":960},is_mobile=mobile,has_touch=mobile,device_scale_factor=1)
     page=context.new_page()
+    history_title='Clean up my audio'; history_archived=False; history_revision=1; history_exists=False; memory_enabled=True; memory_revision=0
     requests=[]; errors=[]; authenticated=False; executed=False; ticket_count=0; uploaded=False; admission_open=False; put_attempts=0; memories=[]; selected_studio=False; tickets={}; engineering=False; episode_spec=None
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.on("dialog",lambda d:d.accept())
     cors={"access-control-allow-origin":ORIGIN,"access-control-allow-credentials":"true","access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"authorization, content-type, range, idempotency-key","cache-control":"no-store"}
     def handle(route):
-        nonlocal authenticated,executed,ticket_count,selected_studio,memories,episode_spec
+        nonlocal authenticated,executed,ticket_count,selected_studio,memories,episode_spec,history_title,history_archived,history_revision,history_exists,memory_enabled,memory_revision
         req=route.request
         path=req.url[len(GATEWAY):].split("?")[0]; method=req.method
         if method=="OPTIONS":
@@ -79,11 +80,32 @@ def verify(browser,mobile):
             else:route.fulfill(status=200,headers={**cors,"content-type":mime,"accept-ranges":"bytes"},body=payload)
         elif not authenticated or req.headers.get("authorization")!="Bearer fixture-token":
             respond({"error":{"code":"SESSION_REQUIRED","message":"Sign in"}},401)
-        elif path=="/auth/me":respond({"project_id":"fixture-project"})
+        elif path=="/auth/me":respond({"project_id":"fixture-project","max_approval_usd":5})
         elif path=="/v1/capabilities":respond({"processing_window_open":admission_open,"production_presets":{"social-reels":{"label":"Social Reels","profile":"vertical-social","width":1080,"height":1920,"fps":30}},"studio_recordings":{"inline_audio_max_seconds":10},"episode_processing":{"active_segment_execution_budget":720,"full_length_benchmark_verified":False},"tool_contract":{"tools":[{"tool_id":"whataboutit.transcription","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.audio-enhancement","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.highlight-selection","enabled":False}]}})
+        elif path=="/v1/conversations" and method=="GET":
+            from urllib.parse import urlparse,parse_qs
+            query=parse_qs(urlparse(req.url).query); archived=query.get("archived",["false"])[0]=="true"; q=query.get("q",[""])[0]
+            record={"id":CID,"title":history_title,"revision":history_revision,"archived":int(history_archived),"project":None,"created_at":"2026-12-03T18:00:00Z","updated_at":"2026-12-03T18:00:00Z"}
+            respond({"conversations":[record] if history_exists and archived==history_archived and (not q or q.lower() in history_title.lower()) else [],"next_cursor":None})
+        elif path==f"/v1/conversations/{CID}/history":
+            respond({"conversation":{"id":CID,"title":history_title,"revision":history_revision,"archived":int(history_archived)},"ordering":"oldest_first","turns":[{"turn_id":TID,"status":"succeeded","user":{"role":"user","content":"Clean up my audio"},"assistant":{"role":"assistant","content":"Fixture production plan — no live model inference."},"context":{"project":{"audio_upload_ids":[UPLOAD]},"attachments":{"audio_upload_ids":[UPLOAD]}},"executions":[{"id":EID,"status":"succeeded"}] if executed else [],"artifacts":[{"child_kind":"job","child_id":JID,"status":"succeeded"}] if executed else [],"memory_sources":[]}],"next_cursor":None})
+        elif path in [f"/v1/conversations/{CID}/rename",f"/v1/conversations/{CID}/archive",f"/v1/conversations/{CID}/restore"]:
+            assert body["expected_revision"]==history_revision
+            if path.endswith("/rename"):history_title=body["title"]
+            elif path.endswith("/archive"):history_archived=True
+            else:history_archived=False
+            history_revision+=1
+            respond({"id":CID,"title":history_title,"revision":history_revision,"archived":int(history_archived)})
+        elif path=="/v1/conversations/memory-settings":
+            if method=="POST":
+                assert body["expected_revision"]==memory_revision
+                memory_enabled=body["historical_enabled"];memory_revision+=1
+            respond({"historical_enabled":int(memory_enabled),"retention_days":None,"revision":memory_revision})
+        elif path=="/v1/conversations/index-status":
+            respond({"conversations":1,"eligible_turns":1,"indexed_turns":1,"chunks":3,"partial_turns":0,"capacity_all_collections":200})
         elif path==f"/v1/conversations/{CID}":respond({"id":CID,"turns":[{"id":TID,"status":"succeeded"}]})
         elif path=="/v1/operating-policy":
-            respond({"engineering_available":engineering,"owner_trial":{"state":"approved","expires_at":"2099-12-09T23:55:00Z","limits":{"aggregate_usd":5,"per_job_usd":.25,"requests_per_day":200,"media_jobs_per_day":20,"max_media_seconds":120,"concurrency":1,"operations":["planning","knowledge","transcription"]},"spent_estimate_usd":.08,"reserved_estimate_usd":0}})
+            respond({"engineering_available":engineering,"owner_trial":{"state":"approved","expires_at":"2099-12-09T23:55:00Z","limits":{"aggregate_usd":5,"per_job_usd":5,"requests_per_day":200,"media_jobs_per_day":20,"max_media_seconds":120,"concurrency":1,"operations":["planning","knowledge","transcription"]},"spent_estimate_usd":.08,"reserved_estimate_usd":0}})
         elif path in ["/v1/studio/episodes","/v1/studio/resolve",f"/v1/studio/episodes/{STUDIO}/manifest"]:
             row={"studio_episode_id":STUDIO,"title":"Fixture studio episode","published_revision":"fixture-revision","recording_date":"2026-11-24","availability":{"original_tracks":2,"available_original_tracks":2,"review_tracks":1},"tracks":[{"asset_id":ASSET,"relative_path":"Audio/fixture.wav","kind":"audio","mime":"audio/wav","bytes":len(wav),"sha256":sha,"revision":"archive-revision","present":True},{"asset_id":"camera-fixture","relative_path":"Cameras/camera.webm","kind":"video","mime":"video/webm","bytes":len(webm),"sha256":video_sha,"revision":"camera-revision","present":True},{"asset_id":"review-fixture","relative_path":"Session/Proxies/program-review.webm","kind":"review","mime":"video/webm","bytes":len(webm),"sha256":video_sha,"revision":"review-revision","present":True}]}
             if path=="/v1/studio/episodes":respond({"episodes":[row],"next_cursor":None,"authorized_episode_count":1})
@@ -105,7 +127,7 @@ def verify(browser,mobile):
             respond({"id":RENDERED_CLIP,"status":"queued"},202)
         elif path==f"/v1/jobs/{RENDERED_CLIP}":respond({"id":RENDERED_CLIP,"status":"succeeded","operation":"production-export"})
         elif path==f"/v1/jobs/{RENDERED_CLIP}/artifacts/result":
-            respond({"result":{"requested_duration_seconds":4,"production":{"width":1080,"height":1920},"media":{"url":f"/v1/jobs/{RENDERED_CLIP}/artifacts/media","content_type":"video/webm","readback_verified":True}}})
+            respond({"result":{"requested_duration_seconds":4,"output_duration_seconds":4,"production":{"width":1080,"height":1920},"effective_configuration":{"revision":"fixture","production":{"width":1080,"height":1920,"profile":"vertical-social","editing":{"remove_fillers":False,"reduce_silence":False}}},"audio_quality_acceptance":{"status":"VERIFIED_LIVE","actual_integrated_lufs":-19.13,"actual_true_peak_dbtp":-1.46,"clipped_samples":0,"owner_approved":False},"editing":{"removed":[],"removed_duration_ticks":0},"media":{"url":f"/v1/jobs/{RENDERED_CLIP}/artifacts/media","content_type":"video/webm","readback_verified":True}}})
         elif path==f"/v1/studio/episodes/{STUDIO}/production-admission":
             respond({"admissions":[]})
         elif path==f"/v1/studio/episodes/{STUDIO}/sources":
@@ -164,16 +186,17 @@ def verify(browser,mobile):
             assert uploaded
             respond({"id":UPLOAD,"bytes":len(wav),"key":"ingest/fixture/original","revision":"fixture-revision","sha256":sha,"readback_verified":True})
         elif path=="/v1/conversations":
+            history_exists=True
             assert set(body)=={"message","context","idempotency_key"}
             assert body["context"]["project"]["audio_upload_ids"]==[UPLOAD]
             assert body["context"]["project"]["studio_episode_id"] is None
             respond({"id":TID,"conversation_id":CID,"status":"queued"},202)
         elif path==f"/v1/conversations/{CID}/turns":
-            assert body["previous_turn_id"]==TID and body["context"]["project"]=={}
+            assert body["previous_turn_id"]==TID and "project" not in body["context"]
             respond({"id":TID,"conversation_id":CID,"status":"queued"},202)
-        elif path==f"/v1/conversations/{CID}/turns/{TID}":respond({"id":TID,"status":"succeeded","message":"Fixture production plan — no live model inference.","plan_hash":HASH,"plan":{"summary":"Improve audio","actions":[{"tool_id":"whataboutit.audio-enhancement","estimated_usd":.01}],"missing_inputs":[],"estimated_usd":.01}})
+        elif path==f"/v1/conversations/{CID}/turns/{TID}":respond({"id":TID,"status":"succeeded","message":"Fixture production plan — no live model inference.","plan_hash":HASH,"plan":{"summary":"Improve audio","actions":[{"tool_id":"whataboutit.audio-enhancement","estimated_usd":.50}],"missing_inputs":[],"estimated_usd":.50}})
         elif path.endswith("/approve"):
-            assert body["plan_hash"]==HASH and body["max_usd"]==.01
+            assert body["plan_hash"]==HASH and body["max_usd"]==.50
             respond({"id":EID,"status":"approved"},201)
         elif path.endswith("/execute"):
             assert body=={"execution_id":EID};executed=True;respond({"id":EID,"status":"queued"},202)
@@ -213,7 +236,7 @@ def verify(browser,mobile):
     page.locator("#prompt").fill("Draft survives closed admission")
     page.locator("#prompt").press("Enter")
     assert page.locator("#prompt").input_value()=="Draft survives closed admission"
-    assert not any(p=="/v1/conversations" for _,p,_ in requests)
+    assert not any(p=="/v1/conversations" and method=="POST" for method,p,_ in requests)
     admission_open=True
     page.get_by_role("button",name="Refresh availability").click()
     expect(page.locator(".pill")).to_have_text("Live studio")
@@ -250,7 +273,7 @@ def verify(browser,mobile):
     expect(page.locator("#send")).to_be_enabled()
     page.locator("#prompt").press("Shift+Enter")
     assert page.locator("#prompt").input_value()=="Clean up my audio\n"
-    assert not any(p=="/v1/conversations" for _,p,_ in requests)
+    assert not any(p=="/v1/conversations" and method=="POST" for method,p,_ in requests)
     page.locator("#prompt").press("Enter")
     expect(page.get_by_role("button",name="Approve & start")).to_be_visible()
     assert page.locator("#messages .assistant .inline-plan").count()==1
@@ -296,13 +319,29 @@ def verify(browser,mobile):
     if mobile:page.locator("#menu").click()
     page.locator(".history-sidebar").get_by_role("button",name="Clean up my audio",exact=True).click()
     expect(page.locator("#chat-context")).to_have_text("Continuing previous project")
+    expect(page.get_by_text("Previous results (2)",exact=True)).to_be_visible()
     expect(page.locator("#messages .user")).to_contain_text("Clean up my audio")
     page.locator("#prompt").fill("Continue this project")
     page.locator("#prompt").press("Enter")
     expect(page.get_by_role("button",name="Approve & start")).to_be_visible()
     assert sum(p.endswith("/approve") for _,p,_ in requests)==1
-    # New chat must not silently reuse selected attachments; verified files remain reattachable.
     if mobile:page.locator("#menu").click()
+    page.get_by_label("Search saved chats").fill("nothing")
+    page.get_by_role("button",name="Search chats",exact=True).click()
+    expect(page.get_by_text("No matching saved conversations.")).to_be_visible()
+    page.get_by_label("Search saved chats").fill("")
+    page.get_by_role("button",name="Search chats",exact=True).click()
+    expect(page.locator(".history-sidebar").get_by_role("button",name="Clean up my audio",exact=True)).to_be_visible()
+    page.locator(".history-options summary").first.click()
+    page.get_by_role("button",name="Archive chat",exact=True).click()
+    page.get_by_role("button",name="Archived chats",exact=True).click()
+    expect(page.locator(".history-sidebar").get_by_role("button",name="Clean up my audio",exact=True)).to_be_visible()
+    page.locator(".history-options summary").first.click()
+    page.get_by_role("button",name="Restore chat",exact=True).click()
+    page.get_by_role("button",name="Back to recent chats",exact=True).click()
+    expect(page.locator(".history-sidebar").get_by_role("button",name="Clean up my audio",exact=True)).to_be_visible()
+    # New chat must not silently reuse selected attachments; verified files remain reattachable.
+    if mobile and not page.get_by_role("button",name="New chat",exact=False).is_visible():page.locator("#menu").click()
     page.get_by_role("button",name="New chat",exact=False).click()
     expect(page.locator("#attachment .upload-card")).to_have_count(0)
     if mobile:page.locator("#menu").click()
@@ -396,6 +435,10 @@ def verify(browser,mobile):
     assert not any(p=="/v1/production-exports" for _,p,_ in requests)
     editor.get_by_role("button",name="Render selected passage").click()
     expect(editor.get_by_role("heading",name="Your video")).to_be_visible()
+    expect(editor.get_by_text("Editing & quality details",exact=True)).to_be_visible()
+    editor.get_by_text("Editing & quality details",exact=True).click()
+    expect(editor.get_by_text("Measured final audio",exact=True)).to_be_visible()
+    expect(editor.get_by_text("-19.13 LUFS · -1.46 dBTP · 0 clipped samples",exact=True)).to_be_visible()
     editor.get_by_role("button",name="Open rendered passage").click()
     expect(editor.get_by_role("heading",name="Your video")).to_be_visible()
     assert sum(p=="/v1/production-exports" and method=="POST" for method,p,_ in requests)==1
@@ -407,6 +450,11 @@ def verify(browser,mobile):
     if mobile:page.locator("#menu").click()
     page.get_by_role("button",name="Settings",exact=True).click()
     expect(page.get_by_text("$4.92 remaining of $5.00")).to_be_visible()
+    page.get_by_text("Conversation memory",exact=True).click()
+    expect(page.get_by_text("1 indexed of 1 eligible turns")).to_be_visible()
+    page.get_by_label("Use relevant past conversations").uncheck()
+    page.get_by_role("button",name="Save memory settings",exact=True).click()
+    expect(page.get_by_label("Use relevant past conversations")).not_to_be_checked()
     expect(page.get_by_text("No saved preferences yet.")).to_be_visible()
     page.get_by_text("Privacy & device history",exact=True).click()
     page.get_by_label("Remember references on this device").check()
