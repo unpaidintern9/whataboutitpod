@@ -8,7 +8,7 @@ export function producerKind(v){const i=v?.producer_intent?.intent;return Object
 export function proposalEligible(v){
  const p=v?.plan,i=producerKind(v);
  if(!obj(p)||!Array.isArray(p.actions)||!p.actions.length||!sha.test(v.plan_hash??'')||!num(p.estimated_usd))return false;
- if(v.execution_status!==undefined&&!['awaiting_approval','proposal_ready'].includes(v.execution_status))return false;
+ if(v.execution_status!==undefined&&v.execution_status!=='awaiting_approval')return false;
  if(p.authorization==='discussion_only_never_execution'||p.authorization==='no_processing_proposed'||p.authorization==='read_only_studio_discovery')return false;
  if(v.producer_intent!=null&&i!=='production'&&i!=='revision')return false;
  return p.actions.every(x=>obj(x)&&typeof x.tool_id==='string');
