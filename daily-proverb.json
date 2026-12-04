@@ -1,21 +1,12 @@
 {
-  "dateKey": "2026-12-03",
-  "chapter": 3,
-  "verse": 5,
-  "reference": "Proverbs 3:5",
+  "dateKey": "2026-12-04",
+  "chapter": 4,
+  "verse": 23,
+  "reference": "Proverbs 4:23",
   "version": "NLT",
-  "text": "Trust in the Lord with all your heart; do not depend on your own understanding.",
+  "text": "Guard your heart above all else, for it determines the course of your life.",
   "source": "https://api.nlt.to/",
   "upcoming": [
-    {
-      "dateKey": "2026-12-04",
-      "chapter": 4,
-      "verse": 23,
-      "reference": "Proverbs 4:23",
-      "version": "NLT",
-      "text": "Guard your heart above all else, for it determines the course of your life.",
-      "source": "https://api.nlt.to/"
-    },
     {
       "dateKey": "2026-12-05",
       "chapter": 5,
@@ -23,6 +14,15 @@
       "reference": "Proverbs 5:21",
       "version": "NLT",
       "text": "For the Lord sees clearly what a man does, examining every path he takes.",
+      "source": "https://api.nlt.to/"
+    },
+    {
+      "dateKey": "2026-12-06",
+      "chapter": 6,
+      "verse": 23,
+      "reference": "Proverbs 6:23",
+      "version": "NLT",
+      "text": "For their command is a lamp and their instruction a light; their corrective discipline is the way to life.",
       "source": "https://api.nlt.to/"
     }
   ]
