@@ -334,10 +334,13 @@ def verify(browser,mobile):
     expect(page.locator(".history-sidebar").get_by_role("button",name="Clean up my audio",exact=True)).to_be_visible()
     page.locator(".history-options summary").first.click()
     page.get_by_role("button",name="Archive chat",exact=True).click()
+    expect(page.locator("#chat-context")).to_have_text("Private studio")
+    if mobile:page.locator("#menu").click()
     page.get_by_role("button",name="Archived chats",exact=True).click()
     expect(page.locator(".history-sidebar").get_by_role("button",name="Clean up my audio",exact=True)).to_be_visible()
     page.locator(".history-options summary").first.click()
     page.get_by_role("button",name="Restore chat",exact=True).click()
+    expect(page.get_by_text("No archived conversations.")).to_be_visible()
     page.get_by_role("button",name="Back to recent chats",exact=True).click()
     expect(page.locator(".history-sidebar").get_by_role("button",name="Clean up my audio",exact=True)).to_be_visible()
     # New chat must not silently reuse selected attachments; verified files remain reattachable.
