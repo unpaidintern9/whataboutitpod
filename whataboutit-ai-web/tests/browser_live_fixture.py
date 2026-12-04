@@ -83,7 +83,7 @@ def verify(browser,mobile):
         elif not authenticated or req.headers.get("authorization")!="Bearer fixture-token":
             respond({"error":{"code":"SESSION_REQUIRED","message":"Sign in"}},401)
         elif path=="/auth/me":respond({"project_id":"fixture-project","max_approval_usd":5})
-        elif path=="/v1/capabilities":respond({"processing_window_open":admission_open,"production_presets":{"social-reels":{"label":"Social Reels","profile":"vertical-social","width":1080,"height":1920,"fps":30}},"studio_recordings":{"inline_audio_max_seconds":10},"episode_processing":{"active_segment_execution_budget":720,"full_length_benchmark_verified":False},"tool_contract":{"tools":[{"tool_id":"whataboutit.transcription","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.audio-enhancement","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.highlight-selection","enabled":False}]}})
+        elif path=="/v1/capabilities":respond({"processing_window_open":admission_open,"camera_direction":{"status":"PARTIAL","policy_revision":"conversation-v2","wide_styles":["balanced","more","speaker-focus"]},"representative_production":{"normalized_finalization_max_source_seconds":120},"production_presets":{"social-reels":{"label":"Social Reels","profile":"vertical-social","width":1080,"height":1920,"fps":30}},"studio_recordings":{"inline_audio_max_seconds":10},"episode_processing":{"active_segment_execution_budget":720,"full_length_benchmark_verified":False},"tool_contract":{"tools":[{"tool_id":"whataboutit.transcription","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.audio-enhancement","enabled":True,"available":True,"assistant_execution_available":True},{"tool_id":"whataboutit.highlight-selection","enabled":False}]}})
         elif path=="/v1/conversations" and method=="GET":
             from urllib.parse import urlparse,parse_qs
             query=parse_qs(urlparse(req.url).query); archived=query.get("archived",["false"])[0]=="true"; q=query.get("q",[""])[0]
@@ -111,6 +111,16 @@ def verify(browser,mobile):
         elif path=="/v1/conversations/index-status":
             respond({"conversations":1,"eligible_turns":1,"indexed_turns":1,"chunks":3,"partial_turns":0,"opted_out_turns":sum(1 for x in producer_turns if x.get("fixture_opted_out")),"capacity_all_collections":2000})
         elif path==f"/v1/conversations/{CID}":respond({"id":CID,"turns":[{"id":TID,"status":"succeeded"}]})
+        elif path=="/v1/studio/editing-contract":
+            respond({"schema_version":"whataboutit.studio-editing.v1","canonical_production_contract":"whataboutit.production-plan.v1","timebase":{"numerator":1,"denominator":90000},"local_execution":{"status":"CONTRACT_ONLY_DESKTOP_ACCEPTANCE_REQUIRED","model_filesystem_access":False,"shell_access":False,"originals":"immutable"},"cloud_execution":{"status":"PARTIAL"},"operations":["keep","cut","camera","caption","microphone-gain","brightness"],"layout_status":"Desktop acceptance required."})
+        elif path==f"/v1/jobs/{RENDERED_CLIP}/checkpoints":
+            from urllib.parse import urlparse,parse_qs
+            q=parse_qs(urlparse(req.url).query)
+            assert q.get("limit")==["16"]
+            if not q.get("cursor"):respond({"id":RENDERED_CLIP,"checkpoints":[{"stage":"production-caption-audit","sha256":TRANSCRIPT_SHA,"etag":"fixture-etag-1","artifacts":[]}],"next_cursor":"opaque+cursor="})
+            else:
+                assert q.get("cursor")==["opaque+cursor="]
+                respond({"id":RENDERED_CLIP,"checkpoints":[{"stage":"production-assembly","sha256":video_sha,"etag":"fixture-etag-2","artifacts":[{}]}],"next_cursor":None})
         elif path=="/v1/operating-policy":
             respond({"engineering_available":engineering,"owner_trial":{"state":"approved","expires_at":"2099-12-09T23:55:00Z","limits":{"aggregate_usd":5,"per_job_usd":5,"requests_per_day":200,"media_jobs_per_day":20,"max_media_seconds":120,"concurrency":1,"operations":["planning","knowledge","transcription"]},"spent_estimate_usd":.08,"reserved_estimate_usd":0}})
         elif path in ["/v1/studio/episodes","/v1/studio/resolve",f"/v1/studio/episodes/{STUDIO}/manifest"]:
@@ -134,7 +144,7 @@ def verify(browser,mobile):
             respond({"id":RENDERED_CLIP,"status":"queued"},202)
         elif path==f"/v1/jobs/{RENDERED_CLIP}":respond({"id":RENDERED_CLIP,"status":"succeeded","operation":"production-export"})
         elif path==f"/v1/jobs/{RENDERED_CLIP}/artifacts/result":
-            respond({"result":{"requested_duration_seconds":4,"output_duration_seconds":4,"production":{"width":1080,"height":1920},"effective_configuration":{"revision":"fixture","production":{"width":1080,"height":1920,"profile":"vertical-social","editing":{"remove_fillers":False,"reduce_silence":False}}},"audio_quality_acceptance":{"status":"VERIFIED_LIVE","actual_integrated_lufs":-19.13,"actual_true_peak_dbtp":-1.46,"clipped_samples":0,"owner_approved":False},"editing":{"removed":[],"removed_duration_ticks":0},"media":{"url":f"/v1/jobs/{RENDERED_CLIP}/artifacts/media","content_type":"video/webm","readback_verified":True}}})
+            respond({"result":{"requested_duration_seconds":4,"output_duration_seconds":4,"production":{"width":1080,"height":1920},"effective_configuration":{"revision":"fixture","production":{"width":1080,"height":1920,"profile":"vertical-social","direction":{"policy_revision":"conversation-v2","wide_preference":"more","semantic_context":True,"minimum_shot_seconds":3.5,"maximum_cuts_per_minute":8,"allow_reactions":False},"editing":{"remove_fillers":False,"reduce_silence":False}}},"edited_camera_timeline":[{"start_ticks":0,"end_ticks":360000,"camera_id":"camera-wide","shot_type":"wide","reason":"source-supported-overlap"}],"conversation_direction_context":{"schema_version":1,"status":"PARTIAL","owner_approved":False,"cues":[{"kind":"payoff","start_ticks":90000,"end_ticks":180000,"exact_quote":"The fixture payoff.","interpretation":"Text cue only.","reaction_authorized":False}]},"captions":[{"start_ticks":0,"end_ticks":90000,"text":"Actual caption."}],"caption_quality":[{"accepted_intervals":[{}],"rejected_intervals":[]}],"audio_quality_acceptance":{"status":"VERIFIED_LIVE","actual_integrated_lufs":-19.13,"actual_true_peak_dbtp":-1.46,"clipped_samples":0,"owner_approved":False},"editing":{"removed":[],"removed_duration_ticks":0},"media":{"url":f"/v1/jobs/{RENDERED_CLIP}/artifacts/media","content_type":"video/webm","readback_verified":True}}})
         elif path==f"/v1/studio/episodes/{STUDIO}/production-admission":
             respond({"admissions":[]})
         elif path==f"/v1/studio/episodes/{STUDIO}/sources":
@@ -208,10 +218,16 @@ def verify(browser,mobile):
                 span={"start_id":"w1","end_id":"w5","start_ticks":90000,"end_ticks":540000,"exact_quote":"I thought the microphone was off. It was not."}
                 setup={"start_id":"w1","end_id":"w3","start_ticks":90000,"end_ticks":360000,"exact_quote":"I thought the microphone was off."}
                 payoff={"start_id":"w4","end_id":"w5","start_ticks":360000,"end_ticks":540000,"exact_quote":"It was not."}
-                base.update({"message":"The unexpected reveal creates a funny contrast.","producer_intent":{"intent":"episode-question","goal":"funny","revision_fields":[],"reference_id":None,"studio_episode_id":STUDIO},"episode_evidence":{"source_revision":"fixture-transcript-r1","source_artifact_sha256":TRANSCRIPT_SHA,"findings":[{**span,"kind":"story","title":"The microphone reveal","reasoning":"The setup creates an expectation before the payoff reverses it.","setup":setup,"payoff":payoff,"uncertainty":"Transcript interpretation only; delivery not assessed.","component_validation_errors":[],"quality_status":"EDITORIAL_REVIEW_REQUIRED","owner_approved":False}],"rejected_findings":[{"title":"Unverified second idea","reason":"Missing source interval"}],"semantic_quality":"PARTIAL","original_transcript_reused":True,"new_whisper_calls":0,"media_jobs_executed":0},"answer_model_usage":{"prompt_tokens":100,"completion_tokens":30,"total_tokens":130}})
+                base.update({"message":"The unexpected reveal creates a funny contrast.","producer_intent":{"intent":"episode-question","goal":"funny","revision_fields":[],"reference_id":None,"studio_episode_id":STUDIO},"episode_evidence":{"source_revision":"fixture-transcript-r1","source_artifact_sha256":TRANSCRIPT_SHA,"findings":[{**span,"kind":"story","title":"The microphone reveal","reasoning":"The setup creates an expectation before the payoff reverses it.","setup":setup,"payoff":payoff,"uncertainty":"Transcript interpretation only; delivery not assessed.","component_validation_errors":[],"quality_status":"EDITORIAL_REVIEW_REQUIRED","owner_approved":False}],"rejected_findings":[{"title":"Unverified second idea","reason":"Missing source interval"}],"relationships":[{"kind":"story-continuation","a":span,"b":{"start_id":"w6","end_id":"w8","start_ticks":630000,"end_ticks":900000,"exact_quote":"The conversation continued."},"reasoning":"These passages continue the same story.","uncertainty":"Not an independently verified cause.","status":"EDITORIAL_REVIEW_REQUIRED","owner_approved":False,"reaction_cue_authorized":False}],"semantic_quality":"PARTIAL","original_transcript_reused":True,"new_whisper_calls":0,"media_jobs_executed":0},"answer_model_usage":{"prompt_tokens":100,"completion_tokens":30,"total_tokens":130}})
             elif text=="Show my previous edit":
                 artifact={"url":f"/v1/jobs/{RENDERED_CLIP}/artifacts/media","key":f"jobs/{RENDERED_CLIP}/media","bytes":len(webm),"sha256":video_sha,"content_type":"video/webm"}
                 base.update({"message":"Here is the requested completed edit.","producer_intent":{"intent":"artifact-retrieval","goal":"best","revision_fields":[],"reference_id":"fixture-edit","studio_episode_id":STUDIO},"resolved_artifacts":[{"job_id":RENDERED_CLIP,"duration_seconds":1,"artifact":artifact,"quality_status":"EDITORIAL_REVIEW_REQUIRED","owner_approved":False},{"job_id":JID,"duration_seconds":2,"artifact":{**artifact,"url":"https://example.invalid/unapproved"},"quality_status":"EDITORIAL_REVIEW_REQUIRED","owner_approved":False}]})
+            elif text=="Explain option two":
+                base.update({"message":"Here is the earlier second idea.","producer_intent":{"intent":"conversation","goal":"best","revision_fields":[]},"discussion_selection":{"source_turn_id":producer_turns[0]["turn_id"],"ordinal":2,"text":"A previously suggested discussion idea.","trust":"Earlier suggestion, not permission"}})
+            elif text=="Why did this reel switch cameras?":
+                base.update({"message":"The saved timeline suggests a wide shot, not independent speaker verification.","producer_intent":{"intent":"production-advice","goal":"best","revision_fields":[]}})
+            elif text=="Always make my clips 1000 seconds":
+                base.update({"message":"That standing duration is unsupported.","producer_intent":{"intent":"preference","goal":"best","revision_fields":[]},"memory_update":{"kind":"preference_not_saved","approved":False,"message":"Saved preferences were not changed.","error_code":"UNSUPPORTED_STANDING_DURATION"}})
             elif text=="Which recording should I choose?":
                 base.update({"message":"Which episode or earlier clip do you mean?","producer_intent":{"intent":"clarification","goal":"best","revision_fields":[],"reference_id":None,"studio_episode_id":None},"execution_status":"clarification_required"})
             elif text=="Make another version of this edit: smaller captions":
@@ -480,6 +496,17 @@ def verify(browser,mobile):
     editor.get_by_text("Editing & quality details",exact=True).click()
     expect(editor.get_by_text("Measured final audio",exact=True)).to_be_visible()
     expect(editor.get_by_text("-19.13 LUFS · -1.46 dBTP · 0 clipped samples",exact=True)).to_be_visible()
+    editor.get_by_text("Camera & caption evidence",exact=True).click()
+    editor.get_by_text("Effective camera direction",exact=True).click()
+    expect(editor.get_by_text("Composition: more",exact=True)).to_be_visible()
+    editor.get_by_text("Dialogue timing cues (1)",exact=True).click()
+    expect(editor.get_by_text("The fixture payoff.",exact=True)).to_be_visible()
+    editor.get_by_text("Caption evidence",exact=True).click()
+    expect(editor.get_by_text("1 valid output cues · 0 exact duplicate interval/text entries",exact=True)).to_be_visible()
+    editor.get_by_text("Processing checkpoints",exact=True).click()
+    expect(editor.get_by_text("1 valid checkpoint receipts loaded · more pages available.",exact=True)).to_be_visible()
+    editor.get_by_role("button",name="Load more checkpoints").click()
+    expect(editor.get_by_text("2 valid checkpoint receipts loaded · last page reached.",exact=True)).to_be_visible()
     editor.get_by_role("button",name="Open rendered passage").click()
     expect(editor.get_by_role("heading",name="Your video")).to_be_visible()
     assert sum(p=="/v1/production-exports" and method=="POST" for method,p,_ in requests)==1
@@ -488,6 +515,22 @@ def verify(browser,mobile):
     page.screenshot(path=str(OUT/("mobile" if mobile else "desktop"))+"-studio-production-fixture.png",full_page=True)
     page.get_by_role("button",name="Use this episode in chat").click()
     expect(page.locator("#chat-context")).to_contain_text("Fixture studio episode")
+    # Read-only local contract: no upload, save, render or execution routes.
+    if mobile:page.locator("#menu").click()
+    page.get_by_role("button",name="Projects",exact=True).click()
+    contract=page.locator(".studio-contract-panel")
+    contract.get_by_text("Desktop Studio editing contract",exact=True).click()
+    expect(contract.get_by_text("Local: CONTRACT_ONLY_DESKTOP_ACCEPTANCE_REQUIRED · Cloud: PARTIAL",exact=True)).to_be_visible()
+    draft={"schema_version":"whataboutit.studio-draft.v1","episode_id":"fixture-local","source_revision":"source-r1","draft_revision":"7","timebase":{"numerator":1,"denominator":90000},"duration_ticks":900000,"assets":[{"asset_id":"camera-a","kind":"video","sha256":video_sha,"bytes":len(webm),"source_revision":"source-r1","clock":{"offset_ticks":0,"numerator":1,"denominator":1},"availability":"verified-local"},{"asset_id":"mic-a","kind":"audio","sha256":sha,"bytes":len(wav),"source_revision":"source-r1","clock":{"offset_ticks":0,"numerator":1,"denominator":1},"availability":"verified-local"}],"mappings":{"speaker_cameras":{"host":"camera-a"},"speaker_microphones":{"host":"mic-a"},"wide_camera":None,"provenance":"Synthetic fixture only"},"available_capabilities":["cut","camera","caption"],"recording_state":"idle","resources":{"free_bytes":1000000,"memory_bytes":1000000,"export_available":False}}
+    plan={"schema_version":"whataboutit.studio-editing-plan.v1","episode_id":"fixture-local","source_revision":"source-r1","expected_draft_revision":"7","effective_production":{"preset":"natural-podcast","profile":"standard-podcast"},"operations":[{"kind":"cut","start_ticks":90001,"end_ticks":180000,"reason":"Fixture cut","evidence_reference":"fixture-cue"}],"approval_required":True}
+    contract.get_by_label("Scoped Studio draft JSON").set_input_files({"name":"draft.json","mimeType":"application/json","buffer":json.dumps(draft).encode()})
+    contract.get_by_label("Editing proposal JSON").set_input_files({"name":"plan.json","mimeType":"application/json","buffer":json.dumps(plan).encode()})
+    contract.get_by_role("button",name="Validate proposal only").click()
+    expect(contract.get_by_text("Proposal validated · execution not authorized",exact=True)).to_be_visible()
+    expect(contract.get_by_text("Millisecond quantization requires review (1)",exact=True)).to_be_visible()
+    assert contract.get_by_role("button",name="Apply",exact=True).count()==0
+    if mobile:page.locator("#menu").click()
+    page.get_by_role("button",name="Assistant",exact=True).click()
     # Sprint 24: no paid job or automatic approval for conversation, advice, evidence or artifact retrieval.
     approvals_before=sum(p.endswith("/approve") for _,p,_ in requests)
     renders_before=sum(p=="/v1/production-exports" and method=="POST" for method,p,_ in requests)
@@ -516,6 +559,16 @@ def verify(browser,mobile):
     expect(evidence.get_by_text("It was not.",exact=True)).to_be_visible()
     evidence.get_by_text("Excluded findings (1)",exact=True).click()
     expect(evidence.get_by_text("Unverified second idea — Missing source interval",exact=True)).to_be_visible()
+    page.get_by_text("Connections between passages (1)",exact=True).click()
+    expect(page.get_by_role("heading",name="Story continuation",exact=True)).to_be_visible()
+    expect(page.get_by_text("The conversation continued.",exact=True)).to_be_visible()
+    send_producer("Explain option two","Here is the earlier second idea.")
+    page.get_by_text("Earlier discussion option 2",exact=True).click()
+    expect(page.get_by_text("A previously suggested discussion idea.",exact=True)).to_be_visible()
+    send_producer("Why did this reel switch cameras?","The saved timeline suggests a wide shot, not independent speaker verification.")
+    expect(page.get_by_role("button",name="Approve & start")).not_to_be_visible()
+    send_producer("Always make my clips 1000 seconds","That standing duration is unsupported.")
+    expect(page.get_by_text("Saved preferences were not changed.",exact=True)).to_be_visible()
     send_producer("Show my previous edit","Here is the requested completed edit.")
     existing=page.locator(".producer-artifact")
     expect(existing).to_have_count(1)
