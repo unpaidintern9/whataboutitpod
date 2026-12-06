@@ -1,21 +1,12 @@
 {
-  "dateKey": "2026-12-05",
-  "chapter": 5,
-  "verse": 21,
-  "reference": "Proverbs 5:21",
+  "dateKey": "2026-12-06",
+  "chapter": 6,
+  "verse": 23,
+  "reference": "Proverbs 6:23",
   "version": "NLT",
-  "text": "For the Lord sees clearly what a man does, examining every path he takes.",
+  "text": "For their command is a lamp and their instruction a light; their corrective discipline is the way to life.",
   "source": "https://api.nlt.to/",
   "upcoming": [
-    {
-      "dateKey": "2026-12-06",
-      "chapter": 6,
-      "verse": 23,
-      "reference": "Proverbs 6:23",
-      "version": "NLT",
-      "text": "For their command is a lamp and their instruction a light; their corrective discipline is the way to life.",
-      "source": "https://api.nlt.to/"
-    },
     {
       "dateKey": "2026-12-07",
       "chapter": 7,
@@ -23,6 +14,15 @@
       "reference": "Proverbs 7:2",
       "version": "NLT",
       "text": "Obey my commands and live! Guard my instructions as you guard your own eyes.*",
+      "source": "https://api.nlt.to/"
+    },
+    {
+      "dateKey": "2026-12-08",
+      "chapter": 8,
+      "verse": 11,
+      "reference": "Proverbs 8:11",
+      "version": "NLT",
+      "text": "For wisdom is far more valuable than rubies. Nothing you desire can compare with it.",
       "source": "https://api.nlt.to/"
     }
   ]
