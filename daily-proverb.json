@@ -1,21 +1,12 @@
 {
-  "dateKey": "2026-12-06",
-  "chapter": 6,
-  "verse": 23,
-  "reference": "Proverbs 6:23",
+  "dateKey": "2026-12-07",
+  "chapter": 7,
+  "verse": 2,
+  "reference": "Proverbs 7:2",
   "version": "NLT",
-  "text": "For their command is a lamp and their instruction a light; their corrective discipline is the way to life.",
+  "text": "Obey my commands and live! Guard my instructions as you guard your own eyes.*",
   "source": "https://api.nlt.to/",
   "upcoming": [
-    {
-      "dateKey": "2026-12-07",
-      "chapter": 7,
-      "verse": 2,
-      "reference": "Proverbs 7:2",
-      "version": "NLT",
-      "text": "Obey my commands and live! Guard my instructions as you guard your own eyes.*",
-      "source": "https://api.nlt.to/"
-    },
     {
       "dateKey": "2026-12-08",
       "chapter": 8,
@@ -23,6 +14,15 @@
       "reference": "Proverbs 8:11",
       "version": "NLT",
       "text": "For wisdom is far more valuable than rubies. Nothing you desire can compare with it.",
+      "source": "https://api.nlt.to/"
+    },
+    {
+      "dateKey": "2026-12-09",
+      "chapter": 9,
+      "verse": 10,
+      "reference": "Proverbs 9:10",
+      "version": "NLT",
+      "text": "Fear of the Lord is the foundation of wisdom. Knowledge of the Holy One results in good judgment.",
       "source": "https://api.nlt.to/"
     }
   ]
