@@ -1,21 +1,12 @@
 {
-  "dateKey": "2026-12-08",
-  "chapter": 8,
-  "verse": 11,
-  "reference": "Proverbs 8:11",
+  "dateKey": "2026-12-09",
+  "chapter": 9,
+  "verse": 10,
+  "reference": "Proverbs 9:10",
   "version": "NLT",
-  "text": "For wisdom is far more valuable than rubies. Nothing you desire can compare with it.",
+  "text": "Fear of the Lord is the foundation of wisdom. Knowledge of the Holy One results in good judgment.",
   "source": "https://api.nlt.to/",
   "upcoming": [
-    {
-      "dateKey": "2026-12-09",
-      "chapter": 9,
-      "verse": 10,
-      "reference": "Proverbs 9:10",
-      "version": "NLT",
-      "text": "Fear of the Lord is the foundation of wisdom. Knowledge of the Holy One results in good judgment.",
-      "source": "https://api.nlt.to/"
-    },
     {
       "dateKey": "2026-12-10",
       "chapter": 10,
@@ -23,6 +14,15 @@
       "reference": "Proverbs 10:12",
       "version": "NLT",
       "text": "Hatred stirs up quarrels, but love makes up for all offenses.",
+      "source": "https://api.nlt.to/"
+    },
+    {
+      "dateKey": "2026-12-11",
+      "chapter": 11,
+      "verse": 2,
+      "reference": "Proverbs 11:2",
+      "version": "NLT",
+      "text": "Pride leads to disgrace, but with humility comes wisdom.",
       "source": "https://api.nlt.to/"
     }
   ]
