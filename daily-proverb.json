@@ -1,21 +1,12 @@
 {
-  "dateKey": "2026-12-10",
-  "chapter": 10,
-  "verse": 12,
-  "reference": "Proverbs 10:12",
+  "dateKey": "2026-12-11",
+  "chapter": 11,
+  "verse": 2,
+  "reference": "Proverbs 11:2",
   "version": "NLT",
-  "text": "Hatred stirs up quarrels, but love makes up for all offenses.",
+  "text": "Pride leads to disgrace, but with humility comes wisdom.",
   "source": "https://api.nlt.to/",
   "upcoming": [
-    {
-      "dateKey": "2026-12-11",
-      "chapter": 11,
-      "verse": 2,
-      "reference": "Proverbs 11:2",
-      "version": "NLT",
-      "text": "Pride leads to disgrace, but with humility comes wisdom.",
-      "source": "https://api.nlt.to/"
-    },
     {
       "dateKey": "2026-12-12",
       "chapter": 12,
@@ -23,6 +14,15 @@
       "reference": "Proverbs 12:25",
       "version": "NLT",
       "text": "Worry weighs a person down; an encouraging word cheers a person up.",
+      "source": "https://api.nlt.to/"
+    },
+    {
+      "dateKey": "2026-12-13",
+      "chapter": 13,
+      "verse": 20,
+      "reference": "Proverbs 13:20",
+      "version": "NLT",
+      "text": "Walk with the wise and become wise; associate with fools and get in trouble.",
       "source": "https://api.nlt.to/"
     }
   ]
